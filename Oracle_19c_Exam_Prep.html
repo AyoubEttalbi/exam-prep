@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle 19c — Exam Preparation Guide</title>
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#ffffff; --ink:#1f2328; --muted:#5b6470; --line:#e4e1da;
+  --accent:#b8442f; --accent-soft:#fbeae6; --blue:#2f5f9e; --blue-soft:#e8f0fa;
+  --green:#2e7d4f; --green-soft:#e6f4ec; --amber:#9a6b00; --amber-soft:#fdf3dc;
+  --purple:#6a4c9c; --purple-soft:#f1ecf8; --code:#f4f2ee;
+  --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 var(--sans)}
+a{color:var(--blue)}
+/* layout */
+#side{position:fixed;top:0;left:0;bottom:0;width:270px;background:var(--paper);border-right:1px solid var(--line);overflow-y:auto;padding:18px 14px 40px}
+#side h1{font-size:15px;margin:0 0 4px;letter-spacing:.2px}
+#side .sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+#side nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35}
+#side nav a.lvl2{padding-left:20px;font-size:12.5px;color:var(--muted)}
+#side nav a:hover{background:var(--code)}
+#side nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#side nav a .tick{float:right;color:var(--green);font-size:12px}
+.pbar{height:8px;background:var(--code);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.pbar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.ptext{font-size:12px;color:var(--muted);margin-bottom:12px}
+main{margin-left:270px;padding:28px 40px 120px}
+.wrap{max-width:860px;margin:0 auto}
+@media (max-width:900px){#side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:18px}}
+/* type */
+h1.title{font-size:34px;line-height:1.15;margin:8px 0 6px}
+h2{font-size:26px;margin:64px 0 6px;padding-top:12px;border-top:3px solid var(--ink)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:34px 0 8px}
+h4{font-size:16px;margin:22px 0 6px}
+p{margin:8px 0 12px}
+.lead{font-size:18px;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--code);color:var(--muted);margin-right:6px}
+.fr{font-style:italic;color:var(--accent)}
+code{font-family:var(--mono);font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--mono);font-size:13.5px;line-height:1.5;background:#1f2328;color:#e9e6df;padding:14px 16px;border-radius:10px;overflow-x:auto;margin:10px 0 16px}
+pre .c{color:#9aa4ad}
+pre .k{color:#ffb38a}
+pre .o{color:#a6d9a0}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:14.5px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:650}
+td code{white-space:normal;overflow-wrap:anywhere}
+.ok{color:var(--green);font-weight:700}.ko{color:var(--accent);font-weight:700}
+/* boxes */
+.box,.key,.trap,.hook,.warm,.worked{border-radius:10px;padding:12px 16px;margin:14px 0 18px;border-left:5px solid}
+.box>b:first-child,.box>.bt,.key>b:first-child,.trap>b:first-child,.hook>b:first-child,.warm>b:first-child,.worked>b:first-child{display:block;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+.key{background:var(--blue-soft);border-color:var(--blue)} .key>b:first-child{color:var(--blue)}
+.trap{background:var(--accent-soft);border-color:var(--accent)} .trap>b:first-child{color:var(--accent)}
+.hook{background:var(--purple-soft);border-color:var(--purple)} .hook>b:first-child{color:var(--purple)}
+.warm{background:var(--amber-soft);border-color:var(--amber)} .warm>b:first-child{color:var(--amber)}
+.worked{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green)} .worked>b:first-child{color:var(--green)}
+.box ul,.box ol,.key ul,.key ol,.trap ul,.trap ol,.hook ul,.hook ol,.worked ul,.worked ol{margin:4px 0 4px 18px;padding:0}
+/* details = hidden answers */
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+details>summary::before{content:"▸ ";color:var(--accent)}
+details[open]>summary::before{content:"▾ "}
+details>div{padding:4px 16px 12px;border-top:1px dashed var(--line)}
+.ex{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.ex h4{margin-top:0}
+/* diagrams */
+figure{margin:18px 0 22px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+svg text{font-family:var(--sans)}
+/* self-check */
+.gotit{display:flex;align-items:center;gap:10px;background:var(--green-soft);border-radius:10px;padding:10px 14px;margin:26px 0 0;font-weight:600;color:var(--green);cursor:pointer;user-select:none}
+.gotit input{width:20px;height:20px;accent-color:var(--green)}
+/* flashcards */
+.deck{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.deck .head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.card{min-height:150px;border-radius:12px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:17px;cursor:pointer;background:#fffdf9;transition:background .2s}
+.card.back{background:var(--blue-soft);border-color:var(--blue);font-size:15.5px;text-align:left;justify-content:flex-start}
+.card .hint{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{background:var(--code)}
+button.good{border-color:var(--green);color:var(--green)}
+button.again{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.printlist{display:none}
+/* quiz */
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;margin:16px 0}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border-bottom:0}
+.q .qt{font-weight:600;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border-radius:8px}
+.opt.right{background:var(--green-soft);border-color:var(--green)}
+.opt.wrong{background:var(--accent-soft);border-color:var(--accent)}
+.opt.picked{outline:2px solid var(--blue)}
+.expl{display:none;font-size:14.5px;background:var(--code);border-radius:8px;padding:8px 12px;margin-top:6px}
+.score{font-weight:700;margin-top:10px}
+/* plan grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .d{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
+.tile .t{font-weight:650;margin:2px 0 4px}
+.tile p{font-size:14px;margin:0;color:var(--muted)}
+/* exam */
+.exam-bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.exam-bar button{background:#fff}
+#timer{font-family:var(--mono);font-size:20px;font-weight:700}
+.pts{float:right;font-size:13px;color:var(--muted);font-weight:600}
+.answer-space{border:1px dashed #cfcac0;border-radius:8px;min-height:70px;margin:8px 0;padding:8px;color:#a9a39a;font-size:13px}
+.corr{display:none}
+body.show-corr .corr{display:block}
+.corr{background:var(--green-soft);border-left:5px solid var(--green);border-radius:10px;padding:10px 16px;margin:10px 0 18px}
+.corr>b:first-child{color:var(--green);display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px}
+@media print{
+  #side,.btns,.gotit,.exam-bar,button{display:none!important}
+  main{margin:0;padding:0} body{background:#fff;font-size:12.5px}
+  details{border:0} details>div{display:block!important;border:0}
+  details:not([open])>div{display:block}
+  h2{page-break-before:always}
+  .deck .card,.deck .head{display:none}.printlist{display:block}
+  pre{white-space:pre-wrap;background:#f3f3f3;color:#000}
+  figure,table,.box,.ex{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<aside id="side">
+  <h1>Oracle 19c · Exam prep</h1>
+  <div class="sub">Administration Oracle · Pr. I. Qaffou · EMSI</div>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div class="ptext" id="ptext">0 / 0 sections mastered</div>
+  <nav id="toc"></nav>
+</aside>
+<main><div class="wrap">
+
+<span class="chip">Covers: SQL*Plus · Architecture · Instance · Redo logs · Multitenant</span>
+<h1 class="title">Oracle 19c Administration — the exam prep guide</h1>
+<p class="lead">Everything from the course slides, TP1, TP2, the redo-log tutorial, TP4 and the multitenant chapter, in one place. Built so you <em>practise remembering</em> instead of re-reading.</p>
+
+<!-- ============================================================ -->
+<h2 id="method"><span class="num">0</span>How to use this guide (read this first, 3 min)</h2>
+
+<p>Most students prepare by re-reading and highlighting. Research rates those as <b>low-utility</b>: they make the material feel familiar, but you don't actually remember more. This guide uses the five techniques with the strongest evidence instead:</p>
+
+<table>
+<tr><th style="width:28%">Technique</th><th>What it means here</th><th style="width:26%">Evidence</th></tr>
+<tr><td><b>Retrieval practice</b></td><td>Every chapter starts with a warm-up and ends with flashcards + a quiz. Answers are <b>hidden</b>: try first, then click.</td><td>Roediger &amp; Karpicke 2006; rated “high utility” by Dunlosky et al. 2013</td></tr>
+<tr><td><b>Spaced repetition</b></td><td>The 6-day plan below brings each chapter back several times, with gaps in between.</td><td>Cepeda et al. 2006 (meta-analysis)</td></tr>
+<tr><td><b>Interleaving</b></td><td>The “Mixed practice” section and the mock exam mix all chapters, like the real exam.</td><td>Rohrer &amp; Taylor 2007</td></tr>
+<tr><td><b>Dual coding</b></td><td>Each key mechanism has a diagram next to the text. Redraw them from memory.</td><td>Mayer (multimedia learning)</td></tr>
+<tr><td><b>Worked examples</b></td><td>Every chapter has a fully solved TP-style exercise, then a similar one you solve yourself.</td><td>Sweller (cognitive load theory)</td></tr>
+</table>
+
+<div class="box hook"><b>The 3 rules</b>
+<ol>
+<li><b>Guess before you reveal.</b> A wrong guess followed by the correction sticks better than reading the answer directly (the pretesting effect).</li>
+<li><b>Say it out loud, or write it.</b> If you can't explain it without looking, you don't know it yet.</li>
+<li><b>Tick “I can explain this” only when it's true.</b> Your progress is saved in this browser (left sidebar).</li>
+</ol></div>
+
+<div class="box key"><b>Language note</b>
+Explanations are in English so they're quick to understand. <b>Key terms are in French</b> (in <span class="fr">red italics</span>), and the <b>flashcard answers and the mock exam are in French</b>, because that's how you'll write on exam day.</div>
+
+<h3>Your 6-day plan (about 1h30 a day)</h3>
+<div class="grid">
+<div class="tile"><div class="d">Day 1</div><div class="t">Ch. 1 + 2</div><p>SQL*Plus + architecture. Do the warm-ups, read, then flashcards. Redraw the big architecture diagram from memory.</p></div>
+<div class="tile"><div class="d">Day 2</div><div class="t">Ch. 3 + review 1–2</div><p>Instance management. Then 10 min of flashcards for ch. 1–2 (only the ones you marked “à revoir”).</p></div>
+<div class="tile"><div class="d">Day 3</div><div class="t">Ch. 4</div><p>Redo logs (the biggest chapter). Do the worked TP4 example without looking.</p></div>
+<div class="tile"><div class="d">Day 4</div><div class="t">Ch. 5 + review 3</div><p>Multitenant. Re-do the ch. 3 quiz.</p></div>
+<div class="tile"><div class="d">Day 5</div><div class="t">Mixed practice</div><p>Section 6 + the error-code table. Re-do the quizzes you scored below 80% on.</p></div>
+<div class="tile"><div class="d">Day 6</div><div class="t">Mock exam</div><p>Timed, closed book. Then correct it and re-study only what you missed. Read the 1-page sheet the night before.</p></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="map"><span class="num">★</span>The big picture: one diagram for the whole module</h2>
+<p>Everything in this module hangs off this one picture. An <b>instance</b> (<span class="fr">instance</span>: memory + processes) opens and runs a <b>database</b> (<span class="fr">base de données</span>: files on disk). Learn to draw it from memory. It's exercise 4 of the architecture series and exercise 7 of TP1.</p>
+
+<figure>
+<svg viewBox="0 0 780 500" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+ <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8442f"/></marker></defs>
+ <!-- user side -->
+ <rect x="8" y="34" width="126" height="54" rx="8" fill="#fff" stroke="#1f2328"/>
+ <text x="71" y="56" text-anchor="middle" font-size="12" font-weight="700">Processus</text>
+ <text x="71" y="72" text-anchor="middle" font-size="12" font-weight="700">utilisateur</text>
+ <text x="71" y="102" text-anchor="middle" font-size="10.5" fill="#5b6470">(SQL*Plus, appli)</text>
+ <rect x="8" y="150" width="126" height="74" rx="8" fill="#fff" stroke="#1f2328"/>
+ <text x="71" y="172" text-anchor="middle" font-size="12" font-weight="700">Processus</text>
+ <text x="71" y="187" text-anchor="middle" font-size="12" font-weight="700">serveur</text>
+ <rect x="26" y="196" width="90" height="22" rx="5" fill="#f1ecf8" stroke="#6a4c9c"/>
+ <text x="71" y="211" text-anchor="middle" font-size="11" fill="#6a4c9c" font-weight="700">PGA (privée)</text>
+ <line x1="71" y1="108" x2="71" y2="148" stroke="#1f2328" marker-end="url(#ar)"/>
+ <text x="78" y="133" font-size="10" fill="#5b6470">via listener</text>
+ <!-- instance -->
+ <rect x="150" y="10" width="620" height="290" rx="12" fill="#e8f0fa" stroke="#2f5f9e" stroke-width="2"/>
+ <text x="165" y="32" font-size="14" font-weight="800" fill="#2f5f9e">INSTANCE  = SGA + processus d'arrière-plan</text>
+ <rect x="165" y="44" width="590" height="140" rx="10" fill="#fff" stroke="#2f5f9e"/>
+ <text x="178" y="64" font-size="12.5" font-weight="700" fill="#2f5f9e">SGA (System/Shared Global Area) — partagée</text>
+ <rect x="178" y="74" width="180" height="80" rx="8" fill="#f4f2ee" stroke="#1f2328"/>
+ <text x="268" y="94" text-anchor="middle" font-size="12.5" font-weight="700">Shared pool</text>
+ <text x="268" y="113" text-anchor="middle" font-size="10.5">library cache (SQL + plans)</text>
+ <text x="268" y="128" text-anchor="middle" font-size="10.5">dictionary cache</text>
+ <rect x="372" y="74" width="180" height="80" rx="8" fill="#f4f2ee" stroke="#1f2328"/>
+ <text x="462" y="94" text-anchor="middle" font-size="12.5" font-weight="700">Database buffer cache</text>
+ <text x="462" y="113" text-anchor="middle" font-size="10.5">copies des blocs de données</text>
+ <text x="462" y="128" text-anchor="middle" font-size="10.5">algorithme LRU</text>
+ <rect x="566" y="74" width="176" height="80" rx="8" fill="#f4f2ee" stroke="#1f2328"/>
+ <text x="654" y="94" text-anchor="middle" font-size="12.5" font-weight="700">Redo log buffer</text>
+ <text x="654" y="113" text-anchor="middle" font-size="10.5">tampon circulaire</text>
+ <text x="654" y="128" text-anchor="middle" font-size="10.5">des modifications</text>
+ <text x="268" y="174" text-anchor="middle" font-size="10.5" fill="#5b6470">+ Large / Java / Streams pools (facultatifs)</text>
+ <!-- bg processes -->
+ <g font-size="12" font-weight="700" text-anchor="middle">
+  <rect x="178" y="228" width="82" height="36" rx="7" fill="#fff" stroke="#1f2328"/><text x="219" y="251">DBWn</text>
+  <rect x="274" y="228" width="82" height="36" rx="7" fill="#fff" stroke="#1f2328"/><text x="315" y="251">LGWR</text>
+  <rect x="370" y="228" width="82" height="36" rx="7" fill="#fff" stroke="#1f2328"/><text x="411" y="251">CKPT</text>
+  <rect x="466" y="228" width="82" height="36" rx="7" fill="#fff" stroke="#1f2328"/><text x="507" y="251">SMON</text>
+  <rect x="562" y="228" width="82" height="36" rx="7" fill="#fff" stroke="#1f2328"/><text x="603" y="251">PMON</text>
+  <rect x="658" y="228" width="84" height="36" rx="7" fill="#fff" stroke="#1f2328" stroke-dasharray="4 3"/><text x="700" y="251">ARCn</text>
+ </g>
+  <!-- server process to SGA -->
+ <line x1="134" y1="180" x2="176" y2="120" stroke="#1f2328" marker-end="url(#ar)"/>
+ <!-- arrows from SGA to processes -->
+ <line x1="440" y1="154" x2="230" y2="226" stroke="#1f2328" marker-end="url(#ar)"/>
+ <line x1="640" y1="154" x2="325" y2="226" stroke="#1f2328" marker-end="url(#ar)"/>
+ <!-- database -->
+ <rect x="150" y="330" width="620" height="160" rx="12" fill="#fdf3dc" stroke="#9a6b00" stroke-width="2"/>
+ <text x="165" y="352" font-size="14" font-weight="800" fill="#9a6b00">BASE DE DONNÉES  = fichiers sur disque</text>
+ <g text-anchor="middle">
+  <rect x="170" y="370" width="180" height="96" rx="8" fill="#fff" stroke="#1f2328"/>
+  <text x="260" y="394" font-size="12.5" font-weight="700">Fichiers de données</text>
+  <text x="260" y="412" font-size="10.5">datafiles (.dbf)</text>
+  <text x="260" y="428" font-size="10.5">tables, index, dictionnaire,</text>
+  <text x="260" y="443" font-size="10.5">undo …</text>
+  <rect x="370" y="370" width="180" height="96" rx="8" fill="#fff" stroke="#1f2328"/>
+  <text x="460" y="394" font-size="12.5" font-weight="700">Fichiers de contrôle</text>
+  <text x="460" y="412" font-size="10.5">structure + intégrité :</text>
+  <text x="460" y="428" font-size="10.5">noms des fichiers, SCN,</text>
+  <text x="460" y="443" font-size="10.5">checkpoint, séquences</text>
+  <rect x="570" y="370" width="180" height="96" rx="8" fill="#fff" stroke="#1f2328"/>
+  <text x="660" y="394" font-size="12.5" font-weight="700">Fichiers redo log</text>
+  <text x="660" y="412" font-size="10.5">≥ 2 groupes, journal de</text>
+  <text x="660" y="428" font-size="10.5">toutes les modifications</text>
+  <text x="660" y="443" font-size="10.5">(récupération)</text>
+ </g>
+ <!-- writes -->
+ <line x1="219" y1="264" x2="240" y2="368" stroke="#b8442f" stroke-width="2" marker-end="url(#arR)"/>
+ <line x1="315" y1="264" x2="620" y2="368" stroke="#b8442f" stroke-width="2" marker-end="url(#arR)"/>
+ <line x1="411" y1="264" x2="450" y2="368" stroke="#b8442f" stroke-width="2" marker-end="url(#arR)"/>
+ <line x1="400" y1="264" x2="300" y2="368" stroke="#b8442f" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arR)"/>
+ <!-- outside files -->
+ <rect x="8" y="330" width="126" height="160" rx="10" fill="#fff" stroke="#5b6470" stroke-dasharray="4 3"/>
+ <text x="71" y="350" text-anchor="middle" font-size="11.5" font-weight="700">Autres fichiers</text>
+ <g font-size="10.5" text-anchor="middle"><text x="71" y="372">SPFILE / PFILE</text><text x="71" y="390">(paramètres)</text><text x="71" y="412">fichier de mots</text><text x="71" y="426">de passe</text><text x="71" y="448">alert log + traces</text><text x="71" y="470">redo archivés</text></g>
+</svg>
+<figcaption>Solid boxes = the 5 mandatory background processes; ARCn (dashed) runs only in ARCHIVELOG mode. Red arrows = which process writes to which file. DBWn → datafiles · LGWR → redo logs · CKPT → control files <i>and</i> datafile headers (dashed).</figcaption>
+</figure>
+
+<div class="box hook"><b>Mnemonic: the 5 mandatory background processes</b>
+<b style="text-transform:none;letter-spacing:0;font-size:16px">“<u>D</u>avid <u>L</u>ikes <u>C</u>offee, <u>S</u>ugar, <u>P</u>astries” → DBWn · LGWR · CKPT · SMON · PMON</b><br>
+Writers (DBWn, LGWR), the clock (CKPT), the cleaners (SMON cleans the <i>system</i> after a crash, PMON cleans up after a failed <i>process</i>).</div>
+
+<!-- ============================================================ -->
+<h2 id="ch1"><span class="num">1</span>SQL*Plus: connecting, exploring, formatting, reporting</h2>
+<p><span class="chip">Source: 1--SQLPlus.pdf · Atelier 1.2</span><span class="chip">≈ 45 min</span></p>
+
+<div class="box warm"><b>Warm-up: guess before reading (it's fine to be wrong)</b>
+<ol>
+<li>Which command records everything you type and see into a file?</li>
+<li>How do you show <code>department_id</code> only once per group of rows?</li>
+<li>What's the difference between <code>ORACLE_BASE</code> and <code>ORACLE_HOME</code>?</li>
+</ol>
+<details><summary>Reveal</summary><div>1. <code>SPOOL fichier.txt</code> … <code>SPOOL OFF</code> · 2. <code>BREAK ON department_id</code> (and the query must <code>ORDER BY department_id</code>) · 3. BASE = the top-level root folder; HOME = the subfolder holding <b>one version</b> of the Oracle software (a BASE can contain several HOMEs).</div></details>
+</div>
+
+<h3 id="ch1-1">1.1 Environment and accounts</h3>
+<ul>
+<li><b>ORACLE_BASE</b>: the root directory (<span class="fr">répertoire racine</span>). <b>ORACLE_HOME</b>: a subdirectory of the BASE that contains the software for <b>one given version</b>. One BASE can hold <b>several</b> HOMEs. On Windows both are in the registry under <code>HKEY_LOCAL_MACHINE\SOFTWARE\ORACLE\KEY_&lt;nom&gt;</code>.</li>
+<li><b>ORACLE_SID</b> = the name of the instance (XE, orcl …). If it's wrong or missing, you get <code>ORA-12560</code> (Windows) or <code>ORA-01034</code>.</li>
+<li>Accounts after installation: <b>SYS</b> and <b>SYSTEM</b> (administration), <b>HR</b> (sample schema, <i>locked</i> by default).</li>
+</ul>
+
+<table>
+<tr><th>Goal</th><th>Command</th></tr>
+<tr><td>Connect as admin, with OS authentication (no password)</td><td><code>CONNECT / AS SYSDBA</code> or <code>sqlplus / as sysdba</code></td></tr>
+<tr><td>Connect with a password</td><td><code>CONNECT sys/MotDePasse@SID AS SYSDBA</code></td></tr>
+<tr><td>Full network syntax (EZCONNECT)</td><td><code>CONNECT user/mdp@//hôte:port/service [AS SYSDBA]</code><br>e.g. <code>connect sys/emsi@//localhost:1521/XE as sysdba</code></td></tr>
+<tr><td>Change a password</td><td><code>ALTER USER system IDENTIFIED BY nouveau;</code></td></tr>
+<tr><td>Unlock HR and set its password</td><td><code>ALTER USER hr IDENTIFIED BY emsi ACCOUNT UNLOCK;</code></td></tr>
+<tr><td>Who am I / where am I</td><td><code>SHOW USER</code> · <code>SHOW CON_NAME</code> (19c)</td></tr>
+<tr><td>Run a script</td><td><code>@C:\chemin\tables_HR.txt</code></td></tr>
+</table>
+
+<div class="trap"><b>Exam trap: 19c is multitenant</b>
+Connected as SYSDBA you're in the root container <code>CDB$ROOT</code>. Creating a plain user there fails with <code>ORA-65096</code>. You must either name it <code>C##HR</code> (a <span class="fr">utilisateur commun</span>), which is what you did in the Atelier, or first <code>ALTER SESSION SET CONTAINER = orclpdb;</code> to create a <span class="fr">utilisateur local</span>. See chapter 5.</div>
+
+<h3 id="ch1-2">1.2 Exploring a schema</h3>
+<pre><span class="k">SELECT</span> table_name <span class="k">FROM</span> user_tables;        <span class="c">-- tables of the current user</span>
+<span class="k">DESC</span> employees                            <span class="c">-- DESC[RIBE]: columns, NOT NULL, types</span>
+<span class="k">SELECT</span> column_name, data_type <span class="k">FROM</span> user_tab_columns <span class="k">WHERE</span> table_name=<span class="o">'EMPLOYEES'</span>;</pre>
+<p>Data dictionary prefixes: <code>USER_</code> = what I own · <code>ALL_</code> = what I can access · <code>DBA_</code> = everything (in the current container) · <code>CDB_</code> = all containers (from the root) · <code>V$</code> = dynamic views (live state of the instance).</p>
+
+<h3 id="ch1-3">1.3 Formatting the output</h3>
+<table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>SET LINESIZE 200</code></td><td>Characters per line (so each row fits on one line)</td></tr>
+<tr><td><code>SET PAGESIZE 50</code></td><td>Lines per page (headings repeat every page)</td></tr>
+<tr><td><code>SPOOL log_script.txt</code> … <code>SPOOL OFF</code></td><td>Writes a trace of commands + results to a file</td></tr>
+<tr><td><code>COLUMN last_name HEADING 'nom employé'</code></td><td>Renames the column heading. <code>'Nouvel|Entête'</code>: the <code>|</code> splits it over 2 lines</td></tr>
+<tr><td><code>COLUMN salary FORMAT 99,999.99</code></td><td>Number format (9 = digit, <code>$</code>, <code>,</code>, <code>.</code>)</td></tr>
+<tr><td><code>COLUMN last_name FORMAT A15</code></td><td>Text column 15 characters wide</td></tr>
+<tr><td><code>COLUMN</code> / <code>COLUMN x</code></td><td>Shows the defined formats</td></tr>
+<tr><td><code>COLUMN x OFF</code> / <code>COLUMN x ON</code></td><td>Disable / re-enable the format (it's kept)</td></tr>
+<tr><td><code>COLUMN x CLEAR</code></td><td>Delete the format of one column</td></tr>
+<tr><td><code>CLEAR COLUMNS</code></td><td>Delete all column formats (careful as SYS/SYSTEM: admin formats are lost too)</td></tr>
+</table>
+
+<h3 id="ch1-4">1.4 Reporting: BREAK and COMPUTE</h3>
+<p><b>BREAK</b> hides repeated values and can add blank lines between groups. <b>COMPUTE</b> adds a calculation at each break. COMPUTE <b>only works on a column you've declared in BREAK</b>, and the query must be <b>sorted</b> by that column.</p>
+<pre><span class="k">BREAK ON</span> department_id <span class="k">SKIP</span> 1                <span class="c">-- show dept once + blank line</span>
+<span class="k">COMPUTE SUM LABEL</span> <span class="o">'TOTAL'</span> <span class="k">OF</span> salary <span class="k">ON</span> department_id
+<span class="k">SELECT</span> department_id, last_name, salary
+<span class="k">FROM</span> employees <span class="k">WHERE</span> department_id <span class="k">IS NOT NULL</span>
+<span class="k">ORDER BY</span> department_id, last_name;</pre>
+<pre><span class="c">DEPARTMENT_ID LAST_NAME     SALARY
+------------- ---------- ---------</span>
+           20 Fay             6000
+              Hartstein      13000      <span class="c">&lt;- 20 not repeated</span>
+<span class="c">************* </span>          ---------
+TOTAL                        19000      <span class="c">&lt;- COMPUTE</span>
+
+           30 Baida           2900 …</pre>
+
+<table>
+<tr><th>Need</th><th>Commands</th></tr>
+<tr><td>Grand total only</td><td><code>BREAK ON REPORT</code> + <code>COMPUTE SUM OF salary ON REPORT</code></td></tr>
+<tr><td>Subtotal per dept <b>and</b> grand total</td><td><code>BREAK ON department_id SKIP 1 ON REPORT</code><br><code>COMPUTE SUM OF salary ON department_id REPORT</code></td></tr>
+<tr><td>Other functions</td><td><code>SUM AVG COUNT MIN MAX NUMBER STD VAR</code> (several at once: <code>COMPUTE SUM AVG OF …</code>)</td></tr>
+<tr><td>Reset</td><td><code>CLEAR BREAKS</code> · <code>CLEAR COMPUTES</code></td></tr>
+</table>
+
+<div class="trap"><b>Classic mistakes</b>
+<ul>
+<li>Forgetting <code>ORDER BY</code> on the BREAK column. The groups come out shuffled and the totals are wrong.</li>
+<li>A second <code>BREAK</code> command <b>replaces</b> the first one. Put everything in <b>one</b> BREAK: <code>BREAK ON a ON b ON REPORT</code>.</li>
+<li><code>COMPUTE … ON x</code> without <code>BREAK ON x</code> does nothing.</li>
+</ul></div>
+
+<div class="worked"><b>Worked example: Atelier 1.2, full solution</b>
+<pre><span class="c">-- Q1 unlock HR (as SYS/SYSTEM)</span>
+<span class="k">ALTER USER</span> hr <span class="k">IDENTIFIED BY</span> emsi <span class="k">ACCOUNT UNLOCK</span>;
+<span class="k">CONNECT</span> hr/emsi
+<span class="c">-- Q2 tables of the schema</span>
+<span class="k">SELECT</span> table_name <span class="k">FROM</span> user_tables;
+<span class="c">-- Q3 structure (dictionary) of two tables</span>
+<span class="k">DESC</span> employees
+<span class="k">DESC</span> departments
+<span class="c">-- Q4 keep a trace</span>
+<span class="k">SPOOL</span> log_script.txt
+<span class="c">-- Q5 one record per line</span>
+<span class="k">SET LINESIZE</span> 200
+<span class="k">SET PAGESIZE</span> 100
+<span class="k">SELECT</span> * <span class="k">FROM</span> employees;
+<span class="c">-- Q6 heading</span>
+<span class="k">COLUMN</span> last_name <span class="k">HEADING</span> <span class="o">'nom employé'</span>
+<span class="c">-- Q7 clear the format, then no duplicate department_id</span>
+<span class="k">COLUMN</span> last_name <span class="k">CLEAR</span>
+<span class="k">BREAK ON</span> department_id <span class="k">SKIP</span> 1
+<span class="k">SELECT</span> department_id, last_name, salary <span class="k">FROM</span> employees <span class="k">ORDER BY</span> department_id;
+<span class="c">-- Q8 grand total of all salaries</span>
+<span class="k">CLEAR BREAKS</span>
+<span class="k">BREAK ON REPORT</span>
+<span class="k">COMPUTE SUM LABEL</span> <span class="o">'TOTAL'</span> <span class="k">OF</span> salary <span class="k">ON REPORT</span>
+<span class="k">SELECT</span> department_id, last_name, salary <span class="k">FROM</span> employees <span class="k">ORDER BY</span> department_id;
+<span class="c">-- Q9 total per department</span>
+<span class="k">CLEAR BREAKS</span>
+<span class="k">CLEAR COMPUTES</span>
+<span class="k">BREAK ON</span> department_id <span class="k">SKIP</span> 1
+<span class="k">COMPUTE SUM LABEL</span> <span class="o">'TOTAL'</span> <span class="k">OF</span> salary <span class="k">ON</span> department_id
+<span class="k">SELECT</span> department_id, last_name, salary <span class="k">FROM</span> employees <span class="k">ORDER BY</span> department_id;
+<span class="k">SPOOL OFF</span></pre>
+</div>
+
+<div class="ex"><h4>Your turn (EMP/DEPT schema from Script_Em_Dep.sql)</h4>
+<ol>
+<li>Show <code>ename</code> with the heading <i>Nom</i> on 1 line and <i>Employé</i> on a 2nd line, and <code>sal</code> formatted like <code>5,000.00</code>.</li>
+<li>List employees grouped by <code>job</code>, with the average and max salary per job and a grand total of salaries at the end.</li>
+<li>Your formats look strange after the exercise. How do you reset everything?</li>
+</ol>
+<details><summary>Correction</summary><div>
+<pre><span class="c">-- 1</span>
+<span class="k">COLUMN</span> ename <span class="k">HEADING</span> <span class="o">'Nom|Employé'</span>
+<span class="k">COLUMN</span> sal <span class="k">FORMAT</span> 99,999.99
+<span class="c">-- 2  (one single BREAK line, sorted by job)</span>
+<span class="k">BREAK ON</span> job <span class="k">SKIP</span> 1 <span class="k">ON REPORT</span>
+<span class="k">COMPUTE AVG MAX OF</span> sal <span class="k">ON</span> job
+<span class="k">COMPUTE SUM OF</span> sal <span class="k">ON REPORT</span>
+<span class="k">SELECT</span> job, ename, sal <span class="k">FROM</span> emp <span class="k">ORDER BY</span> job;
+<span class="c">-- 3</span>
+<span class="k">CLEAR COLUMNS</span>
+<span class="k">CLEAR BREAKS</span>
+<span class="k">CLEAR COMPUTES</span></pre>
+</div></details>
+</div>
+
+<h3>Flashcards: chapter 1</h3>
+<div class="deck" data-deck="ch1"></div>
+<h3>Quick quiz: chapter 1</h3>
+<div class="quiz" data-quiz="ch1"></div>
+<label class="gotit"><input type="checkbox" data-sec="ch1"> I can explain everything in chapter 1 without looking</label>
+
+<!-- ============================================================ -->
+<h2 id="ch2"><span class="num">2</span>Oracle server architecture</h2>
+<p><span class="chip">Source: Architecture.pdf · Exercices Architecture · TP1</span><span class="chip">≈ 60 min</span></p>
+
+<div class="box warm"><b>Warm-up</b>
+<ol>
+<li>When you COMMIT, are the modified data blocks written to the datafiles right away?</li>
+<li>Is the PGA shared between sessions?</li>
+<li>Which process repairs the database after a crash?</li>
+</ol>
+<details><summary>Reveal</summary><div>1. <b>No.</b> At COMMIT, LGWR writes the <i>redo</i> to the redo log files. The blocks are written later by DBWn. · 2. <b>No</b>, it's private to each server process. · 3. <b>SMON</b> (instance recovery).</div></details>
+</div>
+
+<h3 id="ch2-1">2.1 Instance vs database: the #1 exam question</h3>
+<table>
+<tr><th></th><th>Instance (<span class="fr">instance</span>)</th><th>Database (<span class="fr">base de données</span>)</th></tr>
+<tr><td>What it is</td><td><b>Memory (SGA) + background processes</b></td><td><b>Physical files</b>: datafiles, control files, redo logs</td></tr>
+<tr><td>Where</td><td>RAM, exists only while it's started</td><td>Disk, persistent</td></tr>
+<tr><td>Dynamic view</td><td><code>V$INSTANCE</code> (name, STATUS, version, startup_time)</td><td><code>V$DATABASE</code> (name, OPEN_MODE, LOG_MODE, CDB)</td></tr>
+<tr><td>Rule</td><td colspan="2">An instance opens and uses <b>only one database at a time</b> (outside RAC).</td></tr>
+</table>
+<p>That's why TP1 has <b>two views</b>: <code>V$INSTANCE</code> works from the NOMOUNT stage on (memory only), while <code>V$DATABASE</code> needs the control file to be read (MOUNT).</p>
+
+<h3 id="ch2-2">2.2 Memory: SGA and PGA</h3>
+<table>
+<tr><th>SGA component</th><th>Role</th></tr>
+<tr><td><b>Shared pool</b></td><td><b>Library cache</b>: the latest SQL statements and their <b>execution plans</b> (shared, so a statement doesn't have to be re-parsed).<br><b>Data dictionary cache</b>: latest definitions used (tables, columns, users, privileges, files …)</td></tr>
+<tr><td><b>Database buffer cache</b></td><td>Copies of the data blocks. All reads and changes happen <b>here</b>; the disk write comes later. Managed with <b>LRU</b> (least recently used blocks are evicted first).</td></tr>
+<tr><td><b>Redo log buffer</b></td><td><b>Circular</b> buffer holding the changes (INSERT/UPDATE/DELETE/DDL) before LGWR writes them to the redo log files.</td></tr>
+<tr><td>Large pool <i>(optional)</i></td><td>Takes load off the shared pool: backup/restore, <b>RMAN</b>, shared server</td></tr>
+<tr><td>Java pool <i>(optional)</i></td><td>Needed if you use the Java VM inside Oracle</td></tr>
+<tr><td>Streams pool <i>(optional)</i></td><td>Streams / replication</td></tr>
+</table>
+
+<table>
+<tr><th></th><th>SGA</th><th>PGA (Program Global Area)</th></tr>
+<tr><td>Shared?</td><td><b>Yes</b>, by all processes</td><td><b>No</b>, private to <b>one</b> server process</td></tr>
+<tr><td>Created</td><td>When the instance starts (NOMOUNT)</td><td>For each connected user/session (dedicated server)</td></tr>
+<tr><td>Contains</td><td>Caches, redo buffer, pools</td><td>Session info, <b>sort area</b>, hash joins, session variables</td></tr>
+<tr><td>Freed</td><td>At shutdown</td><td>When the session ends</td></tr>
+</table>
+
+<h4>Memory management modes (TP1 ex. 2)</h4>
+<figure>
+<svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+ <rect x="10" y="10" width="740" height="190" rx="12" fill="#fff" stroke="#1f2328" stroke-dasharray="6 4"/>
+ <text x="24" y="32" font-size="13" font-weight="700">memory_max_target = 2G  (STATIC: ceiling)</text>
+ <rect x="30" y="44" width="700" height="146" rx="10" fill="#e8f0fa" stroke="#2f5f9e"/>
+ <text x="44" y="66" font-size="13" font-weight="700" fill="#2f5f9e">memory_target = 2G  (DYNAMIC): Oracle splits it automatically between SGA and PGA = AMM</text>
+ <rect x="50" y="80" width="430" height="96" rx="8" fill="#fff" stroke="#2f5f9e"/>
+ <text x="64" y="100" font-size="12.5" font-weight="700">SGA   (sga_target = 0 → no minimum imposed)</text>
+ <g font-size="11.5" text-anchor="middle"><rect x="64" y="112" width="128" height="50" rx="6" fill="#f4f2ee"/><text x="128" y="141">Buffer cache</text>
+ <rect x="202" y="112" width="128" height="50" rx="6" fill="#f4f2ee"/><text x="266" y="141">Shared pool</text>
+ <rect x="340" y="112" width="128" height="50" rx="6" fill="#f4f2ee"/><text x="404" y="135">Redo buffer,</text><text x="404" y="150">Large, Java…</text></g>
+ <rect x="496" y="80" width="220" height="96" rx="8" fill="#f1ecf8" stroke="#6a4c9c"/>
+ <text x="606" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6a4c9c">PGA (pga_aggregate_target=0)</text>
+ <g font-size="11" text-anchor="middle"><rect x="510" y="112" width="60" height="50" rx="6" fill="#fff"/><text x="540" y="141">sess 1</text><rect x="576" y="112" width="60" height="50" rx="6" fill="#fff"/><text x="606" y="141">sess 2</text><rect x="642" y="112" width="60" height="50" rx="6" fill="#fff"/><text x="672" y="141">sess 3</text></g>
+</svg>
+<figcaption>AMM: a value of 0 for sga_target / pga_aggregate_target doesn't mean “no SGA”. It means “no minimum, Oracle decides”.</figcaption>
+</figure>
+<table>
+<tr><th>Mode</th><th>How you recognise it</th></tr>
+<tr><td><b>AMM</b>: automatic memory management (global)</td><td><code>memory_target</code> &gt; 0</td></tr>
+<tr><td><b>ASMM</b>: automatic shared memory management (SGA only)</td><td><code>memory_target</code> = 0 and <code>sga_target</code> &gt; 0</td></tr>
+<tr><td><b>Manual</b></td><td>Everything is 0 except the individual sizes (<code>shared_pool_size</code>, <code>db_cache_size</code> …), like the multitenant TP (sga_target = 0, shared_pool_size = 376M)</td></tr>
+</table>
+
+<h3 id="ch2-3">2.3 Processes</h3>
+<ul>
+<li><b>User process</b> (<span class="fr">processus utilisateur</span>): starts when a user tries to connect (SQL*Plus, an application).</li>
+<li><b>Server process</b> (<span class="fr">processus serveur</span>): connects to the instance when the session opens and runs the SQL for the user. It has its own PGA.</li>
+<li><b>Background processes</b> (<span class="fr">processus d'arrière-plan</span>): started with the instance.</li>
+</ul>
+<table>
+<tr><th>Process</th><th>Role (learn the verbs)</th></tr>
+<tr><td><b>DBWn</b> Database Writer</td><td><b>Writes</b> the modified blocks (<i>dirty blocks</i>) from the buffer cache to the <b>datafiles</b>. <b>No synchronisation with COMMIT.</b></td></tr>
+<tr><td><b>LGWR</b> Log Writer</td><td>Writes the redo log buffer to the <b>redo log files</b> (all members of the current group). Triggered by: <b>COMMIT</b> · buffer <b>⅓ full</b> · <b>1 MB</b> of redo · every <b>3 s</b> · <b>before DBWn</b> writes (write-ahead) · log switch.</td></tr>
+<tr><td><b>CKPT</b> Checkpoint</td><td>At a checkpoint (<span class="fr">point de reprise / de contrôle</span>): <b>signals DBWn</b>, updates the <b>datafile headers</b> (SCN) and the <b>control files</b>.</td></tr>
+<tr><td><b>SMON</b> System Monitor</td><td><b>Instance recovery</b> at startup after a crash: replays the redo (roll forward), opens the DB, rolls back the uncommitted transactions.</td></tr>
+<tr><td><b>PMON</b> Process Monitor</td><td>Cleans up after a <b>failed user process</b>: rolls back its transaction and releases its locks (and resources).</td></tr>
+<tr><td>ARCn <i>(optional)</i></td><td>In <b>ARCHIVELOG</b> mode, copies the full redo log groups into <b>archived redo logs</b>.</td></tr>
+<tr><td>LREG</td><td>Registers the services with the listener (if the instance is down, there's no service → <code>ORA-12514</code>).</td></tr>
+</table>
+
+<div class="hook"><b>LGWR's triggers: “C-T-1-3-W”</b>
+<b style="text-transform:none;font-size:15.5px;letter-spacing:0">COMMIT · Tiers (⅓) du tampon · 1 Mo · 3 secondes · Write-ahead (avant DBWn)</b></div>
+
+<h3 id="ch2-4">2.4 The scenario: INSERT + COMMIT, step by step</h3>
+<p>This is architecture exercise 3, and it's very likely in the exam. Learn the five steps in order.</p>
+<figure>
+<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <g font-size="11.5" text-anchor="middle">
+  <rect x="8" y="20" width="142" height="150" rx="10" fill="#e8f0fa" stroke="#2f5f9e"/>
+  <circle cx="30" cy="40" r="13" fill="#2f5f9e"/><text x="30" y="45" fill="#fff" font-weight="700">1</text>
+  <text x="85" y="46" font-weight="700" font-size="12.5">Shared pool</text>
+  <text x="79" y="72">Parse: syntax,</text><text x="79" y="88">privileges (dictionary</text><text x="79" y="104">cache), execution plan</text><text x="79" y="120">(library cache, reused</text><text x="79" y="136">if already there)</text>
+  <rect x="164" y="20" width="142" height="150" rx="10" fill="#e8f0fa" stroke="#2f5f9e"/>
+  <circle cx="186" cy="40" r="13" fill="#2f5f9e"/><text x="186" y="45" fill="#fff" font-weight="700">2</text>
+  <text x="243" y="46" font-weight="700" font-size="12.5">Buffer cache</text>
+  <text x="235" y="72">The block is read</text><text x="235" y="88">(from disk if needed)</text><text x="235" y="104">and changed IN MEMORY</text><text x="235" y="120">→ “dirty block”.</text><text x="235" y="136">Undo created.</text>
+  <rect x="320" y="20" width="142" height="150" rx="10" fill="#e8f0fa" stroke="#2f5f9e"/>
+  <circle cx="342" cy="40" r="13" fill="#2f5f9e"/><text x="342" y="45" fill="#fff" font-weight="700">3</text>
+  <text x="400" y="46" font-weight="700" font-size="12.5">Redo log buffer</text>
+  <text x="391" y="72">A redo entry</text><text x="391" y="88">describing the change</text><text x="391" y="104">(data + undo) is</text><text x="391" y="120">written to the</text><text x="391" y="136">redo buffer</text>
+  <rect x="476" y="20" width="142" height="150" rx="10" fill="#e6f4ec" stroke="#2e7d4f" stroke-width="2"/>
+  <circle cx="498" cy="40" r="13" fill="#2e7d4f"/><text x="498" y="45" fill="#fff" font-weight="700">4</text>
+  <text x="556" y="46" font-weight="700" font-size="12.5" fill="#2e7d4f">COMMIT</text>
+  <text x="547" y="72">SCN assigned. LGWR</text><text x="547" y="88">writes the buffer to the</text><text x="547" y="104">REDO LOG FILES.</text><text x="547" y="120" font-weight="700">→ “Validation</text><text x="547" y="136" font-weight="700">effectuée”: durable</text>
+  <rect x="632" y="20" width="142" height="150" rx="10" fill="#fff" stroke="#5b6470" stroke-dasharray="5 4"/>
+  <circle cx="654" cy="40" r="13" fill="#5b6470"/><text x="654" y="45" fill="#fff" font-weight="700">5</text>
+  <text x="712" y="46" font-weight="700" font-size="12.5">Later…</text>
+  <text x="703" y="72">at a checkpoint,</text><text x="703" y="88">CKPT signals DBWn,</text><text x="703" y="104">DBWn writes the dirty</text><text x="703" y="120">blocks to the DATAFILES;</text><text x="703" y="136">CKPT updates headers</text>
+  <line x1="150" y1="95" x2="162" y2="95" stroke="#1f2328" marker-end="url(#a2)"/>
+  <line x1="306" y1="95" x2="318" y2="95" stroke="#1f2328" marker-end="url(#a2)"/>
+  <line x1="462" y1="95" x2="474" y2="95" stroke="#1f2328" marker-end="url(#a2)"/>
+  <line x1="618" y1="95" x2="630" y2="95" stroke="#1f2328" marker-end="url(#a2)"/>
+ </g>
+ <text x="390" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#b8442f">At step 4 the COMMIT is finished, but the block is NOT on disk yet.</text>
+ <text x="390" y="226" text-anchor="middle" font-size="12" fill="#5b6470">If the server crashes between 4 and 5, SMON replays the redo at restart (roll forward) → no data lost.</text>
+</svg>
+<figcaption>INSERT INTO employes VALUES (101,'Issam','SAFI'); COMMIT;</figcaption>
+</figure>
+
+<div class="key"><b>Why this design?</b>
+Writing a small sequential redo record is <b>fast</b>. Writing scattered data blocks is <b>slow</b>. So Oracle makes the COMMIT durable through the redo and writes the blocks later in batches. This is the <b>write-ahead</b> rule: the redo always reaches the disk <i>before</i> the blocks it protects.</div>
+
+<p><b>And a SELECT?</b> The server process looks for the blocks in the buffer cache. If they're not there, it reads them from the datafile and places a copy in the cache. Later requests need no physical read, which is a big performance gain.</p>
+
+<h3 id="ch2-5">2.5 Observing the architecture (TP1)</h3>
+<table>
+<tr><th>Question</th><th>View / command</th></tr>
+<tr><td>Instance: name, state, version, startup</td><td><code>SELECT instance_name, status, version, startup_time FROM v$instance;</code></td></tr>
+<tr><td>Database: name, open mode, log mode</td><td><code>SELECT name, open_mode, log_mode FROM v$database;</code></td></tr>
+<tr><td>Total SGA size</td><td><code>SHOW SGA</code> · <code>SELECT * FROM v$sga;</code></td></tr>
+<tr><td>SGA components in MB</td><td><code>SELECT name, ROUND(bytes/1024/1024,2) mo FROM v$sgainfo ORDER BY bytes DESC;</code> (leave out <i>Maximum SGA Size</i> and <i>Granule Size</i>: they aren't components)</td></tr>
+<tr><td>Dynamic SGA components</td><td><code>v$sga_dynamic_components</code></td></tr>
+<tr><td>PGA stats</td><td><code>v$pgastat</code>, filtered on <i>aggregate PGA target parameter</i>, <i>total PGA allocated</i>, <i>maximum PGA allocated</i></td></tr>
+<tr><td>Active background processes</td><td><code>SELECT name, description FROM v$bgprocess WHERE paddr &lt;&gt; '00' ORDER BY name;</code></td></tr>
+<tr><td>OS processes</td><td><code>v$process</code> (spid, program) · Linux: <code>ps -ef | grep ora_</code> · Windows: <b>one</b> <code>oracle.exe</code> with <b>threads</b></td></tr>
+<tr><td>Files</td><td><code>v$datafile</code> (name, con_id) · <code>v$logfile</code> (member) · <code>v$controlfile</code> (name)</td></tr>
+<tr><td>Alert log folder</td><td><code>SELECT value FROM v$diag_info WHERE name='Diag Trace';</code> → file <code>alert_&lt;SID&gt;.log</code></td></tr>
+<tr><td>Memory parameters</td><td><code>SELECT name, value FROM v$parameter WHERE name IN ('sga_target','sga_max_size','pga_aggregate_target','memory_target','memory_max_target');</code></td></tr>
+</table>
+
+<div class="trap"><b>TP1 pitfalls the teacher pointed out</b>
+<ul>
+<li><code>PADDR = '00'</code> in <code>V$BGPROCESS</code> means the process is <b>not started</b>. Any other value is the address of the running process.</li>
+<li>Windows shows <b>a single oracle.exe</b>, because the background processes are <b>threads</b> of one process. Linux shows one <code>ora_xxxx_SID</code> process each.</li>
+<li>Don't divide all of <code>V$PGASTAT</code> by 1024²: some rows are percentages or counters. Filter first.</li>
+<li>The alert log is <b>not purged automatically</b>: counting <i>Starting ORACLE instance</i> gives the full startup history.</li>
+<li>Several <b>control files</b> in production (multiplexed): they're critical. With only one, losing it means <code>ORA-00205</code> and the DB can't mount.</li>
+</ul></div>
+
+<div class="ex"><h4>Your turn: classic course questions</h4>
+<ol>
+<li>Name the 3 families of database files and what each contains.</li>
+<li>Why can <code>sga_target</code> and <code>pga_aggregate_target</code> be 0 while the SGA exists?</li>
+<li>You see <code>memory_target = 2G</code>, SGA = 1.2G, PGA target = 0. Is that consistent?</li>
+<li>Explain the role of CKPT in one sentence.</li>
+</ol>
+<details><summary>Correction</summary><div>
+<ol>
+<li><b>Datafiles</b>: the data (tables, indexes, dictionary, undo). <b>Redo log files</b>: a record of all changes, used for recovery. <b>Control files</b>: the structure and integrity of the DB (file names and locations, SCN, checkpoint info, log sequence).</li>
+<li>Because the instance is in <b>AMM</b> (<code>memory_target</code> &gt; 0). The value 0 means “no minimum”; Oracle distributes <code>memory_target</code> between SGA and PGA itself.</li>
+<li>Yes. In AMM, SGA + PGA ≤ memory_target: 2G − 1.2G = about 0.8G available for the PGA.</li>
+<li>At a checkpoint, CKPT signals DBWn to write the dirty blocks, then writes the checkpoint SCN into the datafile headers and the control files.</li>
+</ol></div></details>
+</div>
+
+<h3>Flashcards: chapter 2</h3>
+<div class="deck" data-deck="ch2"></div>
+<h3>Quick quiz: chapter 2</h3>
+<div class="quiz" data-quiz="ch2"></div>
+<label class="gotit"><input type="checkbox" data-sec="ch2"> I can draw the architecture and explain INSERT + COMMIT without looking</label>
+
+<!-- ============================================================ -->
+<h2 id="ch3"><span class="num">3</span>Managing the instance: parameters, startup, shutdown</h2>
+<p><span class="chip">Source: Cours administration instance · TP2</span><span class="chip">≈ 75 min</span></p>
+
+<div class="box warm"><b>Warm-up</b>
+<ol>
+<li>You run <code>ALTER SYSTEM SET processes=320;</code>. What happens?</li>
+<li>In which state can you query <code>V$DATABASE</code> but not <code>DBA_USERS</code>?</li>
+<li>Which shutdown mode needs recovery at the next startup?</li>
+</ol>
+<details><summary>Reveal</summary><div>1. <code>ORA-02095</code>: <code>processes</code> is <b>static</b>, so you must add <code>SCOPE=SPFILE</code> and restart. · 2. <b>MOUNT</b>. · 3. <b>ABORT</b> (SMON does it automatically).</div></details>
+</div>
+
+<h3 id="ch3-1">3.1 Parameter files: SPFILE vs PFILE</h3>
+<table>
+<tr><th></th><th>SPFILE (server parameter file)</th><th>PFILE (init.ora)</th></tr>
+<tr><td>Format</td><td><b>Binary</b> (don't edit by hand)</td><td><b>Text</b>, edited with a text editor</td></tr>
+<tr><td>Changed by</td><td><code>ALTER SYSTEM SET … SCOPE=…</code>, <b>persistent</b></td><td>The editor; takes effect at the next restart</td></tr>
+<tr><td>Name</td><td><code>spfile&lt;SID&gt;.ora</code></td><td><code>init&lt;SID&gt;.ora</code></td></tr>
+</table>
+
+<h4>Search order at STARTUP (without PFILE=)</h4>
+<figure>
+<svg viewBox="0 0 780 170" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <g font-size="13" text-anchor="middle" font-weight="700">
+  <rect x="10" y="20" width="160" height="46" rx="23" fill="#e8f0fa" stroke="#2f5f9e"/><text x="90" y="48">spfile&lt;SID&gt;.ora ?</text>
+  <rect x="215" y="20" width="160" height="46" rx="23" fill="#e8f0fa" stroke="#2f5f9e"/><text x="295" y="48">spfile.ora ?</text>
+  <rect x="420" y="20" width="160" height="46" rx="23" fill="#fdf3dc" stroke="#9a6b00"/><text x="500" y="48">init&lt;SID&gt;.ora ?</text>
+  <rect x="625" y="20" width="148" height="46" rx="10" fill="#fbeae6" stroke="#b8442f"/><text x="699" y="40" fill="#b8442f">Échec</text><text x="699" y="57" font-size="11" fill="#b8442f">ORA-01078 / LRM-00109</text>
+ </g>
+ <g font-size="11.5" fill="#5b6470"><text x="181" y="36">non</text><text x="386" y="36">non</text><text x="591" y="36">non</text></g>
+ <line x1="170" y1="43" x2="213" y2="43" stroke="#1f2328" marker-end="url(#a3)"/>
+ <line x1="375" y1="43" x2="418" y2="43" stroke="#1f2328" marker-end="url(#a3)"/>
+ <line x1="580" y1="43" x2="623" y2="43" stroke="#1f2328" marker-end="url(#a3)"/>
+ <line x1="90" y1="66" x2="90" y2="118" stroke="#2e7d4f" stroke-width="2" marker-end="url(#a3)"/>
+ <line x1="295" y1="66" x2="295" y2="118" stroke="#2e7d4f" stroke-width="2" marker-end="url(#a3)"/>
+ <line x1="500" y1="66" x2="500" y2="118" stroke="#2e7d4f" stroke-width="2" marker-end="url(#a3)"/>
+ <g font-size="11.5" fill="#2e7d4f"><text x="98" y="96">oui</text><text x="303" y="96">oui</text><text x="508" y="96">oui</text></g>
+ <rect x="10" y="120" width="570" height="38" rx="8" fill="#e6f4ec" stroke="#2e7d4f"/>
+ <text x="295" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e7d4f">The first file found is used to start the instance</text>
+</svg>
+<figcaption>SPFILEs are searched first. Is the instance using an SPFILE? <code>SHOW PARAMETER spfile</code>: an empty value means it started with a PFILE.</figcaption>
+</figure>
+
+<h4>Creating one from the other: 4 valid commands</h4>
+<table>
+<tr><th></th><th>from a PFILE</th><th>from an SPFILE</th><th>from memory</th></tr>
+<tr><td><b>Create an SPFILE</b></td><td><code>CREATE SPFILE FROM PFILE</code></td><td class="ko">✗ impossible</td><td><code>CREATE SPFILE FROM MEMORY</code></td></tr>
+<tr><td><b>Create a PFILE</b></td><td class="ko">✗ impossible</td><td><code>CREATE PFILE FROM SPFILE</code></td><td><code>CREATE PFILE FROM MEMORY</code></td></tr>
+</table>
+<pre><span class="k">CREATE PFILE</span>=<span class="o">'D:\TP_ORACLE\init_tp.ora'</span> <span class="k">FROM SPFILE</span>;     <span class="c">-- backup before changing anything</span>
+<span class="k">STARTUP PFILE</span>=<span class="o">'D:\TP_ORACLE\init_tp.ora'</span>                <span class="c">-- start with a given PFILE</span>
+<span class="k">CREATE SPFILE</span>=<span class="o">'D:\TP_ORACLE\spfile_memoire.ora'</span> <span class="k">FROM MEMORY</span>;</pre>
+<div class="key"><b>When do you use FROM MEMORY?</b> When the SPFILE is lost or damaged but the instance is still running. You rebuild the file from the values in memory. (Another way out: the parameter list printed in the <b>alert log</b> at each startup.)</div>
+
+<h3 id="ch3-2">3.2 Dynamic vs static parameters</h3>
+<p>You can read the type in <code>V$PARAMETER.ISSYS_MODIFIABLE</code>:</p>
+<table>
+<tr><th>ISSYS_MODIFIABLE</th><th>Type</th><th>Effect</th><th>Examples</th></tr>
+<tr><td><code>IMMEDIATE</code></td><td>Dynamic</td><td>Immediate effect on the instance</td><td><code>open_cursors</code>, <code>log_archive_dest</code>, <code>memory_target</code></td></tr>
+<tr><td><code>DEFERRED</code></td><td>Dynamic</td><td>Only for sessions opened <b>after</b> the change</td><td>(with the <code>DEFERRED</code> keyword)</td></tr>
+<tr><td><code>FALSE</code></td><td><b>Static</b></td><td><b>Restart required</b> → <code>SCOPE=SPFILE</code></td><td><code>processes</code>, <code>control_files</code>, <code>memory_max_target</code>, <code>sga_max_size</code></td></tr>
+</table>
+<pre><span class="k">ALTER SYSTEM SET</span> nom = valeur
+   [<span class="k">COMMENT</span> = <span class="o">'texte'</span>]   [<span class="k">DEFERRED</span>]
+   [<span class="k">SCOPE</span> = MEMORY | SPFILE | BOTH]       <span class="c">-- default: BOTH with an SPFILE, MEMORY with a PFILE</span>
+   [<span class="k">SID</span> = <span class="o">'*'</span> | <span class="o">'orcl'</span>];                  <span class="c">-- RAC: '*' = all instances</span></pre>
+
+<h3 id="ch3-3">3.3 SCOPE: the table to know by heart</h3>
+<table>
+<tr><th>SCOPE</th><th>Instance memory</th><th>SPFILE</th><th>After restart</th></tr>
+<tr><td><code>MEMORY</code></td><td class="ok">new value</td><td>unchanged</td><td>old value (lost)</td></tr>
+<tr><td><code>SPFILE</code></td><td>unchanged</td><td class="ok">new value</td><td class="ok">new value</td></tr>
+<tr><td><code>BOTH</code></td><td class="ok">new value</td><td class="ok">new value</td><td class="ok">new value</td></tr>
+</table>
+
+<h4>Which SCOPE works in which case (error matrix)</h4>
+<table>
+<tr><th>Case</th><th>MEMORY</th><th>SPFILE</th><th>BOTH</th><th>no SCOPE</th></tr>
+<tr><td>Dynamic, instance on <b>SPFILE</b></td><td>OK, lost at restart</td><td>OK, at restart</td><td class="ok">OK</td><td>= BOTH</td></tr>
+<tr><td>Static, instance on <b>SPFILE</b></td><td class="ko">ORA-02095</td><td class="ok">OK, at restart</td><td class="ko">ORA-02095</td><td class="ko">ORA-02095</td></tr>
+<tr><td>Dynamic, instance on <b>PFILE</b></td><td class="ok">OK (only option)</td><td class="ko">ORA-32001</td><td class="ko">ORA-32001</td><td>= MEMORY</td></tr>
+<tr><td>Static, instance on <b>PFILE</b></td><td class="ko">ORA-02095</td><td class="ko">ORA-32001</td><td class="ko">error</td><td class="ko">error</td></tr>
+</table>
+<div class="hook"><b>Remember the two errors</b>
+<b style="text-transform:none;letter-spacing:0;font-size:15px">ORA-02095 = “static parameter, you can't touch it live”</b> → use SCOPE=SPFILE and restart.<br>
+<b style="text-transform:none;letter-spacing:0;font-size:15px">ORA-32001 = “you asked to write to an SPFILE, but none is in use”</b> → the instance started with a PFILE.<br>
+For a static parameter on a PFILE: edit the .ora file and restart.</div>
+
+<h4>Checking: the 3 views</h4>
+<table>
+<tr><th>View</th><th>Shows</th></tr>
+<tr><td><code>V$PARAMETER</code></td><td>Values seen by <b>the current session</b></td></tr>
+<tr><td><code>V$SYSTEM_PARAMETER</code></td><td>Values of the <b>instance</b></td></tr>
+<tr><td><code>V$SPPARAMETER</code></td><td>Values stored in the <b>SPFILE</b></td></tr>
+</table>
+<pre><span class="k">SELECT</span> name, value, issys_modifiable, isses_modifiable, ismodified
+<span class="k">FROM</span> v$parameter <span class="k">WHERE</span> name = <span class="o">'open_cursors'</span>;
+<span class="k">ALTER SYSTEM RESET</span> open_cursors <span class="k">SCOPE</span>=SPFILE;      <span class="c">-- removes it from the SPFILE (back to default)</span>
+<span class="k">ALTER SESSION SET</span> nls_date_format = <span class="o">'DD/MM/YYYY'</span>; <span class="c">-- current session only</span></pre>
+
+<div class="worked"><b>Worked example: TP2 exercises 2 and 3 (dynamic, then static)</b>
+<pre><span class="c">-- DYNAMIC: open_cursors 300 → 400, immediate + persistent</span>
+<span class="k">SHOW PARAMETER</span> open_cursors                    <span class="c">-- 300</span>
+<span class="k">ALTER SYSTEM SET</span> open_cursors=400 <span class="k">SCOPE</span>=BOTH;
+<span class="c">-- V$PARAMETER = 400, V$SYSTEM_PARAMETER = 400, V$SPPARAMETER = 400</span>
+<span class="k">ALTER SYSTEM SET</span> open_cursors=300 <span class="k">SCOPE</span>=BOTH;   <span class="c">-- put the original value back</span>
+
+<span class="c">-- STATIC: processes +20</span>
+<span class="k">ALTER SYSTEM SET</span> processes=320;                <span class="c">-- ORA-02095</span>
+<span class="k">ALTER SYSTEM SET</span> processes=320 <span class="k">SCOPE</span>=SPFILE;   <span class="c">-- OK</span>
+<span class="c">-- before restart: V$PARAMETER = 300 ; V$SPPARAMETER = 320</span>
+<span class="k">SHUTDOWN IMMEDIATE</span>
+<span class="k">STARTUP</span>
+<span class="k">SHOW PARAMETER</span> processes                       <span class="c">-- 320</span>
+<span class="k">SHOW PARAMETER</span> sessions                        <span class="c">-- has changed too!</span></pre>
+<p><b>Why did <code>sessions</code> change?</b> It's a <b>derived parameter</b>: its default value is calculated from <code>processes</code> (≈ 1.5 × processes + 22). Change processes and sessions follows.</p>
+<p><b>TP2 question: what if SCOPE=MEMORY?</b> V$PARAMETER and V$SYSTEM_PARAMETER show 400, V$SPPARAMETER still shows 300, and after a restart it's back to 300. <b>SCOPE=SPFILE?</b> V$PARAMETER/V$SYSTEM_PARAMETER = 300, V$SPPARAMETER = 400, and 400 after the restart.</p>
+</div>
+
+<h3 id="ch3-4">3.4 Administrator connections: SYSDBA vs SYSOPER</h3>
+<table>
+<tr><th></th><th>SYSDBA</th><th>SYSOPER</th></tr>
+<tr><td>Role</td><td>Full administrator</td><td>Operator</td></tr>
+<tr><td>Start / stop</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
+<tr><td>Create a database</td><td class="ok">Yes</td><td class="ko">No</td></tr>
+<tr><td>Access to data</td><td>Yes (schema SYS)</td><td>No (schema PUBLIC)</td></tr>
+</table>
+<p>Authentication: <b>OS</b> (<code>sqlplus / as sysdba</code>, the user is in the <code>dba</code> / <code>ORA_DBA</code> group) or the <b>password file</b> (<code>sqlplus sys@service as sysdba</code>).</p>
+<div class="trap"><b>ORA-12514 after a SHUTDOWN</b>
+If the instance is stopped, the listener has <b>no registered service</b> (LREG registers it only while the instance is up). So <code>connect sys@orcl as sysdba</code> fails with ORA-12514. <b>Fix:</b> connect <b>locally</b> with <code>connect / as sysdba</code> (check ORACLE_SID), then <code>STARTUP</code>.</div>
+
+<h3 id="ch3-5">3.5 Startup states: NOMOUNT → MOUNT → OPEN</h3>
+<figure>
+<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <!-- stairs -->
+ <rect x="10" y="230" width="170" height="60" rx="8" fill="#f4f2ee" stroke="#5b6470"/>
+ <text x="95" y="256" text-anchor="middle" font-size="14" font-weight="800">SHUTDOWN</text>
+ <text x="95" y="276" text-anchor="middle" font-size="11">instance stopped</text>
+ <rect x="200" y="165" width="180" height="125" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/>
+ <text x="290" y="188" text-anchor="middle" font-size="14" font-weight="800" fill="#2f5f9e">NOMOUNT</text>
+ <g font-size="11" text-anchor="middle"><text x="290" y="207">reads SPFILE/PFILE</text><text x="290" y="222">allocates SGA + starts processes</text><text x="290" y="237">opens the alert log</text><text x="290" y="256" font-weight="700">STATUS = STARTED</text></g>
+ <rect x="400" y="100" width="180" height="190" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/>
+ <text x="490" y="123" text-anchor="middle" font-size="14" font-weight="800" fill="#2f5f9e">MOUNT</text>
+ <g font-size="11" text-anchor="middle"><text x="490" y="142">reads the CONTROL FILE</text><text x="490" y="157">(knows where the files are)</text><text x="490" y="176" font-weight="700">STATUS = MOUNTED</text><text x="490" y="191" font-weight="700">OPEN_MODE = MOUNTED</text></g>
+ <rect x="600" y="35" width="170" height="255" rx="8" fill="#e6f4ec" stroke="#2e7d4f" stroke-width="2"/>
+ <text x="685" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#2e7d4f">OPEN</text>
+ <g font-size="11" text-anchor="middle"><text x="685" y="77">opens DATAFILES</text><text x="685" y="92">and REDO LOGS</text><text x="685" y="111" font-weight="700">STATUS = OPEN</text><text x="685" y="126" font-weight="700">READ WRITE</text></g>
+ <!-- arrows -->
+ <line x1="180" y1="245" x2="198" y2="200" stroke="#1f2328" marker-end="url(#a4)"/>
+ <line x1="380" y1="180" x2="398" y2="135" stroke="#1f2328" marker-end="url(#a4)"/>
+ <line x1="580" y1="115" x2="598" y2="70" stroke="#1f2328" marker-end="url(#a4)"/>
+ <text x="140" y="190" font-size="10.5" fill="#5b6470">STARTUP NOMOUNT</text>
+ <text x="300" y="118" font-size="10.5" fill="#5b6470">ALTER DATABASE MOUNT</text>
+ <text x="470" y="50" font-size="10.5" fill="#5b6470">ALTER DATABASE OPEN</text>
+ <!-- what works -->
+ <g font-size="10.5">
+  <text x="210" y="276" fill="#2e7d4f">✓ V$INSTANCE</text><text x="295" y="276" fill="#b8442f">✗ V$DATABASE</text>
+  <text x="408" y="214" fill="#2e7d4f">✓ V$INSTANCE ✓ V$DATABASE</text>
+  <text x="408" y="230" fill="#2e7d4f">✓ V$LOG, V$DATAFILE</text>
+  <text x="408" y="250" fill="#b8442f">✗ DBA_USERS (dictionary</text>
+  <text x="408" y="265" fill="#b8442f">  is in the datafiles)</text>
+  <text x="610" y="160" fill="#2e7d4f">✓ everything</text>
+  <text x="610" y="176" fill="#2e7d4f">✓ DBA_USERS</text>
+  <text x="610" y="192" fill="#2e7d4f">✓ users connect</text>
+ </g>
+</svg>
+<figcaption>Each stage opens one more family of files: parameter file → control file → datafiles + redo logs.</figcaption>
+</figure>
+
+<table>
+<tr><th>Phase</th><th>V$INSTANCE (STATUS)</th><th>V$DATABASE (OPEN_MODE)</th><th>DBA_USERS</th></tr>
+<tr><td>NOMOUNT</td><td>STARTED</td><td class="ko">ORA-01507 database not mounted</td><td class="ko">error (not available)</td></tr>
+<tr><td>MOUNT</td><td>MOUNTED</td><td>MOUNTED</td><td class="ko">ORA-01219 database not open</td></tr>
+<tr><td>OPEN</td><td>OPEN</td><td>READ WRITE</td><td class="ok">OK</td></tr>
+</table>
+<p>TP2 4.3: <code>ALTER DATABASE OPEN</code> straight from NOMOUNT also fails with <code>ORA-01507</code>, because you can't open a database that isn't mounted. Go through MOUNT first.</p>
+<p><b>Multitenant reminder:</b> after <code>STARTUP</code> of the CDB, the PDBs stay <b>MOUNTED</b> unless a state was saved → <code>ALTER PLUGGABLE DATABASE ALL OPEN;</code></p>
+
+<table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>STARTUP [NOMOUNT|MOUNT|OPEN]</code></td><td>Target state (OPEN by default)</td></tr>
+<tr><td><code>STARTUP RESTRICT</code></td><td>Only users with <code>RESTRICTED SESSION</code> can connect</td></tr>
+<tr><td><code>STARTUP PFILE=fichier</code></td><td>Start with this parameter file</td></tr>
+<tr><td><code>STARTUP FORCE</code></td><td><code>SHUTDOWN ABORT</code> + <code>STARTUP</code></td></tr>
+<tr><td><code>ALTER DATABASE MOUNT | OPEN</code></td><td>Move to the next state</td></tr>
+<tr><td><code>ALTER DATABASE OPEN READ ONLY</code></td><td>Open read-only</td></tr>
+<tr><td><code>ALTER SYSTEM ENABLE | DISABLE RESTRICTED SESSION</code></td><td>Switch restricted mode on/off while open</td></tr>
+</table>
+
+<h3 id="ch3-6">3.6 Shutdown modes</h3>
+<table>
+<tr><th>Mode</th><th>New connections</th><th>Open sessions / transactions</th><th>Recovery at restart?</th></tr>
+<tr><td><b>NORMAL</b> (default)</td><td>refused</td><td>Waits for <b>all users to disconnect</b></td><td>No</td></tr>
+<tr><td><b>TRANSACTIONAL</b></td><td>refused</td><td>Waits for the <b>transactions to end</b>, then disconnects</td><td>No</td></tr>
+<tr><td><b>IMMEDIATE</b> (the usual one)</td><td>refused</td><td><b>Rolls back</b> the transactions, then disconnects</td><td>No</td></tr>
+<tr><td><b>ABORT</b></td><td>refused</td><td>Brutal stop: <b>no rollback, no checkpoint</b></td><td class="ko">Yes, automatic (SMON)</td></tr>
+</table>
+<div class="hook"><b>Order: from slowest/most polite to fastest/most brutal</b>
+<b style="text-transform:none;letter-spacing:0;font-size:15.5px">N → T → I → A</b> “<b>N</b>ever <b>T</b>rust <b>I</b>mpatient <b>A</b>dmins”. The faster the mode, the more it sacrifices the work in progress. ABORT does <b>not</b> damage the database.</div>
+
+<div class="worked"><b>Worked example: TP2 exercise 5 (2 terminals)</b>
+<table>
+<tr><th>Mode</th><th>What you see</th><th>Fate of the transaction</th><th>Rows after restart</th></tr>
+<tr><td>TRANSACTIONAL (row 1 not committed)</td><td>Terminal A <b>waits</b>. As soon as B commits, B is disconnected and the shutdown finishes.</td><td>Committed → kept</td><td>1</td></tr>
+<tr><td>IMMEDIATE (row 2 not committed)</td><td>Stops right away; session B is killed (its next command fails, e.g. ORA-03113/03135, “not connected”).</td><td>Rolled back</td><td>1</td></tr>
+<tr><td>ABORT (row 3 not committed)</td><td>Instant stop.</td><td>Not committed → undone at restart by recovery</td><td>1</td></tr>
+</table>
+<p><b>After ABORT, is the DB damaged?</b> No. At startup <b>SMON</b> performs <b>instance recovery</b>. The alert log shows lines like <i>Beginning crash recovery of 1 threads … Completed crash recovery</i>.</p>
+</div>
+
+<h3 id="ch3-7">3.7 Instance recovery</h3>
+<figure>
+<svg viewBox="0 0 780 120" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <g font-size="12" text-anchor="middle">
+  <rect x="5" y="20" width="130" height="60" rx="8" fill="#fbeae6" stroke="#b8442f"/><text x="70" y="46" font-weight="700">Crash or</text><text x="70" y="63" font-weight="700">SHUTDOWN ABORT</text>
+  <rect x="160" y="20" width="140" height="60" rx="8" fill="#f4f2ee" stroke="#1f2328"/><text x="230" y="46">Start from the</text><text x="230" y="63">last checkpoint</text>
+  <rect x="325" y="20" width="160" height="60" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/><text x="405" y="44" font-weight="700">ROLL FORWARD</text><text x="405" y="61">SMON replays the redo</text><text x="405" y="75" font-size="10.5">(committed or not)</text>
+  <rect x="510" y="20" width="140" height="60" rx="8" fill="#f1ecf8" stroke="#6a4c9c"/><text x="580" y="44" font-weight="700">ROLL BACK</text><text x="580" y="61">uncommitted txns</text><text x="580" y="75" font-size="10.5">undone with UNDO</text>
+  <rect x="675" y="20" width="100" height="60" rx="8" fill="#e6f4ec" stroke="#2e7d4f"/><text x="725" y="46" font-weight="700">DB OPEN</text><text x="725" y="63">consistent</text>
+ </g>
+ <line x1="135" y1="50" x2="158" y2="50" stroke="#1f2328" marker-end="url(#a5)"/>
+ <line x1="300" y1="50" x2="323" y2="50" stroke="#1f2328" marker-end="url(#a5)"/>
+ <line x1="485" y1="50" x2="508" y2="50" stroke="#1f2328" marker-end="url(#a5)"/>
+ <line x1="650" y1="50" x2="673" y2="50" stroke="#1f2328" marker-end="url(#a5)"/>
+ <text x="390" y="108" text-anchor="middle" font-size="12" fill="#5b6470">No DBA action needed. Target recovery time: parameter fast_start_mttr_target.</text>
+</svg>
+</figure>
+
+<h3 id="ch3-8">3.8 Restricted mode and read-only (TP2 ex. 6)</h3>
+<pre><span class="c">-- in the PDB, as SYSDBA</span>
+<span class="k">ALTER SYSTEM ENABLE RESTRICTED SESSION</span>;     <span class="c">-- tp_user → ORA-01035 (needs RESTRICTED SESSION)</span>
+<span class="k">ALTER SYSTEM DISABLE RESTRICTED SESSION</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> <span class="k">CLOSE IMMEDIATE</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> <span class="k">OPEN READ ONLY</span>;     <span class="c">-- INSERT → ORA-16000 (read-only access)</span>
+<span class="k">ALTER PLUGGABLE DATABASE</span> <span class="k">CLOSE IMMEDIATE</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> <span class="k">OPEN</span>;               <span class="c">-- back to READ WRITE</span></pre>
+<p><b>When do you use restricted mode?</b> For maintenance: data loads, export/import, structure changes, when you need the DB open but without ordinary users.</p>
+
+<h3 id="ch3-9">3.9 Memory in practice + troubleshooting</h3>
+<pre><span class="k">SELECT</span> * <span class="k">FROM</span> v$memory_target_advice;  <span class="c">-- also v$sga_target_advice, v$pga_target_advice</span>
+<span class="k">ALTER SYSTEM SET</span> memory_target=3G <span class="k">SCOPE</span>=BOTH;   <span class="c">-- dynamic, capped by memory_max_target (static)</span>
+<span class="c">-- V$PGASTAT: 'over allocation count' = 0 → PGA target is big enough</span></pre>
+<table>
+<tr><th>Error</th><th>Likely cause</th><th>Action</th></tr>
+<tr><td><code>ORA-01034</code></td><td>Instance not started, or wrong SID</td><td>Check the service and ORACLE_SID, then STARTUP</td></tr>
+<tr><td><code>ORA-12560</code></td><td>Windows: SID not set</td><td><code>set ORACLE_SID=orcl</code></td></tr>
+<tr><td><code>ORA-12514</code></td><td>Listener has no such service (instance down, PDB closed)</td><td>Local connection <code>/ as sysdba</code></td></tr>
+<tr><td><code>ORA-01031</code></td><td>Insufficient privileges</td><td>OS user in the dba / ORA_DBA group, or grant</td></tr>
+<tr><td><code>ORA-00205</code></td><td>Control file unreadable</td><td>Copy a healthy copy (multiplexed) in its place</td></tr>
+<tr><td><code>ORA-01078</code></td><td>Parameter file unreadable or not found</td><td>Check the PFILE path</td></tr>
+</table>
+
+<div class="ex"><h4>Your turn: TP2 exercise 7 (start with a PFILE)</h4>
+<p>The instance has been restarted with <code>STARTUP PFILE='D:\TP_ORACLE\init_tp.ora'</code>.</p>
+<ol><li>What does <code>SHOW PARAMETER spfile</code> display?</li>
+<li>What do <code>ALTER SYSTEM SET open_cursors=500 SCOPE=SPFILE;</code> and then <code>… SCOPE=MEMORY;</code> give?</li>
+<li>How do you get back to the SPFILE?</li>
+<li>Write the commands that create <code>init_memoire.ora</code> and <code>spfile_memoire.ora</code> from memory.</li></ol>
+<details><summary>Correction</summary><div>
+<ol><li>An <b>empty</b> value: no SPFILE is in use.</li>
+<li><code>SCOPE=SPFILE</code> → <b>ORA-32001</b> (writing to an SPFILE requested, but none is in use). <code>SCOPE=MEMORY</code> → OK, but lost at the next restart.</li>
+<li><code>SHUTDOWN IMMEDIATE</code> then a normal <code>STARTUP</code> (without PFILE=): the search finds spfile&lt;SID&gt;.ora first. <code>SHOW PARAMETER spfile</code> shows the path again.</li>
+<li><pre><span class="k">CREATE PFILE</span>=<span class="o">'D:\TP_ORACLE\init_memoire.ora'</span> <span class="k">FROM MEMORY</span>;
+<span class="k">CREATE SPFILE</span>=<span class="o">'D:\TP_ORACLE\spfile_memoire.ora'</span> <span class="k">FROM MEMORY</span>;</pre></li></ol>
+</div></details>
+</div>
+
+<div class="ex"><h4>Your turn: two ways to know whether the instance uses an SPFILE (TP2 1.1)</h4>
+<details><summary>Correction</summary><div>
+<pre><span class="k">SHOW PARAMETER</span> spfile          <span class="c">-- a path → SPFILE ; empty → PFILE</span>
+<span class="k">SELECT</span> value <span class="k">FROM</span> v$parameter <span class="k">WHERE</span> name = <span class="o">'spfile'</span>;
+<span class="k">SELECT</span> COUNT(*) <span class="k">FROM</span> v$spparameter <span class="k">WHERE</span> isspecified = <span class="o">'TRUE'</span>;   <span class="c">-- &gt; 0 → SPFILE</span></pre>
+<p><b>Why back up a PFILE before changing things?</b> If a bad value stops the instance from starting (SPFILE unusable), you can restart with <code>STARTUP PFILE=…</code> and rebuild the SPFILE.</p>
+</div></details>
+</div>
+
+<h3>Flashcards: chapter 3</h3>
+<div class="deck" data-deck="ch3"></div>
+<h3>Quick quiz: chapter 3</h3>
+<div class="quiz" data-quiz="ch3"></div>
+<label class="gotit"><input type="checkbox" data-sec="ch3"> I can fill in the SCOPE table and the startup table without looking</label>
+
+<!-- ============================================================ -->
+<h2 id="ch4"><span class="num">4</span>Redo log files (<span class="fr">fichiers de journalisation</span>)</h2>
+<p><span class="chip">Source: Fichiers_de_journalisation · Tuto Redolog · TP4</span><span class="chip">≈ 90 min, the most detailed chapter</span></p>
+
+<div class="box warm"><b>Warm-up</b>
+<ol>
+<li>Why can't you drop the CURRENT group?</li>
+<li>How do you make redo log groups bigger?</li>
+<li>Redo vs undo: which one <i>redoes</i> and which one <i>undoes</i>?</li>
+</ol>
+<details><summary>Reveal</summary><div>1. LGWR is writing into it (<code>ORA-01623</code>): do a <code>SWITCH LOGFILE</code> first. · 2. You <b>never resize</b> an existing group: create new, bigger groups, switch to them, then drop the old ones. · 3. Redo redoes (recovery), undo undoes (ROLLBACK, read consistency).</div></details>
+</div>
+
+<h3 id="ch4-1">4.1 What a redo log is and why it exists</h3>
+<p>A <b>redo log</b> is a file that records <b>in chronological order all the changes</b> made in the database (INSERT, UPDATE, DELETE, DDL), so they can be <b>redone after a failure</b>.</p>
+<p>Question from the course: <i>what happens if the server stops before DBWn has written the blocks?</i> The blocks are lost from memory, but their changes are in the redo. At restart they are replayed. Nothing committed is lost.</p>
+<table>
+<tr><th>Use</th><th>Explanation</th></tr>
+<tr><td><b>Durability</b></td><td>A COMMIT is durable <b>as soon as its redo is written</b> to disk</td></tr>
+<tr><td><b>Recovery</b></td><td>Instance recovery (automatic, online redo) · media recovery (restore + recover, with archived and online redo)</td></tr>
+<tr><td><b>Replication / analysis</b></td><td>Data Guard, LogMiner, GoldenGate</td></tr>
+</table>
+
+<h4>What's inside: redo record and change vectors</h4>
+<ul>
+<li><b>Redo record</b> (<span class="fr">enregistrement de redo</span>) = header (<b>SCN</b>, time, thread number) + one or more <b>change vectors</b>.</li>
+<li><b>Change vector</b> = the description of the change to <b>one block</b>, e.g. “file 4, block 1203: SAL 2500 → 3000”.</li>
+<li>One UPDATE produces at least <b>2 change vectors</b>: one for the <b>data</b> block, one for the <b>undo</b> block (in DUMP LOGFILE: OP:11.x = data row, OP:5.x = undo).</li>
+<li>It does <b>not</b> contain the entire block, nor SELECTs.</li>
+<li><b>SCN</b> (System Change Number) = Oracle's <b>logical clock</b>; it's assigned at COMMIT and identifies the transaction.</li>
+</ul>
+
+<table>
+<tr><th></th><th>REDO</th><th>UNDO</th></tr>
+<tr><td>Role</td><td><b>Redo</b> a change</td><td><b>Undo</b> a change</td></tr>
+<tr><td>Used for</td><td>Recovery after a failure</td><td>ROLLBACK, read consistency</td></tr>
+<tr><td>Stored in</td><td>Redo log <b>files</b></td><td><b>UNDO tablespace</b></td></tr>
+</table>
+<div class="hook"><b>One line</b><b style="text-transform:none;letter-spacing:0;font-size:16px">« Le redo refait, l'undo défait. »</b> And the undo is itself protected by redo, so a rollback is still possible after a crash.</div>
+
+<h3 id="ch4-2">4.2 Groups, members, multiplexing</h3>
+<ul>
+<li><b>Group</b> (<span class="fr">groupe</span>) = a set of <b>identical</b> files, the <b>unit of writing</b>. LGWR writes into <b>one group at a time</b>.</li>
+<li><b>Member</b> (<span class="fr">membre</span>) = one file in a group, a <b>copy</b> of the same content. LGWR writes to <b>all members</b> of the current group <b>at the same time</b>.</li>
+<li><b>Multiplexing</b> = several members per group, <b>on different disks</b>.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8442f"/></marker></defs>
+ <rect x="10" y="42" width="90" height="50" rx="8" fill="#fff" stroke="#1f2328" stroke-width="2"/><text x="55" y="72" text-anchor="middle" font-weight="800" font-size="14">LGWR</text>
+ <rect x="215" y="30" width="170" height="192" rx="10" fill="#e8f0fa" stroke="#2f5f9e" stroke-dasharray="5 4"/>
+ <rect x="475" y="30" width="170" height="192" rx="10" fill="#fdf3dc" stroke="#9a6b00" stroke-dasharray="5 4"/>
+ <text x="300" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#2f5f9e">DISK 1</text>
+ <text x="560" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6b00">DISK 2</text>
+ <g font-size="12" text-anchor="middle">
+  <rect x="140" y="42" width="630" height="50" rx="8" fill="#e6f4ec" stroke="#2e7d4f" stroke-width="2" fill-opacity=".55"/>
+  <text x="710" y="64" font-weight="700" fill="#2e7d4f">Groupe 1</text><text x="710" y="80" font-size="10.5" fill="#2e7d4f">CURRENT</text>
+  <rect x="235" y="52" width="130" height="30" rx="5" fill="#fff" stroke="#1f2328"/><text x="300" y="72">redo01a.log</text>
+  <rect x="495" y="52" width="130" height="30" rx="5" fill="#fff" stroke="#1f2328"/><text x="560" y="72">redo01b.log</text>
+  <rect x="140" y="104" width="630" height="50" rx="8" fill="none" stroke="#5b6470"/>
+  <text x="710" y="126" font-weight="700">Groupe 2</text><text x="710" y="142" font-size="10.5" fill="#5b6470">INACTIVE</text>
+  <rect x="235" y="114" width="130" height="30" rx="5" fill="#fff" stroke="#1f2328"/><text x="300" y="134">redo02a.log</text>
+  <rect x="495" y="114" width="130" height="30" rx="5" fill="#fff" stroke="#1f2328"/><text x="560" y="134">redo02b.log</text>
+  <rect x="140" y="164" width="630" height="50" rx="8" fill="none" stroke="#5b6470"/>
+  <text x="710" y="186" font-weight="700">Groupe 3</text><text x="710" y="202" font-size="10.5" fill="#5b6470">INACTIVE</text>
+  <rect x="235" y="174" width="130" height="30" rx="5" fill="#fff" stroke="#1f2328"/><text x="300" y="194">redo03a.log</text>
+  <rect x="495" y="174" width="130" height="30" rx="5" fill="#fff" stroke="#1f2328"/><text x="560" y="194">redo03b.log</text>
+ </g>
+ <line x1="100" y1="67" x2="233" y2="67" stroke="#b8442f" stroke-width="2" marker-end="url(#a6)"/>
+ <path d="M100,52 C 180,4 420,4 493,58" fill="none" stroke="#b8442f" stroke-width="2" marker-end="url(#a6)"/>
+</svg>
+<figcaption>LGWR writes to every member of the CURRENT group at the same time. Rows = groups (unit of writing), columns = disks (copies). Lose one disk and the other copy survives.</figcaption>
+</figure>
+<table>
+<tr><th>Rule</th><th>Why</th></tr>
+<tr><td>At least <b>2 groups</b> per thread (3+ recommended)</td><td>LGWR writes into one while the other is freed (checkpoint/archiving)</td></tr>
+<tr><td>At least 1 member per group (<b>2 recommended</b>)</td><td>One copy is left if a file is lost</td></tr>
+<tr><td>Members on <b>different disks</b></td><td>A disk failure doesn't destroy every copy</td></tr>
+<tr><td>Same size for all groups</td><td>Regular switches</td></tr>
+<tr><td>One <b>sequence number</b> per use of a group</td><td>Identifies the content; the highest = CURRENT</td></tr>
+</table>
+<p><b>Thread</b>: a single instance has <b>one</b> redo thread. In RAC, <b>each instance has its own thread</b> (its own groups). In multitenant, the redo logs are <b>common to the whole CDB</b>: a PDB has no redo logs of its own.</p>
+
+<h3 id="ch4-3">4.3 Log switch, checkpoint and group statuses</h3>
+<p>LGWR uses the groups in a <b>circle</b>. When the current group is full there's a <b>log switch</b>: LGWR moves to the next group and the <b>sequence number goes up by 1</b>. After the last group, it goes back to the first.</p>
+<figure>
+<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <circle cx="140" cy="60" r="44" fill="#e6f4ec" stroke="#2e7d4f" stroke-width="2"/>
+ <text x="140" y="56" text-anchor="middle" font-weight="800" font-size="13">Groupe 1</text><text x="140" y="73" text-anchor="middle" font-size="11">seq 101 · CURRENT</text>
+ <circle cx="250" cy="190" r="44" fill="#fff" stroke="#5b6470" stroke-width="2"/>
+ <text x="250" y="186" text-anchor="middle" font-weight="800" font-size="13">Groupe 2</text><text x="250" y="203" text-anchor="middle" font-size="11">seq 99 · INACTIVE</text>
+ <circle cx="40" cy="190" r="0"/>
+ <circle cx="58" cy="190" r="44" fill="#fdf3dc" stroke="#9a6b00" stroke-width="2"/>
+ <text x="58" y="186" text-anchor="middle" font-weight="800" font-size="13">Groupe 3</text><text x="58" y="203" text-anchor="middle" font-size="11">seq 100 · ACTIVE</text>
+ <path d="M180,85 Q 240,110 245,142" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a7)"/>
+ <path d="M205,198 Q 155,225 104,198" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a7)"/>
+ <path d="M62,145 Q 70,95 98,75" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a7)"/>
+ <text x="150" y="140" text-anchor="middle" font-size="11" fill="#5b6470">log switch</text>
+ <text x="150" y="154" text-anchor="middle" font-size="11" fill="#5b6470">= next group,</text>
+ <text x="150" y="168" text-anchor="middle" font-size="11" fill="#5b6470">sequence + 1</text>
+ <!-- timeline table -->
+ <g font-size="12.5">
+  <rect x="330" y="20" width="440" height="200" rx="10" fill="#fff" stroke="#e4e1da"/>
+  <text x="345" y="46" font-weight="700">Moment</text><text x="520" y="46" font-weight="700">Old current</text><text x="660" y="46" font-weight="700">Next group</text>
+  <line x1="340" y1="56" x2="760" y2="56" stroke="#e4e1da"/>
+  <text x="345" y="84">Before</text><text x="520" y="84" fill="#2e7d4f" font-weight="700">CURRENT</text><text x="660" y="84">INACTIVE</text>
+  <text x="345" y="122">After SWITCH LOGFILE</text><text x="520" y="122" fill="#9a6b00" font-weight="700">ACTIVE</text><text x="660" y="122" fill="#2e7d4f" font-weight="700">CURRENT</text>
+  <text x="345" y="160">After the checkpoint</text><text x="520" y="160" font-weight="700">INACTIVE</text><text x="660" y="160" fill="#2e7d4f" font-weight="700">CURRENT</text>
+  <text x="345" y="200" font-size="11.5" fill="#b8442f">ACTIVE = its blocks are not all on disk yet → cannot be reused or dropped</text>
+ </g>
+</svg>
+<figcaption>The sequence always grows. The highest sequence number is the CURRENT group.</figcaption>
+</figure>
+
+<table>
+<tr><th>V$LOG.STATUS</th><th>Meaning</th></tr>
+<tr><td><code>UNUSED</code></td><td>Never used (a new group)</td></tr>
+<tr><td><code>CURRENT</code></td><td>The group LGWR is writing into</td></tr>
+<tr><td><code>ACTIVE</code></td><td>Full, but <b>still needed for instance recovery</b> (its blocks aren't all written yet)</td></tr>
+<tr><td><code>INACTIVE</code></td><td>Full, not needed any more → <b>reusable</b> (if archived, in ARCHIVELOG)</td></tr>
+<tr><td><code>CLEARING</code></td><td>Being reset (CLEAR LOGFILE)</td></tr>
+</table>
+<table>
+<tr><th>V$LOGFILE.STATUS (member)</th><th>Meaning</th></tr>
+<tr><td><i>(empty)</i></td><td>Member used normally ✔</td></tr>
+<tr><td><code>INVALID</code></td><td>Inaccessible (or just added, which is <b>normal</b> until its first use)</td></tr>
+<tr><td><code>STALE</code></td><td>Content incomplete</td></tr>
+<tr><td><code>DELETED</code></td><td>No longer used</td></tr>
+</table>
+
+<h4>Checkpoint and archiving</h4>
+<ul>
+<li><b>Checkpoint</b>: CKPT has DBWn write the dirty blocks, then records the <b>checkpoint SCN</b> in the control files and the datafile headers. The redo <i>before</i> this SCN is no longer needed for instance recovery. Only ACTIVE + CURRENT need replaying. Force it with <code>ALTER SYSTEM CHECKPOINT;</code>. Target time: <code>fast_start_mttr_target</code>.</li>
+<li><b>NOARCHIVELOG</b>: a full group is simply <b>overwritten</b> → no media recovery possible.</li>
+<li><b>ARCHIVELOG</b>: <b>ARCn</b> copies the full group (archived redo) <b>before</b> it can be reused → media recovery possible. Check with <code>ARCHIVE LOG LIST</code> or <code>SELECT log_mode FROM v$database;</code>.</li>
+</ul>
+
+<h3 id="ch4-4">4.4 Looking at the redo logs</h3>
+<pre><span class="k">SELECT</span> group#, thread#, sequence#, bytes/1024/1024 <span class="k">AS</span> mo, members, archived, status
+<span class="k">FROM</span> v$log <span class="k">ORDER BY</span> group#;                           <span class="c">-- groups</span>
+<span class="k">SELECT</span> group#, type, status, member <span class="k">FROM</span> v$logfile <span class="k">ORDER BY</span> group#;   <span class="c">-- members</span>
+<span class="k">SELECT</span> thread#, status, groups, current_group#, sequence# <span class="k">FROM</span> v$thread;
+<span class="k">SELECT</span> TRUNC(first_time,<span class="o">'HH24'</span>) heure, COUNT(*) switches   <span class="c">-- switches per hour</span>
+<span class="k">FROM</span> v$log_history <span class="k">GROUP BY</span> TRUNC(first_time,<span class="o">'HH24'</span>) <span class="k">ORDER BY</span> 1;</pre>
+<div class="key"><b>Remember</b> <code>V$LOG</code> reads the <b>control file</b>, not the dictionary, so it already answers in the <b>MOUNT</b> state.</div>
+
+<div class="ex"><h4>Read this result (course slide)</h4>
+<pre>GROUP# SEQUENCE#  MO MEMBERS ARC STATUS
+     1       101 200       2 NO  CURRENT
+     2        99 200       2 YES INACTIVE
+     3       100 200       2 YES ACTIVE</pre>
+<p>Which group is LGWR writing into? Which group can you drop right now? In what order were they used?</p>
+<details><summary>Correction</summary><div>LGWR is writing into <b>group 1</b> (CURRENT, the highest sequence, 101). Only <b>group 2</b> (INACTIVE, archived) can be dropped now. Group 3 is ACTIVE (still needed for recovery), so neither drop nor reuse. Order of use: 2 (seq 99) → 3 (seq 100) → 1 (seq 101). Each group has 2 members, so it's multiplexed. Note: ARCHIVED = YES means the DB is in ARCHIVELOG.</div></details>
+</div>
+
+<h3 id="ch4-5">4.5 Administration commands</h3>
+<table>
+<tr><th>Action</th><th>Command</th><th>Conditions / notes</th></tr>
+<tr><td>Add a group</td><td><code>ALTER DATABASE ADD LOGFILE GROUP 4 ('D:\A\redo04a.log','E:\B\redo04b.log') SIZE 50M;</code></td><td>Full paths. Choosing the number makes administration easier. Status <code>UNUSED</code>. Max = MAXLOGFILES.</td></tr>
+<tr><td>Add a member</td><td><code>ALTER DATABASE ADD LOGFILE MEMBER 'D:\A\redo04c.log' TO GROUP 4;</code></td><td><b>No SIZE</b>: takes the group's size. <code>INVALID</code> at first, which is normal.</td></tr>
+<tr><td>Force a switch</td><td><code>ALTER SYSTEM SWITCH LOGFILE;</code></td><td>Makes a group non-current (for maintenance)</td></tr>
+<tr><td>Switch + archive</td><td><code>ALTER SYSTEM ARCHIVE LOG CURRENT;</code></td><td>ARCHIVELOG</td></tr>
+<tr><td>Force a checkpoint</td><td><code>ALTER SYSTEM CHECKPOINT;</code></td><td>ACTIVE → INACTIVE</td></tr>
+<tr><td>Drop a group</td><td><code>ALTER DATABASE DROP LOGFILE GROUP 3;</code></td><td><b>INACTIVE</b> only, archived, ≥ 2 groups must remain. <b>OS files are NOT deleted</b> (except OMF).</td></tr>
+<tr><td>Drop a member</td><td><code>ALTER DATABASE DROP LOGFILE MEMBER 'D:\A\redo03c.log';</code></td><td>Group INACTIVE; <b>never the last member</b>. File stays on disk.</td></tr>
+<tr><td>Rename / move</td><td><code>ALTER DATABASE RENAME FILE 'old' TO 'new';</code></td><td>In <b>MOUNT</b>, after copying the file at OS level. RENAME copies nothing.</td></tr>
+<tr><td>Reset a group</td><td><code>ALTER DATABASE CLEAR LOGFILE GROUP 2;</code><br><code>… CLEAR UNARCHIVED LOGFILE GROUP 2;</code></td><td>Corrupt group that can't be dropped (only 2 groups left). UNARCHIVED breaks the archive chain → <b>full backup</b> afterwards.</td></tr>
+</table>
+
+<h4>Moving a member: the 5 steps (method 1, with downtime)</h4>
+<pre><span class="k">SHUTDOWN IMMEDIATE</span>                                       <span class="c">-- 1. stop cleanly</span>
+<span class="c">-- 2. OS copy: copy D:\diska\log1a.rdo D:\diskc\log1c.rdo</span>
+<span class="k">STARTUP MOUNT</span>                                            <span class="c">-- 3. mount, don't open</span>
+<span class="k">ALTER DATABASE RENAME FILE</span> <span class="o">'D:\diska\log1a.rdo'</span> <span class="k">TO</span> <span class="o">'D:\diskc\log1c.rdo'</span>;  <span class="c">-- 4.</span>
+<span class="k">ALTER DATABASE OPEN</span>;                                     <span class="c">-- 5. open (+ back up the control file)</span></pre>
+<p><b>Method 2, no downtime (recommended in production):</b> <code>ADD LOGFILE MEMBER</code> at the new location, then <code>DROP LOGFILE MEMBER</code> on the old one once the group is INACTIVE, then delete the old file at OS level.</p>
+
+<div class="trap"><b>The 3 errors of DROP (very common in exams)</b>
+<table>
+<tr><th>Error</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>ORA-01623</code></td><td>The group is <b>CURRENT</b></td><td><code>SWITCH LOGFILE</code>, then try again</td></tr>
+<tr><td><code>ORA-01624</code></td><td>The group is still <b>ACTIVE</b> (needed for recovery)</td><td><code>CHECKPOINT</code>, then try again</td></tr>
+<tr><td><code>ORA-01567</code></td><td>Fewer than <b>2 groups</b> would remain</td><td>Keep at least 2 groups</td></tr>
+</table>
+Also: <code>ORA-00350</code> group not archived · <code>ORA-00312/00313</code> member not found (alert log) · <code>ORA-00257</code> archiver stuck (disk full).</div>
+
+<h3 id="ch4-6">4.6 Resizing: the procedure (TP4 part 2)</h3>
+<div class="key"><b>Golden rule</b> You <b>never</b> change the size of an existing group. Create → switch → drop, all with <b>no shutdown</b>.</div>
+<figure>
+<svg viewBox="0 0 780 110" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <g font-size="11.5" text-anchor="middle">
+  <rect x="5" y="15" width="140" height="64" rx="8" fill="#e6f4ec" stroke="#2e7d4f"/><text x="75" y="38" font-weight="700">1. ADD LOGFILE</text><text x="75" y="54">new groups</text><text x="75" y="68">at the right size</text>
+  <rect x="160" y="15" width="140" height="64" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/><text x="230" y="38" font-weight="700">2. SWITCH LOGFILE</text><text x="230" y="54">repeat until a NEW</text><text x="230" y="68">group is CURRENT</text>
+  <rect x="315" y="15" width="140" height="64" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/><text x="385" y="38" font-weight="700">3. CHECKPOINT</text><text x="385" y="54">old groups</text><text x="385" y="68">→ INACTIVE</text>
+  <rect x="470" y="15" width="140" height="64" rx="8" fill="#fbeae6" stroke="#b8442f"/><text x="540" y="38" font-weight="700">4. DROP LOGFILE</text><text x="540" y="54">GROUP n, one by one,</text><text x="540" y="68">check V$LOG first</text>
+  <rect x="625" y="15" width="150" height="64" rx="8" fill="#fff" stroke="#5b6470"/><text x="700" y="38" font-weight="700">5. Delete OS files</text><text x="700" y="54">(del / rm) of the</text><text x="700" y="68">OLD groups only</text>
+ </g>
+ <g><line x1="145" y1="47" x2="158" y2="47" stroke="#1f2328" marker-end="url(#a8)"/><line x1="300" y1="47" x2="313" y2="47" stroke="#1f2328" marker-end="url(#a8)"/><line x1="455" y1="47" x2="468" y2="47" stroke="#1f2328" marker-end="url(#a8)"/><line x1="610" y1="47" x2="623" y2="47" stroke="#1f2328" marker-end="url(#a8)"/></g>
+ <text x="390" y="102" text-anchor="middle" font-size="12" fill="#5b6470">Why switch + checkpoint? An old group that is CURRENT gives ORA-01623; one that is ACTIVE gives ORA-01624.</text>
+</svg>
+</figure>
+
+<div class="worked"><b>Worked example: TP4 full solution</b>
+<p><b>Part 1, diagnosis</b></p>
+<pre><span class="k">SELECT</span> group#, sequence#, bytes/1024/1024 mo, members, status <span class="k">FROM</span> v$log <span class="k">ORDER BY</span> 1;
+<span class="k">SELECT</span> group#, member <span class="k">FROM</span> v$logfile <span class="k">ORDER BY</span> 1;
+<span class="k">SELECT</span> log_mode <span class="k">FROM</span> v$database;     <span class="c">-- or ARCHIVE LOG LIST</span>
+<span class="k">SELECT</span> TRUNC(first_time,<span class="o">'HH24'</span>), COUNT(*) <span class="k">FROM</span> v$log_history
+<span class="k">WHERE</span> first_time &gt; SYSDATE-1 <span class="k">GROUP BY</span> TRUNC(first_time,<span class="o">'HH24'</span>) <span class="k">ORDER BY</span> 1;</pre>
+<p>Typical default install: 3 groups × 200 MB, <b>1 member each</b>, all in the same folder, NOARCHIVELOG. <b>Gaps vs good practice:</b> 1 member per group (losing one file = an incident; losing the current group = data loss); all files on <b>the same disk</b> (a single disk failure destroys everything); NOARCHIVELOG (no media recovery). Target: 1 switch every 15–30 min. Too many switches mean the groups are too small (risk of <i>checkpoint not complete</i>).</p>
+<p><b>Part 2, reconfiguration without shutdown (groups 11, 12, 13 · 100 MB · 2 members on A and B)</b></p>
+<pre><span class="k">ALTER DATABASE ADD LOGFILE GROUP</span> 11 (<span class="o">'D:\TP_REDO\A\redo11a.log'</span>,<span class="o">'E:\TP_REDO\B\redo11b.log'</span>) <span class="k">SIZE</span> 100M;
+<span class="k">ALTER DATABASE ADD LOGFILE GROUP</span> 12 (<span class="o">'D:\TP_REDO\A\redo12a.log'</span>,<span class="o">'E:\TP_REDO\B\redo12b.log'</span>) <span class="k">SIZE</span> 100M;
+<span class="k">ALTER DATABASE ADD LOGFILE GROUP</span> 13 (<span class="o">'D:\TP_REDO\A\redo13a.log'</span>,<span class="o">'E:\TP_REDO\B\redo13b.log'</span>) <span class="k">SIZE</span> 100M;
+<span class="k">ALTER SYSTEM SWITCH LOGFILE</span>;      <span class="c">-- repeat until CURRENT is 11, 12 or 13</span>
+<span class="k">ALTER SYSTEM CHECKPOINT</span>;          <span class="c">-- old groups ACTIVE → INACTIVE</span>
+<span class="k">SELECT</span> group#, status <span class="k">FROM</span> v$log;   <span class="c">-- check BEFORE each drop</span>
+<span class="k">ALTER DATABASE DROP LOGFILE GROUP</span> 1;
+<span class="k">ALTER DATABASE DROP LOGFILE GROUP</span> 2;
+<span class="k">ALTER DATABASE DROP LOGFILE GROUP</span> 3;
+<span class="c">-- Windows: del of the old REDO01/02/03.LOG files only (Oracle doesn't delete them)</span></pre>
+<p><b>Part 3, losing one member of group 12</b> (file renamed to .bak while the DB was down, then STARTUP)</p>
+<ul>
+<li><b>Diagnosis:</b> the DB <b>opens normally</b> thanks to the other member. The alert log shows <code>ORA-00313</code> / <code>ORA-00312</code> (and <code>ORA-27041</code>) naming the missing member. <code>V$LOGFILE.STATUS = INVALID</code> for it. <b>No data is lost</b>: the other copy is complete.</li>
+<li><b>Hot repair:</b></li>
+</ul>
+<pre><span class="c">-- wait until group 12 is INACTIVE (SWITCH + CHECKPOINT if needed)</span>
+<span class="k">ALTER DATABASE DROP LOGFILE MEMBER</span> <span class="o">'E:\TP_REDO\B\redo12b.log'</span>;
+<span class="k">ALTER DATABASE ADD LOGFILE MEMBER</span> <span class="o">'E:\TP_REDO\B\redo12b.log'</span> <span class="k">TO GROUP</span> 12;
+<span class="c">-- del redo12b.bak ; check V$LOGFILE (INVALID until its first use, then empty)</span></pre>
+<p><b>Part 4, reflection</b></p>
+<ul>
+<li><b>4.1</b> UPDATE then a power cut: if <b>COMMIT was done</b>, its redo was in the redo logs, so at restart <b>SMON</b> replays it (roll forward) and the change is <b>there</b>. If <b>no COMMIT</b>, the change is replayed and then <b>rolled back with undo</b>, so it's <b>gone</b>. Files involved: online redo logs, undo tablespace, datafiles, control file.</li>
+<li><b>4.2</b> All members of the <b>CURRENT</b> group lost: much more serious. That redo hasn't been checkpointed yet, so committed transactions exist <b>only</b> there. The DB can't open normally. You need restore + <b>incomplete recovery</b> (until the last available change), with <b>data loss</b>. Hence multiplexing.</li>
+<li><b>4.3</b> Members on different disks: a single disk failure leaves a full copy. Multiplexing protects against the <b>loss of a file or disk</b>. It does <b>not</b> protect against logical errors (a bad DELETE is copied to every member), loss of the datafiles, or a site disaster. For that you need backups / ARCHIVELOG / Data Guard.</li>
+</ul>
+</div>
+
+<h3 id="ch4-7">4.7 Losing a redo file: decision tree</h3>
+<figure>
+<svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <rect x="290" y="8" width="200" height="38" rx="19" fill="#fbeae6" stroke="#b8442f"/><text x="390" y="32" text-anchor="middle" font-weight="700" font-size="13">Redo file lost</text>
+ <line x1="390" y1="46" x2="390" y2="64" stroke="#1f2328" marker-end="url(#a9)"/>
+ <rect x="240" y="66" width="300" height="38" rx="8" fill="#fff" stroke="#1f2328"/><text x="390" y="90" text-anchor="middle" font-weight="700" font-size="12.5">ALL the copies of the group lost?</text>
+ <line x1="290" y1="104" x2="100" y2="148" stroke="#1f2328" marker-end="url(#a9)"/>
+ <line x1="350" y1="104" x2="290" y2="148" stroke="#1f2328" marker-end="url(#a9)"/>
+ <line x1="430" y1="104" x2="490" y2="148" stroke="#1f2328" marker-end="url(#a9)"/>
+ <line x1="490" y1="104" x2="680" y2="148" stroke="#1f2328" marker-end="url(#a9)"/>
+ <g font-size="11.5" text-anchor="middle">
+  <rect x="10" y="150" width="180" height="100" rx="8" fill="#e6f4ec" stroke="#2e7d4f"/><text x="100" y="172" font-weight="800" fill="#2e7d4f">NO (1 member lost)</text><text x="100" y="194">DROP + ADD the member</text><text x="100" y="212">no downtime</text><text x="100" y="230">no data loss</text>
+  <rect x="200" y="150" width="180" height="100" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/><text x="290" y="172" font-weight="800" fill="#2f5f9e">YES · INACTIVE</text><text x="290" y="194">CLEAR LOGFILE GROUP n</text><text x="290" y="212">(UNARCHIVED if not</text><text x="290" y="230">archived → full backup)</text>
+  <rect x="390" y="150" width="190" height="100" rx="8" fill="#fdf3dc" stroke="#9a6b00"/><text x="485" y="172" font-weight="800" fill="#9a6b00">YES · ACTIVE</text><text x="485" y="194">try a CHECKPOINT;</text><text x="485" y="212">otherwise media</text><text x="485" y="230">recovery</text>
+  <rect x="590" y="150" width="185" height="100" rx="8" fill="#fbeae6" stroke="#b8442f" stroke-width="2"/><text x="682" y="172" font-weight="800" fill="#b8442f">YES · CURRENT</text><text x="682" y="194">restore + INCOMPLETE</text><text x="682" y="212">recovery</text><text x="682" y="230" font-weight="700">→ data loss</text>
+ </g>
+</svg>
+<figcaption>The more recent the lost group, the bigger the impact.</figcaption>
+</figure>
+
+<h3 id="ch4-8">4.8 Sizing, waits and options</h3>
+<table>
+<tr><th>Indicator</th><th>Target</th><th>Symptom if off target</th></tr>
+<tr><td>Switch frequency</td><td><b>1 every 15–30 min</b> under load</td><td><i>Checkpoint not complete</i></td></tr>
+<tr><td>Number of groups</td><td>3 or more (2 minimum)</td><td><i>archiving needed</i></td></tr>
+<tr><td>Size</td><td>Identical, based on redo throughput</td><td>Switches too frequent</td></tr>
+<tr><td>Members</td><td>2+ on different disks</td><td>Losing a file = incident</td></tr>
+</table>
+<div class="key"><b>Formula</b> Group size = <b>redo per minute × target switch interval</b>. Example: 20 MB/min × 20 min = <b>400 MB</b>. Redo per minute = <code>redo size</code> (V$SYSSTAT) ÷ minutes since <code>startup_time</code>.</div>
+<table>
+<tr><th>Wait event</th><th>Meaning</th><th>Fix</th></tr>
+<tr><td><code>log file sync</code></td><td>A COMMIT waits for its redo to be written</td><td>Fast disks, fewer (batched) commits</td></tr>
+<tr><td><code>log file parallel write</code></td><td>LGWR writing to the members</td><td>Placement, number of members</td></tr>
+<tr><td><code>log file switch (checkpoint incomplete)</code></td><td>Next group still ACTIVE</td><td>More or bigger groups</td></tr>
+<tr><td><code>log file switch (archiving needed)</code></td><td>Next group not archived yet</td><td>Archiving, free space</td></tr>
+</table>
+<h4>Options seen in the tutorial</h4>
+<ul>
+<li><b>Measuring redo</b>: <code>v$mystat</code> join <code>v$statname</code> where name = <code>'redo size'</code>. An UPDATE generates <b>more</b> redo than an INSERT (old + new value + undo).</li>
+<li><b>NOLOGGING</b> (<code>CREATE TABLE … NOLOGGING AS SELECT</code>, <code>INSERT /*+ APPEND */</code>): very little redo, but those data <b>can't be recovered</b>.</li>
+<li><b>FORCE LOGGING</b> (<code>ALTER DATABASE FORCE LOGGING;</code>): NOLOGGING is <b>ignored</b>, full redo. Essential with <b>Data Guard</b>. Undo with <code>NO FORCE LOGGING</code>.</li>
+<li><b>Supplemental logging</b> (<code>ALTER DATABASE ADD SUPPLEMENTAL LOG DATA;</code>): adds columns to the redo for LogMiner/replication.</li>
+<li><b>LogMiner</b>: <code>DBMS_LOGMNR.ADD_LOGFILE</code>, <code>START_LOGMNR</code>, then <code>V$LOGMNR_CONTENTS</code> (<code>SQL_REDO</code>, <code>SQL_UNDO</code>), <code>END_LOGMNR</code>. <b>DUMP LOGFILE</b>: <code>ALTER SYSTEM DUMP LOGFILE '…' SCN MIN x SCN MAX y;</code> → trace file.</li>
+</ul>
+
+<div class="ex"><h4>Your turn: answer the course's 8 review questions</h4>
+<ol><li>What is a redo log group?</li><li>Where does LGWR write?</li><li>When does LGWR write?</li><li>Which status lets a group be reused?</li><li>Why ORA-01623?</li><li>How do you change a group's size?</li><li>How do you protect the online redo logs?</li><li>Does a PDB have its own redo logs?</li></ol>
+<details><summary>Correction</summary><div><ol>
+<li>A set of identical files (members), the unit LGWR writes into. LGWR writes into one group at a time.</li>
+<li>Into <b>all the members</b> of the <b>CURRENT</b> group.</li>
+<li>COMMIT, buffer ⅓ full, 1 MB of redo, every 3 s, before DBWn writes a block (write-ahead); also at a log switch.</li>
+<li><b>INACTIVE</b> (and archived in ARCHIVELOG).</li>
+<li>You tried to drop the <b>CURRENT</b> group → SWITCH LOGFILE, then try again.</li>
+<li>You can't. Create new groups at the right size, switch, checkpoint, drop the old ones.</li>
+<li>Multiplexing: ≥ 2 members per group on different disks, ≥ 3 groups; plus ARCHIVELOG and backups.</li>
+<li><b>No.</b> The redo logs (like the control files and SPFILE) are <b>common to the CDB</b>.</li>
+</ol></div></details>
+</div>
+
+<h3>Flashcards: chapter 4</h3>
+<div class="deck" data-deck="ch4"></div>
+<h3>Quick quiz: chapter 4</h3>
+<div class="quiz" data-quiz="ch4"></div>
+<label class="gotit"><input type="checkbox" data-sec="ch4"> I can do the whole TP4 (diagnose, resize, repair) without looking</label>
+
+<!-- ============================================================ -->
+<h2 id="ch5"><span class="num">5</span>Multitenant architecture: CDB, PDB, users, cloning</h2>
+<p><span class="chip">Source: Cours_Oracle_19c_Multitenant</span><span class="chip">≈ 75 min</span></p>
+
+<div class="box warm"><b>Warm-up</b>
+<ol>
+<li>After restarting the CDB, your PDB shows MOUNTED. Why?</li>
+<li>Does SAVE STATE back up your data?</li>
+<li>Is a clone a backup?</li>
+</ol>
+<details><summary>Reveal</summary><div>1. No open state was saved (<code>SAVE STATE</code>). · 2. <b>No</b>, it only remembers the <b>open mode</b>. · 3. <b>No</b>: no history, no point-in-time recovery, and corruption gets copied too. Use RMAN.</div></details>
+</div>
+
+<h3 id="ch5-1">5.1 The architecture</h3>
+<figure>
+<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg">
+ <rect x="10" y="10" width="760" height="64" rx="10" fill="#e8f0fa" stroke="#2f5f9e" stroke-width="2"/>
+ <text x="390" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#2f5f9e">ONE INSTANCE (ORCL), shared by all containers</text>
+ <text x="390" y="56" text-anchor="middle" font-size="12">SGA (shared pool, buffer cache, redo log buffer) + processes (PMON, SMON, DBWn, LGWR, CKPT)</text>
+ <rect x="10" y="88" width="760" height="204" rx="10" fill="#fdf3dc" stroke="#9a6b00" stroke-width="2"/>
+ <text x="24" y="110" font-size="14" font-weight="800" fill="#9a6b00">CDB (container database) = ORCL</text>
+ <g font-size="11.5" text-anchor="middle">
+  <rect x="24" y="122" width="175" height="110" rx="8" fill="#fff" stroke="#1f2328"/>
+  <text x="111" y="142" font-weight="800">CDB$ROOT</text><text x="111" y="158" fill="#5b6470">CON_ID = 1</text>
+  <text x="111" y="178">Oracle dictionary</text><text x="111" y="194">common users C##…</text><text x="111" y="210">global administration</text>
+  <rect x="211" y="122" width="175" height="110" rx="8" fill="#fff" stroke="#1f2328" stroke-dasharray="5 3"/>
+  <text x="298" y="142" font-weight="800">PDB$SEED</text><text x="298" y="158" fill="#5b6470">CON_ID = 2</text>
+  <text x="298" y="178">Oracle template</text><text x="298" y="194" font-weight="700">READ ONLY</text><text x="298" y="210">no business data</text>
+  <rect x="398" y="122" width="175" height="110" rx="8" fill="#e6f4ec" stroke="#2e7d4f"/>
+  <text x="485" y="142" font-weight="800">ORCLPDB</text><text x="485" y="158" fill="#5b6470">CON_ID = 3</text>
+  <text x="485" y="178">local user RH_USER</text><text x="485" y="194">table CLIENTS</text><text x="485" y="210">its own datafiles</text>
+  <rect x="585" y="122" width="175" height="110" rx="8" fill="#e6f4ec" stroke="#2e7d4f"/>
+  <text x="672" y="142" font-weight="800">RH_PDB</text><text x="672" y="158" fill="#5b6470">CON_ID = 4</text>
+  <text x="672" y="178">its own schemas</text><text x="672" y="194">and data</text><text x="672" y="210">its own datafiles</text>
+ </g>
+ <rect x="24" y="244" width="736" height="38" rx="8" fill="#fbeae6" stroke="#b8442f"/>
+ <text x="392" y="268" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b8442f">COMMON to the whole CDB: control files · redo logs · SPFILE  (each PDB has only its own datafiles)</text>
+</svg>
+<figcaption>PDBs are logically separated; the instance is shared. Applications see a PDB as a normal database.</figcaption>
+</figure>
+
+<table>
+<tr><th>Term</th><th>Definition</th><th>Example</th></tr>
+<tr><td><b>CDB</b></td><td>Container database: root + seed + PDBs</td><td>ORCL</td></tr>
+<tr><td><b>PDB</b></td><td>Pluggable database, seen by the application as a database</td><td>ORCLPDB</td></tr>
+<tr><td><b>CDB$ROOT</b></td><td>Root container, global administration, Oracle dictionary</td><td>CON_ID 1</td></tr>
+<tr><td><b>PDB$SEED</b></td><td>Oracle template, <b>read only</b>. Gives a new PDB its initial structure (metadata, dictionary). No business tables.</td><td>CON_ID 2</td></tr>
+<tr><td><b>Non-CDB</b></td><td>Old architecture, deprecated since 12c</td><td>11g database</td></tr>
+<tr><td><b>Common user</b></td><td>Defined in the root, exists in all containers, prefix <b>C##</b></td><td>C##ADMIN, C##HR</td></tr>
+<tr><td><b>Local user</b></td><td>Exists in only one PDB</td><td>RH_USER</td></tr>
+<tr><td><b>Service</b></td><td>Name used to connect to a PDB</td><td>orclpdb</td></tr>
+</table>
+
+<h3 id="ch5-2">5.2 Finding your way around</h3>
+<pre><span class="k">CONNECT</span> / <span class="k">AS SYSDBA</span>
+<span class="k">SHOW USER</span>;   <span class="k">SHOW CON_NAME</span>;   <span class="k">SHOW PDBS</span>;              <span class="c">-- ALWAYS check before an admin command</span>
+<span class="k">ALTER SESSION SET CONTAINER</span> = ORCLPDB;                 <span class="c">-- correct syntax (not "PDB=...")</span>
+<span class="k">SELECT</span> SYS_CONTEXT(<span class="o">'USERENV'</span>,<span class="o">'CON_NAME'</span>) <span class="k">FROM</span> dual;
+<span class="k">SELECT</span> name, cdb <span class="k">FROM</span> v$database;                      <span class="c">-- CDB = YES → multitenant</span>
+<span class="k">SELECT</span> con_id, name, open_mode <span class="k">FROM</span> v$pdbs;
+<span class="k">SELECT</span> con_id, COUNT(*) <span class="k">FROM</span> cdb_users <span class="k">GROUP BY</span> con_id;</pre>
+<table>
+<tr><th>Prefix</th><th>Scope</th></tr>
+<tr><td><code>V$</code></td><td>Dynamic state of the instance (with a CON_ID column)</td></tr>
+<tr><td><code>DBA_</code></td><td><b>Current container</b> only</td></tr>
+<tr><td><code>CDB_</code></td><td>From the root: <b>all open containers</b>, with CON_ID</td></tr>
+</table>
+
+<h3 id="ch5-3">5.3 PDB states and lifecycle</h3>
+<figure>
+<svg viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+ <marker id="b1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8442f"/></marker></defs>
+ <g font-size="12" text-anchor="middle">
+  <rect x="10" y="90" width="110" height="46" rx="23" fill="#f4f2ee" stroke="#5b6470"/><text x="65" y="118" font-weight="700">CREATE PDB</text>
+  <rect x="200" y="84" width="150" height="58" rx="10" fill="#fdf3dc" stroke="#9a6b00" stroke-width="2"/><text x="275" y="110" font-weight="800">MOUNTED</text><text x="275" y="127" font-size="10.5">closed to normal users</text>
+  <rect x="470" y="14" width="160" height="58" rx="10" fill="#e6f4ec" stroke="#2e7d4f" stroke-width="2"/><text x="550" y="40" font-weight="800">READ WRITE</text><text x="550" y="57" font-size="10.5">read + write</text>
+  <rect x="470" y="156" width="160" height="58" rx="10" fill="#e8f0fa" stroke="#2f5f9e" stroke-width="2"/><text x="550" y="182" font-weight="800">READ ONLY</text><text x="550" y="199" font-size="10.5">queries only</text>
+  <rect x="680" y="90" width="90" height="46" rx="23" fill="#fbeae6" stroke="#b8442f"/><text x="725" y="118" font-weight="700">DROP</text>
+ </g>
+ <line x1="120" y1="113" x2="198" y2="113" stroke="#1f2328" marker-end="url(#b1)"/>
+ <line x1="350" y1="88" x2="468" y2="36" stroke="#1f2328" marker-end="url(#b1)"/>
+ <line x1="468" y1="64" x2="350" y2="104" stroke="#1f2328" stroke-dasharray="4 3" marker-end="url(#b1)"/>
+ <line x1="350" y1="124" x2="468" y2="162" stroke="#1f2328" marker-end="url(#b1)"/>
+ <line x1="468" y1="198" x2="350" y2="140" stroke="#1f2328" stroke-dasharray="4 3" marker-end="url(#b1)"/>
+ <line x1="350" y1="114" x2="678" y2="114" stroke="#b8442f" stroke-width="1.5" marker-end="url(#b1r)"/>
+ <g font-size="10.5" fill="#5b6470" text-anchor="middle">
+  <text transform="translate(398,51) rotate(-23.8)">OPEN [READ WRITE]</text>
+  <text transform="translate(417,104) rotate(-18.7)">CLOSE IMMEDIATE</text>
+  <text transform="translate(401,130) rotate(17.8)">OPEN READ ONLY</text>
+  <text transform="translate(409,190) rotate(26)">CLOSE IMMEDIATE</text>
+  <text x="590" y="108" fill="#b8442f">DROP (once closed)</text>
+ </g>
+</svg>
+<figcaption>To go from READ ONLY to READ WRITE you go back through MOUNTED (CLOSE), or use OPEN … FORCE. After a CDB STARTUP, PDBs are MOUNTED unless a state was saved.</figcaption>
+</figure>
+<pre><span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">CLOSE IMMEDIATE</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">OPEN READ ONLY</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">OPEN READ WRITE</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">OPEN READ WRITE FORCE</span>;      <span class="c">-- changes mode of an open PDB (careful with sessions)</span>
+<span class="k">ALTER PLUGGABLE DATABASE ALL OPEN</span>;
+<span class="k">ALTER PLUGGABLE DATABASE ALL EXCEPT</span> RH_PDB <span class="k">CLOSE IMMEDIATE</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">SAVE STATE</span>;      <span class="c">-- remember the open mode for the next CDB startup</span>
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">DISCARD STATE</span>;
+<span class="k">SELECT</span> con_name, state <span class="k">FROM</span> dba_pdb_saved_states;</pre>
+<div class="trap"><b>SAVE STATE ≠ backup</b> SAVE STATE remembers <b>the open mode</b> for the next CDB startup. It saves <b>no data</b>.</div>
+
+<h3 id="ch5-4">5.4 Users, privileges, roles, quotas</h3>
+<ul>
+<li><code>CREATE SESSION</code> = <b>connect</b> only. <code>CREATE TABLE</code> = <b>create tables</b>, if there's space (quota).</li>
+<li><b>Object privilege</b>: on one specific object (<code>GRANT SELECT ON rh_user.clients</code>). <b>System privilege</b>: an action (<code>CREATE TABLE</code>).</li>
+<li><b>Role</b> = a named group of privileges. Principle of <b>least privilege</b>: never grant DBA for convenience.</li>
+<li><b>Quota</b> = how much space a user may use in a tablespace. A create privilege does <b>not</b> guarantee space.</li>
+</ul>
+<div class="worked"><b>Worked example: a read-only user on CLIENTS</b>
+<pre><span class="k">ALTER SESSION SET CONTAINER</span> = ORCLPDB;              <span class="c">-- local user → inside the PDB</span>
+<span class="k">CREATE USER</span> rh_lecteur <span class="k">IDENTIFIED BY</span> <span class="o">"MotDePasseFort#1"</span>;
+<span class="k">CREATE ROLE</span> rh_consult;
+<span class="k">GRANT SELECT ON</span> rh_user.clients <span class="k">TO</span> rh_consult;       <span class="c">-- object privilege → role</span>
+<span class="k">GRANT CREATE SESSION TO</span> rh_lecteur;                 <span class="c">-- may connect</span>
+<span class="k">GRANT</span> rh_consult <span class="k">TO</span> rh_lecteur;                     <span class="c">-- role → user</span>
+<span class="k">ALTER USER</span> rh_user <span class="k">QUOTA</span> 100M <span class="k">ON</span> users;              <span class="c">-- (UNLIMITED only in a controlled TP)</span>
+<span class="k">REVOKE</span> rh_consult <span class="k">FROM</span> rh_lecteur;                  <span class="c">-- after the test</span>
+<span class="c">-- checks</span>
+<span class="k">SELECT</span> privilege <span class="k">FROM</span> dba_sys_privs <span class="k">WHERE</span> grantee=<span class="o">'RH_USER'</span>;
+<span class="k">SELECT</span> owner, table_name, privilege <span class="k">FROM</span> dba_tab_privs <span class="k">WHERE</span> grantee=<span class="o">'RH_CONSULT'</span>;
+<span class="k">SELECT</span> tablespace_name, bytes, max_bytes <span class="k">FROM</span> dba_ts_quotas <span class="k">WHERE</span> username=<span class="o">'RH_USER'</span>;  <span class="c">-- max_bytes = -1 → unlimited</span></pre>
+</div>
+<table>
+<tr><th>Error</th><th>Meaning</th></tr>
+<tr><td><code>ORA-01045</code></td><td>User lacks <b>CREATE SESSION</b> (can't connect)</td></tr>
+<tr><td><code>ORA-01031</code></td><td>Insufficient privileges</td></tr>
+<tr><td><code>ORA-01950</code></td><td><b>No quota</b> on the tablespace</td></tr>
+<tr><td><code>ORA-65096</code></td><td>Invalid common user name: creating a user without C## in CDB$ROOT</td></tr>
+</table>
+
+<h3 id="ch5-5">5.5 Network connections: EZCONNECT and diagnosis</h3>
+<figure>
+<svg viewBox="0 0 780 170" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <g font-size="12" text-anchor="middle">
+  <rect x="5" y="30" width="130" height="56" rx="8" fill="#fff" stroke="#1f2328"/><text x="70" y="54" font-weight="700">Client SQL*Plus</text><text x="70" y="72" font-size="10.5">@//IQ:1521/orclpdb</text>
+  <rect x="165" y="30" width="130" height="56" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/><text x="230" y="54" font-weight="700">Listener</text><text x="230" y="72" font-size="10.5">port 1521</text>
+  <rect x="325" y="30" width="130" height="56" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/><text x="390" y="54" font-weight="700">Service</text><text x="390" y="72" font-size="10.5">orclpdb</text>
+  <rect x="485" y="30" width="130" height="56" rx="8" fill="#fff" stroke="#1f2328"/><text x="550" y="54" font-weight="700">Server process</text><text x="550" y="72" font-size="10.5">+ PGA</text>
+  <rect x="645" y="30" width="130" height="56" rx="8" fill="#e6f4ec" stroke="#2e7d4f"/><text x="710" y="54" font-weight="700">PDB ORCLPDB</text><text x="710" y="72" font-size="10.5">must be OPEN</text>
+ </g>
+ <g><line x1="135" y1="58" x2="163" y2="58" stroke="#1f2328" marker-end="url(#b2)"/><line x1="295" y1="58" x2="323" y2="58" stroke="#1f2328" marker-end="url(#b2)"/><line x1="455" y1="58" x2="483" y2="58" stroke="#1f2328" marker-end="url(#b2)"/><line x1="615" y1="58" x2="643" y2="58" stroke="#1f2328" marker-end="url(#b2)"/></g>
+ <g font-size="11.5" font-weight="700" fill="#b8442f" text-anchor="middle">
+  <text x="70" y="112">ORA-12154</text><text x="70" y="128" font-weight="400" font-size="10.5">alias not resolved</text>
+  <text x="230" y="112">ORA-12541</text><text x="230" y="128" font-weight="400" font-size="10.5">no listener</text><text x="230" y="143" font-weight="400" font-size="10.5">at host:port</text>
+  <text x="390" y="112">ORA-12514</text><text x="390" y="128" font-weight="400" font-size="10.5">service unknown</text><text x="390" y="143" font-weight="400" font-size="10.5">to the listener</text>
+ </g>
+</svg>
+<figcaption>EZCONNECT syntax: //host:port/service. No alias needed in tnsnames.ora. Each error points to a different hop.</figcaption>
+</figure>
+<pre><span class="k">CONNECT</span> RH_USER/********@//IQ:1521/orclpdb
+<span class="k">SHOW USER</span>;  <span class="k">SHOW CON_NAME</span>;                 <span class="c">-- check BOTH after connecting</span>
+<span class="c">-- step-by-step diagnosis</span>
+lsnrctl status            <span class="c">-- 1. is the listener running? (lsnrctl start)</span>
+lsnrctl services          <span class="c">-- 2. is the service registered?</span>
+tnsping //localhost:1521/orclpdb
+<span class="k">SHOW PARAMETER</span> local_listener;                 <span class="c">-- 3. in SQL*Plus as SYSDBA; is the PDB open?</span>
+<span class="k">ALTER SYSTEM REGISTER</span>;                         <span class="c">-- force service registration</span>
+<span class="k">SELECT</span> name, pdb <span class="k">FROM</span> v$services;</pre>
+
+<h3 id="ch5-6">5.6 Storage: tablespaces and datafiles</h3>
+<p>Hierarchy: <b>tablespace</b> (logical) → <b>segment</b> → <b>extent</b> → <b>block</b>. A tablespace is stored in one or more <b>datafiles</b> (physical .DBF). Never delete a DBF by hand in Explorer.</p>
+<pre><span class="k">SELECT</span> con_id, file#, name <span class="k">FROM</span> v$datafile <span class="k">ORDER BY</span> con_id, file#;
+<span class="k">SELECT</span> tablespace_name, file_name, bytes/1024/1024 mo <span class="k">FROM</span> dba_data_files;   <span class="c">-- current PDB</span>
+<span class="k">CREATE TABLESPACE</span> rh_data
+  <span class="k">DATAFILE</span> <span class="o">'D:\OUTILS\ORADATA\ORCL\ORCLPDB\RH_DATA01.DBF'</span>
+  <span class="k">SIZE</span> 100M <span class="k">AUTOEXTEND ON NEXT</span> 10M <span class="k">MAXSIZE</span> 500M;   <span class="c">-- MAXSIZE avoids filling the disk</span></pre>
+
+<h3 id="ch5-7">5.7 Creating and cloning a PDB</h3>
+<pre><span class="c">-- from the seed</span>
+<span class="k">CREATE PLUGGABLE DATABASE</span> PDB_RH <span class="k">ADMIN USER</span> admin_rh <span class="k">IDENTIFIED BY</span> <span class="o">"MotDePasseFort"</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> PDB_RH <span class="k">OPEN READ WRITE</span>;</pre>
+<figure>
+<svg viewBox="0 0 780 135" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="b3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+ <g font-size="11.5" text-anchor="middle">
+  <rect x="5" y="12" width="150" height="66" rx="8" fill="#e8f0fa" stroke="#2f5f9e"/><text x="80" y="34" font-weight="700">Source ORCLPDB</text><text x="80" y="52">CLOSE IMMEDIATE,</text><text x="80" y="67">then OPEN READ ONLY</text>
+  <rect x="172" y="12" width="210" height="66" rx="8" fill="#fff" stroke="#1f2328"/><text x="277" y="33" font-weight="700" font-size="11">CREATE PLUGGABLE DATABASE</text><text x="277" y="51" font-size="11">ORCLPDB_CLONE FROM ORCLPDB</text><text x="277" y="67" font-size="11">FILE_NAME_CONVERT = (…)</text>
+  <rect x="399" y="12" width="110" height="66" rx="8" fill="#f4f2ee" stroke="#5b6470"/><text x="454" y="41" font-weight="700">Datafiles</text><text x="454" y="58">copied</text>
+  <rect x="526" y="12" width="110" height="66" rx="8" fill="#fdf3dc" stroke="#9a6b00"/><text x="581" y="41" font-weight="700">Clone</text><text x="581" y="58">MOUNTED</text>
+  <rect x="653" y="12" width="122" height="66" rx="8" fill="#e6f4ec" stroke="#2e7d4f"/><text x="714" y="41" font-weight="700">OPEN</text><text x="714" y="58">READ WRITE</text>
+ </g>
+ <g><line x1="155" y1="45" x2="170" y2="45" stroke="#1f2328" marker-end="url(#b3)"/><line x1="382" y1="45" x2="397" y2="45" stroke="#1f2328" marker-end="url(#b3)"/><line x1="509" y1="45" x2="524" y2="45" stroke="#1f2328" marker-end="url(#b3)"/><line x1="636" y1="45" x2="651" y2="45" stroke="#1f2328" marker-end="url(#b3)"/></g>
+ <text x="390" y="104" text-anchor="middle" font-size="11.5" fill="#5b6470">Hot clone (source left READ WRITE) is possible in 19c if the CDB is in ARCHIVELOG with LOCAL UNDO.</text>
+ <text x="390" y="122" text-anchor="middle" font-size="11.5" fill="#5b6470">Check with ARCHIVE LOG LIST and DATABASE_PROPERTIES (LOCAL_UNDO_ENABLED).</text>
+</svg>
+</figure>
+<pre><span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">CLOSE IMMEDIATE</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">OPEN READ ONLY</span>;
+<span class="k">CREATE PLUGGABLE DATABASE</span> ORCLPDB_CLONE <span class="k">FROM</span> ORCLPDB
+  <span class="k">FILE_NAME_CONVERT</span> = (<span class="o">'D:\OUTILS\ORADATA\ORCL\ORCLPDB\'</span>, <span class="o">'D:\OUTILS\ORADATA\ORCL\ORCLPDB_CLONE\'</span>);
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB_CLONE <span class="k">OPEN READ WRITE</span>;
+<span class="c">-- prove the clone is independent</span>
+<span class="k">ALTER SESSION SET CONTAINER</span> = ORCLPDB_CLONE;
+<span class="k">INSERT INTO</span> rh_user.clients <span class="k">VALUES</span> (2, <span class="o">'Test Clone'</span>);  <span class="k">COMMIT</span>;
+<span class="k">ALTER SESSION SET CONTAINER</span> = ORCLPDB;
+<span class="k">SELECT</span> * <span class="k">FROM</span> rh_user.clients;                 <span class="c">-- 'Test Clone' is NOT here → independent</span></pre>
+<p><b>FILE_NAME_CONVERT</b> maps the source path to the destination path. The clone is a snapshot of the source at one point in time; afterwards the two evolve independently. Check a clone through its <b>files</b>, <b>objects</b> and <b>data</b>.</p>
+
+<h4>Unplug / plug / drop</h4>
+<pre><span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB_CLONE <span class="k">CLOSE IMMEDIATE</span>;
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB_CLONE <span class="k">UNPLUG INTO</span> <span class="o">'D:\OUTILS\clone.xml'</span>;  <span class="c">-- XML describes the PDB</span>
+<span class="k">DROP PLUGGABLE DATABASE</span> ORCLPDB_CLONE <span class="k">KEEP DATAFILES</span>;        <span class="c">-- INCLUDING DATAFILES = files deleted for good!</span>
+<span class="k">CREATE PLUGGABLE DATABASE</span> ORCLPDB_CLONE <span class="k">USING</span> <span class="o">'D:\OUTILS\clone.xml'</span> <span class="k">NOCOPY TEMPFILE REUSE</span>;  <span class="c">-- NOCOPY: reuse files in place</span>
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB_CLONE <span class="k">OPEN</span>;</pre>
+
+<h3 id="ch5-8">5.8 The real incident: ORA-04031 during the clone</h3>
+<div class="worked"><b>Case study (from the course): diagnose before you change anything</b>
+<p><b>Symptom:</b> <code>ORA-04031: unable to allocate 1048848 bytes of shared memory ("shared pool", …)</code>. It's not a SQL error: Oracle couldn't find a <b>contiguous</b> chunk of ~1 MB in the shared pool. Free memory (~40 MB) <b>doesn't guarantee</b> a contiguous chunk (fragmentation).</p>
+<p><b>Observed:</b> SGA_MAX_SIZE = 460M, SGA_TARGET = 0 (manual management), SHARED_POOL_SIZE = 376M, DB_CACHE_SIZE = 64M; <code>V$SHARED_POOL_RESERVED</code>: REQUEST_FAILURES = 2.</p>
+<p><b>Is the clone there?</b> It showed as MOUNTED with 4 datafiles, but MOUNTED doesn't prove it works. <b>Don't</b> rerun CREATE PDB or delete it blindly. Check with <code>DBA_PDBS</code>, <code>PDB_PLUG_IN_VIOLATIONS</code>, the alert log (<code>V$DIAG_INFO</code> 'Diag Trace') and <code>V$SGASTAT</code> (biggest shared-pool consumers).</p>
+<p><b>Fix:</b></p>
+<pre><span class="k">CREATE PFILE</span>=<span class="o">'D:\OUTILS\ORACLE_19C\DATABASE\INITORCL_BACKUP.ORA'</span> <span class="k">FROM SPFILE</span>;   <span class="c">-- back up first</span>
+<span class="k">ALTER SYSTEM SET</span> sga_max_size=1G <span class="k">SCOPE</span>=SPFILE;          <span class="c">-- static → restart</span>
+<span class="k">ALTER SYSTEM SET</span> shared_pool_size=600M <span class="k">SCOPE</span>=SPFILE;
+<span class="k">ALTER SYSTEM SET</span> db_cache_size=256M <span class="k">SCOPE</span>=SPFILE;
+<span class="k">ALTER SYSTEM SET</span> pga_aggregate_target=256M <span class="k">SCOPE</span>=SPFILE;
+<span class="k">SHUTDOWN IMMEDIATE</span>
+<span class="k">STARTUP</span>                                                  <span class="c">-- all PDBs are affected: plan it</span>
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB_CLONE <span class="k">OPEN READ WRITE</span>;  <span class="c">-- succeeds</span></pre>
+<p>After the restart: ORCLPDB READ WRITE (saved state), RH_PDB and the clone MOUNTED. db_cache_size showed 240M rather than 256M (granule rounding / what fits): always compare <b>requested vs obtained</b> in <code>V$SGAINFO</code>.</p>
+</div>
+<div class="key"><b>The professional troubleshooting method (5 steps)</b>
+<ol><li>Read the <b>whole message</b> and the Oracle code.</li><li>Check <b>user, container, PDB state</b>.</li><li>Look at the <b>right views</b> and the <b>alert log</b>.</li><li><b>Back up</b> before changing anything.</li><li>Apply a <b>minimal fix</b>, then <b>check</b>.</li></ol></div>
+
+<h3 id="ch5-9">5.9 Clone ≠ backup: RMAN</h3>
+<ul>
+<li>A clone is for testing and analysis. Existing corruption gets copied into it. It gives <b>no history</b> and <b>no recovery to a chosen point in time</b>.</li>
+<li>Backing up the SPFILE (PFILE) ≠ backing up the datafiles.</li>
+<li>RMAN backup with the DB open requires <b>ARCHIVELOG</b> mode.</li>
+</ul>
+<pre>rman target /
+<span class="k">BACKUP PLUGGABLE DATABASE</span> ORCLPDB;
+<span class="k">LIST BACKUP OF PLUGGABLE DATABASE</span> ORCLPDB;
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">CLOSE</span>;
+<span class="k">RESTORE PLUGGABLE DATABASE</span> ORCLPDB;      <span class="c">-- copies the files back</span>
+<span class="k">RECOVER PLUGGABLE DATABASE</span> ORCLPDB;      <span class="c">-- re-applies the changes (redo)</span>
+<span class="k">ALTER PLUGGABLE DATABASE</span> ORCLPDB <span class="k">OPEN</span>;</pre>
+
+<div class="ex"><h4>Your turn: the course's 6 review questions</h4>
+<ol><li>Why isn't PDB$SEED a backup of the business PDB?</li><li>CREATE SESSION vs CREATE TABLE?</li><li>Why can a PDB be MOUNTED after a restart?</li><li>What does SAVE STATE remember?</li><li>Why can ORA-04031 happen despite free memory?</li><li>Why doesn't a clone replace RMAN?</li></ol>
+<details><summary>Correction</summary><div><ol>
+<li>It's an <b>Oracle template</b> with no business data. It only provides the initial structure of a new PDB.</li>
+<li>CREATE SESSION = connect; CREATE TABLE = create tables (and you also need a quota).</li>
+<li>No open state was saved (SAVE STATE): by default PDBs stay MOUNTED after the CDB starts.</li>
+<li>The <b>open mode</b>, not the data.</li>
+<li>No <b>contiguous</b> chunk is big enough (fragmentation of the shared pool).</li>
+<li>A clone gives neither history nor recovery to a chosen point in time, and copies existing corruption.</li>
+</ol></div></details>
+</div>
+
+<h3>Flashcards: chapter 5</h3>
+<div class="deck" data-deck="ch5"></div>
+<h3>Quick quiz: chapter 5</h3>
+<div class="quiz" data-quiz="ch5"></div>
+<label class="gotit"><input type="checkbox" data-sec="ch5"> I can explain CDB/PDB, PDB states, users and cloning without looking</label>
+
+<!-- ============================================================ -->
+<h2 id="errors"><span class="num">6</span>All ORA- error codes in one table</h2>
+<p>The exam likes “you get error X, explain and fix it”. Cover the right two columns and test yourself.</p>
+<table>
+<tr><th>Code</th><th>Meaning</th><th>Fix</th><th>Ch.</th></tr>
+<tr><td><code>ORA-01034</code></td><td>Oracle not available (instance down / wrong SID)</td><td>Check SID, STARTUP</td><td>3</td></tr>
+<tr><td><code>ORA-12560</code></td><td>Windows: SID not set</td><td>set ORACLE_SID</td><td>3</td></tr>
+<tr><td><code>ORA-01031</code></td><td>Insufficient privileges</td><td>dba/ORA_DBA group, GRANT</td><td>3/5</td></tr>
+<tr><td><code>ORA-01078</code></td><td>Parameter file unreadable / not found</td><td>Check PFILE path</td><td>3</td></tr>
+<tr><td><code>ORA-00205</code></td><td>Control file unreadable</td><td>Copy a healthy copy</td><td>3</td></tr>
+<tr><td><code>ORA-02095</code></td><td>Static parameter can't be modified (live)</td><td>SCOPE=SPFILE + restart</td><td>3</td></tr>
+<tr><td><code>ORA-32001</code></td><td>Write to SPFILE requested but no SPFILE in use</td><td>SCOPE=MEMORY or restart on SPFILE</td><td>3</td></tr>
+<tr><td><code>ORA-01507</code></td><td>Database not mounted (V$DATABASE in NOMOUNT, OPEN from NOMOUNT)</td><td>ALTER DATABASE MOUNT</td><td>3</td></tr>
+<tr><td><code>ORA-01219</code></td><td>Database not open (DBA_ views in MOUNT)</td><td>ALTER DATABASE OPEN</td><td>3</td></tr>
+<tr><td><code>ORA-01035</code></td><td>Only users with RESTRICTED SESSION</td><td>DISABLE RESTRICTED SESSION</td><td>3</td></tr>
+<tr><td><code>ORA-16000</code></td><td>Database open read-only</td><td>Reopen READ WRITE</td><td>3/5</td></tr>
+<tr><td><code>ORA-01623</code></td><td>Drop the CURRENT log group</td><td>SWITCH LOGFILE</td><td>4</td></tr>
+<tr><td><code>ORA-01624</code></td><td>Drop an ACTIVE log group</td><td>CHECKPOINT</td><td>4</td></tr>
+<tr><td><code>ORA-01567</code></td><td>Fewer than 2 log groups would remain</td><td>Keep ≥ 2 groups</td><td>4</td></tr>
+<tr><td><code>ORA-00350</code></td><td>Log group not archived</td><td>Check archiving / CLEAR UNARCHIVED</td><td>4</td></tr>
+<tr><td><code>ORA-00312 / 00313</code></td><td>Redo member not found / can't open (alert log)</td><td>DROP + ADD the member</td><td>4</td></tr>
+<tr><td><code>ORA-00257</code></td><td>Archiver stuck (disk full)</td><td>Free space</td><td>4</td></tr>
+<tr><td><code>ORA-65096</code></td><td>Invalid common user name (no C## in root)</td><td>C##name or SET CONTAINER</td><td>1/5</td></tr>
+<tr><td><code>ORA-01045</code></td><td>No CREATE SESSION</td><td>GRANT CREATE SESSION</td><td>5</td></tr>
+<tr><td><code>ORA-01950</code></td><td>No quota on tablespace</td><td>ALTER USER … QUOTA</td><td>5</td></tr>
+<tr><td><code>ORA-12154</code></td><td>Connect alias not resolved</td><td>tnsnames / EZCONNECT</td><td>5</td></tr>
+<tr><td><code>ORA-12541</code></td><td>No listener at host:port</td><td>lsnrctl start</td><td>5</td></tr>
+<tr><td><code>ORA-12514</code></td><td>Service unknown to listener</td><td>Start instance / open PDB / ALTER SYSTEM REGISTER</td><td>3/5</td></tr>
+<tr><td><code>ORA-04031</code></td><td>Can't allocate shared memory (no contiguous chunk)</td><td>Diagnose, enlarge shared pool / SGA</td><td>5</td></tr>
+<tr><td><code>ORA-00942</code></td><td>Table or view does not exist (normal at the DROP lines of tables_HR)</td><td>—</td><td>1</td></tr>
+<tr><td><code>ORA-04043</code></td><td>Object does not exist (DESC with a typo)</td><td>Fix the name</td><td>1</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="mixed"><span class="num">7</span>Mixed practice (interleaved)</h2>
+<p>The questions mix every chapter on purpose. That's harder, but it's what the exam does, and it's what makes knowledge stick. Answer on paper first.</p>
+
+<div class="ex"><h4>Scenario A: Monday morning</h4>
+<p>You arrive, run <code>sqlplus sys@orcl as sysdba</code> and get <code>ORA-12514</code>. Then <code>sqlplus / as sysdba</code> says “Connected to an idle instance”.</p>
+<ol><li>What's the situation and why did the first command fail?</li><li>You type <code>STARTUP</code>. List what happens at each stage.</li><li>Users say they can't connect to <code>orclpdb</code>. Why, and how do you fix it permanently?</li></ol>
+<details><summary>Correction</summary><div><ol>
+<li>The instance is stopped. With no instance, LREG hasn't registered any service with the listener → ORA-12514 over the network. The local connection works (OS authentication) and shows an <i>idle instance</i>.</li>
+<li>NOMOUNT: reads the SPFILE (spfileorcl.ora → spfile.ora → initorcl.ora), allocates the SGA, starts the background processes, opens the alert log. MOUNT: reads the control files. OPEN: opens the datafiles and redo logs (SMON does instance recovery if needed).</li>
+<li>After a CDB startup, PDBs stay MOUNTED. <code>ALTER PLUGGABLE DATABASE orclpdb OPEN;</code> then <code>ALTER PLUGGABLE DATABASE orclpdb SAVE STATE;</code> so it opens automatically next time.</li>
+</ol></div></details>
+</div>
+
+<div class="ex"><h4>Scenario B: two developers, one table</h4>
+<p>Session 1: <code>UPDATE emp SET sal = sal*1.1; COMMIT;</code> Session 2: <code>DELETE FROM emp WHERE deptno = 30;</code> (no commit). Then the DBA runs <code>SHUTDOWN ABORT</code> and <code>STARTUP</code>.</p>
+<ol><li>What do you find in EMP after the restart?</li><li>Which files and which process made that possible?</li><li>What would <code>SHUTDOWN TRANSACTIONAL</code> have done instead?</li></ol>
+<details><summary>Correction</summary><div><ol>
+<li>The salary increase is <b>there</b> (committed). The department 30 rows are <b>still there</b> (DELETE not committed → rolled back).</li>
+<li>SMON: roll forward from the <b>online redo logs</b> (from the checkpoint SCN in the <b>control file</b>), then roll back using the <b>undo</b> tablespace. Changes applied to the <b>datafiles</b>.</li>
+<li>It would have waited until session 2 finished its transaction (commit or rollback), then disconnected it and shut down cleanly with no recovery needed.</li>
+</ol></div></details>
+</div>
+
+<div class="ex"><h4>Scenario C: quick-fire</h4>
+<ol>
+<li>You need to change <code>control_files</code>. Which SCOPE?</li>
+<li>Which view gives the alert log folder?</li>
+<li>Which view do you query in MOUNT to see the redo groups, and why does it work?</li>
+<li>In SQL*Plus, how do you get a subtotal per <code>job</code> and a grand total in one report?</li>
+<li>A new member was just added and V$LOGFILE shows INVALID. Problem?</li>
+<li>Which three files are shared by all PDBs?</li>
+<li>Name 2 ways to create a new PDB.</li>
+<li>Why is the PGA not in the SGA?</li>
+</ol>
+<details><summary>Correction</summary><div><ol>
+<li><code>SCOPE=SPFILE</code> (static), then restart.</li>
+<li><code>V$DIAG_INFO</code>, row <code>'Diag Trace'</code>.</li>
+<li><code>V$LOG</code>: it reads the control file, which is open from MOUNT on.</li>
+<li><code>BREAK ON job SKIP 1 ON REPORT</code> + <code>COMPUTE SUM OF sal ON job REPORT</code> + <code>ORDER BY job</code>.</li>
+<li>No, it's normal until the member's first use.</li>
+<li>Control files, redo logs, SPFILE.</li>
+<li>From the seed (<code>CREATE PLUGGABLE DATABASE … ADMIN USER …</code>), by cloning (<code>… FROM source</code>), or by plugging in (<code>… USING 'x.xml'</code>).</li>
+<li>Because it's private to each server process (sorts, session data). Only shared structures go in the SGA.</li>
+</ol></div></details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="sheet"><span class="num">8</span>The 1-page sheet (read the night before)</h2>
+<table>
+<tr><th style="width:24%">Topic</th><th>What to remember</th></tr>
+<tr><td>Instance / DB</td><td>Instance = SGA + background processes (RAM). DB = datafiles + control files + redo logs (disk). 1 instance ↔ 1 DB.</td></tr>
+<tr><td>SGA</td><td>Shared pool (library + dictionary cache) · buffer cache (LRU) · redo log buffer (circular) · large/java/streams pools (optional). PGA = private, per server process.</td></tr>
+<tr><td>Processes</td><td>DBWn → datafiles (not at commit) · LGWR → redo (commit, ⅓, 1 MB, 3 s, before DBWn) · CKPT → headers + control files · SMON → instance recovery · PMON → cleanup of failed processes · ARCn → archives (ARCHIVELOG).</td></tr>
+<tr><td>COMMIT</td><td>Shared pool parse → buffer cache change + undo → redo buffer → COMMIT: LGWR writes redo (durable) → later DBWn writes blocks.</td></tr>
+<tr><td>Parameter files</td><td>spfileSID → spfile → initSID → ORA-01078. SPFILE binary/ALTER SYSTEM; PFILE text/editor. 4 CREATE commands (no SPFILE from SPFILE, no PFILE from PFILE).</td></tr>
+<tr><td>SCOPE</td><td>MEMORY now, lost · SPFILE at restart · BOTH both. Static + live → ORA-02095. SPFILE scope on PFILE → ORA-32001. 3 views: V$PARAMETER, V$SYSTEM_PARAMETER, V$SPPARAMETER.</td></tr>
+<tr><td>Startup</td><td>NOMOUNT (param file, SGA, processes) → MOUNT (control file) → OPEN (datafiles + redo). V$DATABASE in NOMOUNT: ORA-01507; DBA_USERS in MOUNT: ORA-01219.</td></tr>
+<tr><td>Shutdown</td><td>NORMAL (waits for users) · TRANSACTIONAL (waits for txns) · IMMEDIATE (rollback, usual) · ABORT (brutal, SMON recovers, no damage).</td></tr>
+<tr><td>Redo</td><td>≥ 2 groups (3+), 2 members on different disks. Circular, log switch = sequence + 1. Statuses UNUSED / CURRENT / ACTIVE / INACTIVE / CLEARING. Drop: CURRENT → 01623, ACTIVE → 01624, &lt; 2 groups → 01567. Never resize: add → switch → checkpoint → drop → delete OS files.</td></tr>
+<tr><td>Multitenant</td><td>CDB$ROOT (1), PDB$SEED (2, read only), PDBs. Common: control files, redo, SPFILE. C## = common user. SHOW CON_NAME / SHOW PDBS / ALTER SESSION SET CONTAINER. After startup PDBs MOUNTED → OPEN + SAVE STATE.</td></tr>
+<tr><td>Users</td><td>CREATE SESSION (01045) · CREATE TABLE · QUOTA (01950) · roles · least privilege.</td></tr>
+<tr><td>Network</td><td>//host:port/service · 12154 alias · 12541 listener · 12514 service.</td></tr>
+<tr><td>Clone</td><td>Source READ ONLY (or hot: ARCHIVELOG + local undo) · FILE_NAME_CONVERT · clone MOUNTED → OPEN · independent · clone ≠ backup → RMAN.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="exam"><span class="num">9</span>Examen blanc: Administration Oracle 19c</h2>
+<p><b>Durée: 2 h · Documents non autorisés · Barème sur 20.</b> Conditions réelles: chronomètre lancé, pas de retour au cours. Répondez sur une feuille, puis cliquez <i>Afficher la correction</i> et notez-vous avec le barème.</p>
+
+<div class="exam-bar">
+  <span>⏱</span><span id="timer">02:00:00</span>
+  <button id="tstart">Démarrer</button><button id="tpause">Pause</button><button id="treset">Réinitialiser</button>
+  <span style="flex:1"></span>
+  <button id="showcorr">Afficher la correction</button>
+</div>
+
+<h3>Partie A: QCM <span class="pts">5 pts (10 × 0,5)</span></h3>
+<p>Une seule bonne réponse par question. Cliquez votre choix (modifiable), puis <b>Corriger le QCM</b> à la fin.</p>
+<div class="quiz" data-quiz="exam" data-mode="exam"></div>
+
+<h3>Partie B: Questions de cours <span class="pts">5 pts</span></h3>
+<div class="ex">
+<p><b>B1. (1 pt)</b> Expliquez la différence entre une <i>instance</i> Oracle et une <i>base de données</i> Oracle. Citez une vue dynamique pour chacune.</p>
+<div class="answer-space">Votre réponse…</div>
+<div class="corr"><b>Correction B1</b>
+L'<b>instance</b> = structures mémoire (<b>SGA</b>) + <b>processus d'arrière-plan</b>; elle existe en mémoire tant qu'elle est démarrée (vue <code>V$INSTANCE</code>). La <b>base de données</b> = l'ensemble des <b>fichiers physiques</b>: fichiers de données, fichiers de contrôle, fichiers redo log (vue <code>V$DATABASE</code>). Une instance n'ouvre qu'une seule base à la fois. <i>(0,5 définitions + 0,25 par vue)</i></div>
+
+<p><b>B2. (1,5 pt)</b> Décrivez étape par étape ce qui se passe lorsque l'utilisateur exécute:<br><code>INSERT INTO employes VALUES (101,'Issam','SAFI'); COMMIT;</code><br>Mentionnez les composants mémoire, les processus et les fichiers.</p>
+<div class="answer-space">Votre réponse…</div>
+<div class="corr"><b>Correction B2</b>
+<ol><li>Le processus serveur analyse l'ordre dans la <b>shared pool</b> (syntaxe, droits via le <i>dictionary cache</i>, plan d'exécution dans la <i>library cache</i>, réutilisé s'il existe).</li>
+<li>Le bloc concerné est chargé (si besoin) dans le <b>database buffer cache</b> et modifié <b>en mémoire</b> (bloc « sale »); une information d'<b>undo</b> est générée.</li>
+<li>Les entrées de <b>redo</b> décrivant la modification sont écrites dans le <b>redo log buffer</b>.</li>
+<li>Au <b>COMMIT</b>: un <b>SCN</b> est attribué, <b>LGWR</b> écrit le redo log buffer dans les <b>fichiers redo log</b> (tous les membres du groupe courant). Le message « Validation effectuée » est renvoyé: la transaction est <b>durable</b>.</li>
+<li>Plus tard, lors d'un <b>point de contrôle</b>, <b>CKPT</b> signale <b>DBWn</b> qui écrit les blocs modifiés dans les <b>fichiers de données</b>; CKPT met à jour les en-têtes des fichiers de données et les fichiers de contrôle. Il n'y a pas de synchronisation entre COMMIT et écriture des blocs.</li></ol>
+<i>(0,25 par étape + 0,25 pour « les blocs ne sont pas écrits au COMMIT »)</i></div>
+
+<p><b>B3. (1 pt)</b> Citez les quatre modes d'arrêt d'une instance et leur comportement. Lequel impose une récupération au redémarrage, et quel processus l'effectue?</p>
+<div class="answer-space">Votre réponse…</div>
+<div class="corr"><b>Correction B3</b>
+<b>NORMAL</b>: attend la déconnexion de tous les utilisateurs. <b>TRANSACTIONAL</b>: attend la fin des transactions en cours puis déconnecte. <b>IMMEDIATE</b>: annule (rollback) les transactions en cours puis déconnecte (mode usuel). <b>ABORT</b>: arrêt brutal sans rollback ni checkpoint. Seul <b>ABORT</b> impose une <b>récupération d'instance</b>, faite automatiquement par <b>SMON</b> (roll forward avec le redo, puis roll back avec l'undo). La base n'est pas endommagée. <i>(0,5 + 0,5)</i></div>
+
+<p><b>B4. (1,5 pt)</b> Architecture multitenant:<br>a) Que sont CDB$ROOT et PDB$SEED? Quels fichiers sont communs à toute la CDB?<br>b) Après un redémarrage de la CDB, la PDB <code>VENTES</code> est à l'état MOUNTED. Pourquoi? Que faire pour qu'elle s'ouvre automatiquement?<br>c) Pourquoi un clone de PDB ne remplace-t-il pas une sauvegarde RMAN?</p>
+<div class="answer-space">Votre réponse…</div>
+<div class="corr"><b>Correction B4</b>
+a) <b>CDB$ROOT</b>: conteneur racine, dictionnaire Oracle, utilisateurs communs (C##), administration globale. <b>PDB$SEED</b>: modèle Oracle en <b>lecture seule</b> servant à créer de nouvelles PDB, sans données métier. Communs: <b>fichiers de contrôle, redo logs, SPFILE</b> (et l'instance). <i>(0,5)</i><br>
+b) Aucun état d'ouverture n'a été mémorisé: par défaut les PDB restent MOUNTED. <code>ALTER PLUGGABLE DATABASE ventes OPEN;</code> puis <code>ALTER PLUGGABLE DATABASE ventes SAVE STATE;</code> <i>(0,5)</i><br>
+c) Un clone est une copie à un instant donné: il n'offre ni historique ni récupération à un instant choisi, et une corruption présente est copiée. RMAN (BACKUP / RESTORE / RECOVER, en ARCHIVELOG) le permet. <i>(0,5)</i></div>
+</div>
+
+<h3>Partie C: Commandes <span class="pts">5 pts (5 × 1)</span></h3>
+<div class="ex">
+<p><b>C1.</b> Sauvegardez les paramètres actuels dans le fichier texte <code>C:\bk\init_bk.ora</code>, puis écrivez la commande qui démarre l'instance avec ce fichier. Comment vérifier ensuite qu'aucun SPFILE n'est utilisé?</p>
+<div class="answer-space">Vos commandes…</div>
+<div class="corr"><b>Correction C1</b>
+<pre><span class="k">CREATE PFILE</span>=<span class="o">'C:\bk\init_bk.ora'</span> <span class="k">FROM SPFILE</span>;   <span class="c">-- (ou FROM MEMORY)</span>
+<span class="k">SHUTDOWN IMMEDIATE</span>
+<span class="k">STARTUP PFILE</span>=<span class="o">'C:\bk\init_bk.ora'</span>
+<span class="k">SHOW PARAMETER</span> spfile      <span class="c">-- valeur vide → démarré avec un PFILE</span></pre></div>
+
+<p><b>C2.</b> Augmentez <code>open_cursors</code> à 500 de façon <b>immédiate et persistante</b>, puis vérifiez la valeur dans les trois vues adaptées.</p>
+<div class="answer-space">Vos commandes…</div>
+<div class="corr"><b>Correction C2</b>
+<pre><span class="k">ALTER SYSTEM SET</span> open_cursors=500 <span class="k">SCOPE</span>=BOTH;
+<span class="k">SELECT</span> value <span class="k">FROM</span> v$parameter        <span class="k">WHERE</span> name=<span class="o">'open_cursors'</span>;  <span class="c">-- session</span>
+<span class="k">SELECT</span> value <span class="k">FROM</span> v$system_parameter <span class="k">WHERE</span> name=<span class="o">'open_cursors'</span>;  <span class="c">-- instance</span>
+<span class="k">SELECT</span> value <span class="k">FROM</span> v$spparameter      <span class="k">WHERE</span> name=<span class="o">'open_cursors'</span>;  <span class="c">-- SPFILE</span></pre></div>
+
+<p><b>C3.</b> Passez le paramètre <code>processes</code> à 400. Écrivez toutes les commandes nécessaires et indiquez l'erreur obtenue si l'on oublie la clause adaptée.</p>
+<div class="answer-space">Vos commandes…</div>
+<div class="corr"><b>Correction C3</b>
+<pre><span class="k">ALTER SYSTEM SET</span> processes=400 <span class="k">SCOPE</span>=SPFILE;   <span class="c">-- sans SCOPE=SPFILE : ORA-02095 (paramètre statique)</span>
+<span class="k">SHUTDOWN IMMEDIATE</span>
+<span class="k">STARTUP</span>
+<span class="k">SHOW PARAMETER</span> processes                      <span class="c">-- 400 (sessions recalculé aussi)</span></pre></div>
+
+<p><b>C4.</b> Dans la PDB <code>VENTES</code>, créez l'utilisateur local <code>app_user</code> qui peut uniquement se connecter et <b>consulter</b> la table <code>ventes_admin.commandes</code> via un rôle <code>r_lecture</code>. Donnez-lui aussi un quota de 50 Mo sur USERS.</p>
+<div class="answer-space">Vos commandes…</div>
+<div class="corr"><b>Correction C4</b>
+<pre><span class="k">ALTER SESSION SET CONTAINER</span> = ventes;
+<span class="k">CREATE USER</span> app_user <span class="k">IDENTIFIED BY</span> <span class="o">"Mdp#2026"</span>;
+<span class="k">CREATE ROLE</span> r_lecture;
+<span class="k">GRANT SELECT ON</span> ventes_admin.commandes <span class="k">TO</span> r_lecture;
+<span class="k">GRANT CREATE SESSION TO</span> app_user;
+<span class="k">GRANT</span> r_lecture <span class="k">TO</span> app_user;
+<span class="k">ALTER USER</span> app_user <span class="k">QUOTA</span> 50M <span class="k">ON</span> users;</pre>
+<i>Sans ALTER SESSION SET CONTAINER (dans CDB$ROOT): ORA-65096.</i></div>
+
+<p><b>C5.</b> SQL*Plus, schéma HR: affichez <code>department_id, last_name, salary</code> avec l'en-tête <i>Salaire</i> au format <code>99,999.00</code>, le numéro de département affiché une seule fois, le <b>total par département</b> et le <b>total général</b>. Le tout doit être enregistré dans <code>rapport.txt</code>.</p>
+<div class="answer-space">Vos commandes…</div>
+<div class="corr"><b>Correction C5</b>
+<pre><span class="k">SPOOL</span> rapport.txt
+<span class="k">COLUMN</span> salary <span class="k">HEADING</span> <span class="o">'Salaire'</span> <span class="k">FORMAT</span> 99,999.00
+<span class="k">BREAK ON</span> department_id <span class="k">SKIP</span> 1 <span class="k">ON REPORT</span>
+<span class="k">COMPUTE SUM LABEL</span> <span class="o">'TOTAL'</span> <span class="k">OF</span> salary <span class="k">ON</span> department_id <span class="k">REPORT</span>
+<span class="k">SELECT</span> department_id, last_name, salary <span class="k">FROM</span> employees <span class="k">ORDER BY</span> department_id;
+<span class="k">SPOOL OFF</span></pre>
+<i>(-0,25 si ORDER BY absent; -0,25 si deux commandes BREAK séparées)</i></div>
+</div>
+
+<h3>Partie D: Étude de cas, fichiers de journalisation <span class="pts">5 pts</span></h3>
+<div class="ex">
+<p>Vous héritez d'une base de production. Voici ce que vous observez:</p>
+<pre>SQL&gt; SELECT group#, sequence#, bytes/1024/1024 mo, members, archived, status FROM v$log;
+GROUP# SEQUENCE#  MO MEMBERS ARC STATUS
+     1       418  50       1 NO  ACTIVE
+     2       419  50       1 NO  CURRENT
+     3       417  50       1 NO  INACTIVE
+
+SQL&gt; SELECT member FROM v$logfile;
+/u01/oradata/ORCL/redo01.log
+/u01/oradata/ORCL/redo02.log
+/u01/oradata/ORCL/redo03.log
+
+SQL&gt; SELECT log_mode FROM v$database;      →  NOARCHIVELOG
+-- V$LOG_HISTORY : environ 12 switches par heure aux heures de pointe
+-- alert log : nombreux messages "Checkpoint not complete"</pre>
+
+<p><b>D1. (1 pt)</b> Quel groupe est en cours d'écriture? Dans quel ordre les groupes ont-ils été utilisés? Quel(s) groupe(s) peut-on supprimer immédiatement, et quelle erreur obtiendrait-on pour les autres?</p>
+<div class="answer-space">Votre réponse…</div>
+<div class="corr"><b>Correction D1</b>
+Groupe courant: <b>2</b> (CURRENT, plus grande séquence 419). Ordre: 3 (417) → 1 (418) → 2 (419). Seul le <b>groupe 3</b> (INACTIVE) est supprimable. Groupe 2: <b>ORA-01623</b> (groupe courant). Groupe 1: <b>ORA-01624</b> (ACTIVE, encore nécessaire à la récupération d'instance). <i>(0,25 + 0,25 + 0,5)</i></div>
+
+<p><b>D2. (1 pt)</b> Relevez les écarts par rapport aux bonnes pratiques et le risque associé à chacun. Expliquez le message <i>Checkpoint not complete</i>.</p>
+<div class="answer-space">Votre réponse…</div>
+<div class="corr"><b>Correction D2</b>
+<ul><li><b>1 seul membre par groupe</b> → la perte d'un fichier (surtout du groupe courant) entraîne une perte de données. Il faut multiplexer (≥ 2 membres).</li>
+<li><b>Tous les fichiers sur le même disque</b> (/u01) → une panne disque détruit tous les redo logs. Il faut répartir les membres sur des disques distincts.</li>
+<li><b>Groupes trop petits (50 Mo)</b> → 12 switches/heure (1 toutes les 5 min) au lieu d'1 toutes les 15 à 30 min.</li>
+<li><b>NOARCHIVELOG</b> en production → pas de récupération de médias, pas de sauvegarde à chaud.</li></ul>
+<i>Checkpoint not complete</i>: LGWR veut réutiliser le groupe suivant alors qu'il est encore <b>ACTIVE</b> (le point de contrôle n'a pas fini d'écrire ses blocs). LGWR attend, les transactions sont bloquées. Remède: groupes plus grands et/ou plus nombreux. <i>(0,25 par écart pertinent, max 0,75 + 0,25 explication)</i></div>
+
+<p><b>D3. (2 pts)</b> Votre responsable impose: 3 groupes numérotés <b>4, 5, 6</b>, de <b>200 Mo</b>, <b>2 membres</b> chacun (l'un dans <code>/u01/redo/</code>, l'autre dans <code>/u02/redo/</code>), anciens groupes supprimés, <b>sans arrêter la base</b>. Écrivez les commandes dans l'ordre et justifiez les étapes clés.</p>
+<div class="answer-space">Vos commandes…</div>
+<div class="corr"><b>Correction D3</b>
+<pre><span class="k">ALTER DATABASE ADD LOGFILE GROUP</span> 4 (<span class="o">'/u01/redo/redo04a.log'</span>,<span class="o">'/u02/redo/redo04b.log'</span>) <span class="k">SIZE</span> 200M;
+<span class="k">ALTER DATABASE ADD LOGFILE GROUP</span> 5 (<span class="o">'/u01/redo/redo05a.log'</span>,<span class="o">'/u02/redo/redo05b.log'</span>) <span class="k">SIZE</span> 200M;
+<span class="k">ALTER DATABASE ADD LOGFILE GROUP</span> 6 (<span class="o">'/u01/redo/redo06a.log'</span>,<span class="o">'/u02/redo/redo06b.log'</span>) <span class="k">SIZE</span> 200M;
+<span class="k">ALTER SYSTEM SWITCH LOGFILE</span>;   <span class="c">-- répéter jusqu'à ce que le groupe CURRENT soit 4, 5 ou 6</span>
+<span class="k">ALTER SYSTEM CHECKPOINT</span>;       <span class="c">-- les anciens groupes ACTIVE passent INACTIVE</span>
+<span class="k">SELECT</span> group#, status <span class="k">FROM</span> v$log;   <span class="c">-- vérifier avant chaque suppression</span>
+<span class="k">ALTER DATABASE DROP LOGFILE GROUP</span> 1;
+<span class="k">ALTER DATABASE DROP LOGFILE GROUP</span> 2;
+<span class="k">ALTER DATABASE DROP LOGFILE GROUP</span> 3;
+<span class="c">-- OS : rm /u01/oradata/ORCL/redo0{1,2,3}.log  (Oracle ne supprime pas les fichiers, sauf OMF)</span></pre>
+Justification: on ne peut pas modifier la taille d'un groupe existant: on crée, on bascule, on supprime. Le SWITCH évite ORA-01623 (groupe courant), le CHECKPOINT évite ORA-01624 (groupe ACTIVE). Il reste toujours ≥ 2 groupes (pas d'ORA-01567). <i>(1 pt commandes ADD correctes · 0,5 SWITCH + CHECKPOINT justifiés · 0,5 DROP + fichiers OS)</i></div>
+
+<p><b>D4. (1 pt)</b> Justifiez par un calcul le choix de 200 Mo, sachant que la cible est d'un switch toutes les 20 minutes. Puis: le lendemain, le membre <code>/u02/redo/redo05b.log</code> est supprimé par erreur. La base s'arrête-t-elle? Y a-t-il perte de données? Comment réparer sans arrêt?</p>
+<div class="answer-space">Votre réponse…</div>
+<div class="corr"><b>Correction D4</b>
+Débit actuel: 12 switches/h × 50 Mo = 600 Mo/h = <b>10 Mo/min</b>. Taille = débit × intervalle visé = 10 × 20 = <b>200 Mo</b> (soit 3 switches/heure). <i>(0,5)</i><br>
+Perte d'un membre: la base <b>continue</b> grâce à l'autre membre du groupe 5 (multiplexage). <b>Aucune perte de données</b>. Le membre apparaît <code>INVALID</code> dans V$LOGFILE, l'alert log signale ORA-00312/00313. Réparation à chaud, groupe 5 INACTIVE (SWITCH/CHECKPOINT si nécessaire):
+<pre><span class="k">ALTER DATABASE DROP LOGFILE MEMBER</span> <span class="o">'/u02/redo/redo05b.log'</span>;
+<span class="k">ALTER DATABASE ADD LOGFILE MEMBER</span> <span class="o">'/u02/redo/redo05b.log'</span> <span class="k">TO GROUP</span> 5;</pre><i>(0,5)</i></div>
+</div>
+
+<div class="box key"><b>After the mock exam: what to do with your score</b>
+<ul><li><b>16–20:</b> you're ready. Redo the flashcards marked “à revoir” the day before and read the 1-page sheet.</li>
+<li><b>11–15:</b> for every point you lost, find the chapter, redo its worked example <i>without looking</i>, then its quiz.</li>
+<li><b>&lt; 11:</b> go back over chapters 2, 3 and 4 (they're worth the most points) with the warm-up → read → flashcards cycle, then retake this exam in 2 days. The spacing matters.</li></ul></div>
+
+<p style="color:var(--muted);font-size:13px;margin-top:40px">Built from the course material of the module “Administration Oracle” (Pr. Issam Qaffou): SQL*Plus, Atelier 1.2, Architecture, TP1, Cours administration de l'instance, TP2, Fichiers de journalisation, Tutoriel Redolog, TP4, Cours Oracle 19c Multitenant. Learning-science references: Roediger &amp; Karpicke (2006), Cepeda et al. (2006), Rohrer &amp; Taylor (2007), Dunlosky et al. (2013), Mayer (2009), Sweller (1988).</p>
+
+</div></main>
+
+<script>
+/* ===================== DATA: FLASHCARDS (French, exam wording) ===================== */
+const DECKS = {
+ch1: [
+ {q:"Quelle commande enregistre une trace des commandes et des résultats dans un fichier ?", a:"<code>SPOOL log_script.txt</code> … puis <code>SPOOL OFF</code>"},
+ {q:"Débloquer le compte HR avec le mot de passe « emsi » ?", a:"<code>ALTER USER hr IDENTIFIED BY emsi ACCOUNT UNLOCK;</code>"},
+ {q:"Oracle Base vs Oracle Home ?", a:"Oracle Base = répertoire racine (niveau supérieur). Oracle Home = sous-répertoire de la Base contenant le logiciel d’<b>une version donnée</b>. Une Base peut contenir plusieurs Home."},
+ {q:"Afficher la structure d’une table ?", a:"<code>DESC[RIBE] nom_table</code> : colonnes, NOT NULL, types."},
+ {q:"Lister les tables du schéma courant ?", a:"<code>SELECT table_name FROM user_tables;</code>"},
+ {q:"Mettre l’en-tête de last_name sur deux lignes « Nom / Employé » ?", a:"<code>COLUMN last_name HEADING 'Nom|Employé'</code> (le <code>|</code> coupe la ligne)"},
+ {q:"Formater une colonne texte sur 15 caractères ? Un nombre en 5,000.00 ?", a:"<code>COLUMN x FORMAT A15</code> · <code>COLUMN sal FORMAT 99,999.99</code>"},
+ {q:"Désactiver / supprimer le format d’une colonne ? De toutes ?", a:"<code>COLUMN x OFF</code> (désactive, ON réactive) · <code>COLUMN x CLEAR</code> · <code>CLEAR COLUMNS</code>"},
+ {q:"Total général des salaires en SQL*Plus ?", a:"<code>BREAK ON REPORT</code><br><code>COMPUTE SUM OF salary ON REPORT</code>"},
+ {q:"Total des salaires par département ?", a:"<code>BREAK ON department_id SKIP 1</code><br><code>COMPUTE SUM OF salary ON department_id</code><br>+ requête <b>ORDER BY department_id</b>"},
+ {q:"Pourquoi l’utilisateur a-t-il été créé « c##hr » en 19c ?", a:"Connecté à <b>CDB$ROOT</b> : un utilisateur créé dans la racine est <b>commun</b> et doit être préfixé <b>C##</b> (sinon ORA-65096)."},
+ {q:"Se connecter en SYSDBA sans mot de passe ?", a:"<code>CONNECT / AS SYSDBA</code> : authentification par le système d’exploitation (groupe dba / ORA_DBA)."}
+],
+ch2: [
+ {q:"Différence entre instance et base de données ?", a:"<b>Instance</b> = SGA + processus d’arrière-plan (mémoire). <b>Base</b> = fichiers physiques (données, contrôle, redo). Une instance n’ouvre qu’une base à la fois."},
+ {q:"Les composants de la SGA ?", a:"Shared pool (library cache + dictionary cache), database buffer cache, redo log buffer ; facultatifs : large pool, java pool, streams pool."},
+ {q:"Rôle de la library cache et du dictionary cache ?", a:"Library cache : dernières instructions SQL et leurs <b>plans d’exécution</b> (partagés). Dictionary cache : dernières <b>définitions</b> utilisées (tables, colonnes, utilisateurs, privilèges, fichiers…)."},
+ {q:"SGA vs PGA ?", a:"SGA : <b>partagée</b> par tous les processus, créée au démarrage. PGA : <b>privée</b> à chaque processus serveur (tri, hachage, variables de session), libérée en fin de session."},
+ {q:"Les 5 processus d’arrière-plan obligatoires ?", a:"<b>DBWn, LGWR, CKPT, SMON, PMON</b> (ARCn est facultatif)."},
+ {q:"Rôle de DBWn ?", a:"Écrire les blocs modifiés (dirty blocks) du buffer cache dans les <b>fichiers de données</b>. Aucune synchronisation avec le COMMIT."},
+ {q:"Quand LGWR écrit-il ?", a:"COMMIT · tampon rempli au tiers · 1 Mo de redo · toutes les 3 s · avant que DBWn écrive des blocs (write-ahead) · log switch."},
+ {q:"Rôle de CKPT ?", a:"Au point de contrôle : signale DBWn, met à jour les <b>en-têtes des fichiers de données</b> (SCN) et les <b>fichiers de contrôle</b>."},
+ {q:"SMON vs PMON ?", a:"SMON : <b>récupération d’instance</b> (rejoue le redo, ouvre la base, annule les transactions non validées). PMON : nettoyage après l’<b>échec d’un processus</b> utilisateur (rollback, libère les verrous)."},
+ {q:"Les 3 types de fichiers de la base et leur contenu ?", a:"Fichiers de <b>données</b> (données, dictionnaire) · fichiers <b>redo log</b> (toutes les modifications, récupération) · fichiers de <b>contrôle</b> (structure et intégrité : emplacement des fichiers, SCN, checkpoint)."},
+ {q:"Dans V$BGPROCESS, que signifie PADDR = '00' ?", a:"Le processus n’est <b>pas démarré</b>. Une autre valeur = adresse du processus actif."},
+ {q:"Où se trouve l’alert log ?", a:"<code>SELECT value FROM v$diag_info WHERE name='Diag Trace';</code> → fichier <code>alert_&lt;SID&gt;.log</code>. Il n’est pas purgé automatiquement."},
+ {q:"Pourquoi un seul oracle.exe sous Windows ?", a:"Sous Windows les processus d’arrière-plan sont des <b>threads</b> d’un seul processus. Sous Linux : un processus ora_xxxx_SID par processus."},
+ {q:"Qu’est-ce que le listener ?", a:"Le processus d’écoute côté serveur (port 1521) qui établit la connexion entre les clients et la base, puis la passe à un processus serveur."},
+ {q:"AMM : que signifie sga_target = 0 avec memory_target = 2G ?", a:"Gestion automatique globale : Oracle répartit memory_target entre SGA et PGA ; 0 = pas de minimum imposé (la SGA existe bien)."}
+],
+ch3: [
+ {q:"Ordre de recherche du fichier de paramètres au STARTUP ?", a:"spfile&lt;SID&gt;.ora → spfile.ora → init&lt;SID&gt;.ora → sinon ORA-01078 / LRM-00109."},
+ {q:"SPFILE vs PFILE ?", a:"SPFILE : <b>binaire</b>, modifié par ALTER SYSTEM, persistant. PFILE : <b>texte</b>, modifié à l’éditeur, effet au redémarrage."},
+ {q:"Les 4 commandes de génération valides ?", a:"CREATE SPFILE FROM PFILE · CREATE SPFILE FROM MEMORY · CREATE PFILE FROM SPFILE · CREATE PFILE FROM MEMORY. (Pas de SPFILE depuis SPFILE, ni PFILE depuis PFILE.)"},
+ {q:"Comment savoir si un paramètre est dynamique ou statique ?", a:"Colonne <b>ISSYS_MODIFIABLE</b> de V$PARAMETER : IMMEDIATE / DEFERRED = dynamique ; FALSE = statique (redémarrage)."},
+ {q:"Effet de SCOPE = MEMORY / SPFILE / BOTH ?", a:"MEMORY : immédiat, perdu au redémarrage. SPFILE : seulement au prochain démarrage. BOTH : immédiat et persistant (défaut avec SPFILE)."},
+ {q:"Cause de ORA-02095 ?", a:"Modifier un paramètre <b>statique</b> sans SCOPE=SPFILE."},
+ {q:"Cause de ORA-32001 ?", a:"SCOPE=SPFILE ou BOTH alors que l’instance a démarré avec un <b>PFILE</b>."},
+ {q:"Les 3 vues pour vérifier un paramètre ?", a:"V$PARAMETER (session) · V$SYSTEM_PARAMETER (instance) · V$SPPARAMETER (SPFILE)."},
+ {q:"Que lit/ouvre chaque état NOMOUNT, MOUNT, OPEN ?", a:"NOMOUNT : fichier de paramètres, SGA, processus. MOUNT : fichier de contrôle. OPEN : fichiers de données et redo logs."},
+ {q:"Erreurs : V$DATABASE en NOMOUNT ? DBA_USERS en MOUNT ?", a:"ORA-01507 (base non montée) · ORA-01219 (base non ouverte)."},
+ {q:"Les 4 modes d’arrêt ?", a:"NORMAL (attend les déconnexions) · TRANSACTIONAL (attend la fin des transactions) · IMMEDIATE (rollback puis déconnexion) · ABORT (brutal, récupération au redémarrage)."},
+ {q:"Déroulement de la récupération d’instance ?", a:"SMON : <b>roll forward</b> (rejoue le redo depuis le dernier point de contrôle) puis <b>roll back</b> des transactions non validées (undo). Automatique. Réglage : fast_start_mttr_target."},
+ {q:"SYSDBA vs SYSOPER ?", a:"Les deux démarrent/arrêtent. SYSDBA : administrateur complet, crée une base, schéma SYS. SYSOPER : opérateur, pas de création de base ni accès aux données (schéma PUBLIC)."},
+ {q:"STARTUP FORCE = ?", a:"SHUTDOWN ABORT puis STARTUP."},
+ {q:"Pourquoi sessions change quand on modifie processes ?", a:"sessions est un paramètre <b>dérivé</b>, calculé à partir de processes (≈ 1,5 × processes + 22)."},
+ {q:"Mode restreint : commande, privilège, erreur ?", a:"STARTUP RESTRICT / ALTER SYSTEM ENABLE RESTRICTED SESSION ; privilège RESTRICTED SESSION ; sinon ORA-01035. Usage : maintenance."}
+],
+ch4: [
+ {q:"Qu’est-ce qu’un fichier redo log ?", a:"Un fichier qui enregistre, dans l’ordre chronologique, toutes les modifications (INSERT, UPDATE, DELETE, DDL) pour pouvoir les refaire après une panne."},
+ {q:"Redo vs undo ?", a:"Redo : <b>refaire</b> (récupération), dans les redo logs. Undo : <b>défaire</b> (ROLLBACK, lecture cohérente), dans le tablespace UNDO."},
+ {q:"Redo record, change vector, SCN ?", a:"Redo record : en-tête (SCN, heure, thread) + vecteurs. Change vector : changement d’un bloc. SCN : horloge logique d’Oracle, attribué au COMMIT."},
+ {q:"Groupe vs membre ?", a:"Groupe = ensemble de fichiers identiques, unité d’écriture (LGWR écrit dans un groupe à la fois). Membre = une copie ; LGWR écrit dans tous les membres du groupe courant."},
+ {q:"Règles de configuration des redo logs ?", a:"≥ 2 groupes (3 conseillés) · ≥ 1 membre (2 conseillés) · membres sur des disques différents · même taille · 1 switch toutes les 15 à 30 min."},
+ {q:"Qu’est-ce qu’un log switch ?", a:"Passage de LGWR au groupe suivant quand le courant est plein (ou forcé : ALTER SYSTEM SWITCH LOGFILE). La séquence augmente de 1 ; utilisation circulaire."},
+ {q:"Les statuts de V$LOG ?", a:"UNUSED (neuf) · CURRENT (LGWR écrit) · ACTIVE (plein, nécessaire à la récupération) · INACTIVE (réutilisable) · CLEARING."},
+ {q:"ORA-01623 / ORA-01624 / ORA-01567 ?", a:"01623 : supprimer le groupe CURRENT → SWITCH. 01624 : groupe ACTIVE → CHECKPOINT. 01567 : il resterait moins de 2 groupes."},
+ {q:"Comment redimensionner les redo logs ?", a:"On ne modifie jamais un groupe : ADD de nouveaux groupes → SWITCH jusqu’à un nouveau groupe CURRENT → CHECKPOINT → DROP des anciens (INACTIVE) → suppression des fichiers OS."},
+ {q:"Déplacer un membre (5 étapes) ?", a:"SHUTDOWN IMMEDIATE → copie OS → STARTUP MOUNT → ALTER DATABASE RENAME FILE 'ancien' TO 'nouveau' → ALTER DATABASE OPEN. (Sans arrêt : ADD MEMBER puis DROP MEMBER.)"},
+ {q:"Ajouter un membre : SIZE ? statut ?", a:"Pas de SIZE (prend la taille du groupe). Statut INVALID au début : normal."},
+ {q:"Quand utiliser CLEAR LOGFILE ?", a:"Groupe corrompu qu’on ne peut pas supprimer (2 groupes seulement, ou groupe courant). UNARCHIVED si non archivé → sauvegarde complète ensuite."},
+ {q:"NOARCHIVELOG vs ARCHIVELOG ?", a:"NOARCHIVELOG : groupe plein écrasé, pas de récupération de médias. ARCHIVELOG : ARCn archive le groupe avant réutilisation."},
+ {q:"Formule de dimensionnement ?", a:"Taille d’un groupe = redo par minute × intervalle de switch visé (ex. 20 Mo/min × 20 min = 400 Mo)."},
+ {q:"« Checkpoint not complete » ?", a:"LGWR veut réutiliser un groupe encore ACTIVE : il attend. Remède : groupes plus nombreux ou plus grands."},
+ {q:"Perte d’un membre vs perte du groupe CURRENT ?", a:"Un membre : la base continue, aucune perte, DROP + ADD MEMBER. Tout le groupe CURRENT : récupération incomplète, perte de données."},
+ {q:"Pourquoi V$LOG répond-elle à l’état MOUNT ?", a:"Elle lit le <b>fichier de contrôle</b> (ouvert au MOUNT), pas le dictionnaire."},
+ {q:"FORCE LOGGING ?", a:"ALTER DATABASE FORCE LOGGING : la clause NOLOGGING est ignorée, le redo est complet (indispensable avec Data Guard)."},
+ {q:"Une PDB a-t-elle ses propres redo logs ?", a:"Non : les redo logs sont communs à la CDB."}
+],
+ch5: [
+ {q:"CDB, PDB, CDB$ROOT, PDB$SEED ?", a:"CDB : base conteneur. PDB : base enfichable vue comme une base. CDB$ROOT : racine, dictionnaire, administration globale. PDB$SEED : modèle Oracle en lecture seule."},
+ {q:"Qu’est-ce qui est commun à toute la CDB ?", a:"L’instance (SGA + processus), les fichiers de contrôle, les redo logs, le SPFILE. Chaque PDB a ses propres fichiers de données."},
+ {q:"Utilisateur commun vs local ?", a:"Commun : défini dans la racine, préfixe <b>C##</b>, existe dans tous les conteneurs. Local : n’existe que dans une PDB."},
+ {q:"Se repérer et changer de conteneur ?", a:"SHOW CON_NAME · SHOW PDBS · <code>ALTER SESSION SET CONTAINER = orclpdb;</code>"},
+ {q:"Vues V$, DBA_, CDB_ en multitenant ?", a:"V$ : état dynamique (avec CON_ID). DBA_ : conteneur courant. CDB_ : depuis la racine, tous les conteneurs ouverts."},
+ {q:"Les états d’une PDB ?", a:"MOUNTED (fermée aux utilisateurs) · READ ONLY · READ WRITE. Pour passer de READ ONLY à READ WRITE : fermer d’abord (ou FORCE)."},
+ {q:"Pourquoi une PDB est MOUNTED après redémarrage ? Que mémorise SAVE STATE ?", a:"Aucun état mémorisé. SAVE STATE mémorise le <b>mode d’ouverture</b> (pas les données). DISCARD STATE l’annule."},
+ {q:"CREATE SESSION vs CREATE TABLE ?", a:"Se connecter vs créer des tables (il faut aussi un quota). Erreurs : ORA-01045 (pas de CREATE SESSION), ORA-01950 (pas de quota)."},
+ {q:"Accorder un quota ? Que signifie MAX_BYTES = -1 ?", a:"<code>ALTER USER rh_user QUOTA 100M ON users;</code> · -1 = quota illimité (DBA_TS_QUOTAS)."},
+ {q:"Syntaxe EZCONNECT ?", a:"<code>CONNECT user/mdp@//hôte:port/service</code> (ex. //IQ:1521/orclpdb), sans alias dans tnsnames.ora."},
+ {q:"ORA-12154 / 12541 / 12514 ?", a:"12154 : alias non résolu. 12541 : aucun listener à hôte:port. 12514 : service inconnu du listener."},
+ {q:"Cloner une PDB en local ?", a:"Source CLOSE puis OPEN READ ONLY ; <code>CREATE PLUGGABLE DATABASE clone FROM source FILE_NAME_CONVERT=('src\\','dst\\');</code> ; clone MOUNTED → OPEN READ WRITE."},
+ {q:"Conditions d’un clonage à chaud (source READ WRITE) ?", a:"CDB en ARCHIVELOG avec undo local (LOCAL_UNDO_ENABLED)."},
+ {q:"Cause de ORA-04031 malgré de la mémoire libre ?", a:"Pas de bloc <b>contigu</b> assez grand dans la shared pool (fragmentation)."},
+ {q:"Pourquoi un clone ne remplace pas RMAN ?", a:"Pas d’historique, pas de récupération à un instant choisi, une corruption est copiée. RMAN : BACKUP / RESTORE / RECOVER (ARCHIVELOG)."},
+ {q:"Débrancher / rebrancher une PDB ?", a:"CLOSE → UNPLUG INTO 'x.xml' → DROP … KEEP DATAFILES → CREATE PLUGGABLE DATABASE … USING 'x.xml' NOCOPY TEMPFILE REUSE → OPEN."}
+]};
+
+/* ===================== DATA: QUIZZES ===================== */
+const QUIZZES = {
+ch1: [
+ {q:"Which command makes SQL*Plus show department_id only once per group?", o:["COLUMN department_id NOPRINT","BREAK ON department_id","COMPUTE ON department_id","GROUP BY department_id"], a:1, e:"BREAK suppresses repeated values. Remember to ORDER BY that column."},
+ {q:"You want a grand total of salary at the very end of the report.", o:["COMPUTE SUM OF salary ON REPORT alone","BREAK ON REPORT + COMPUTE SUM OF salary ON REPORT","SUM(salary) in the SELECT","BREAK ON salary"], a:1, e:"COMPUTE needs a matching BREAK: BREAK ON REPORT."},
+ {q:"COLUMN last_name OFF does what?", o:["Deletes the format","Hides the column","Disables the format but keeps it (ON re-enables it)","Deletes all formats"], a:2, e:"OFF/ON toggle; CLEAR deletes; CLEAR COLUMNS deletes all."},
+ {q:"In Oracle 19c, connected as SYSDBA in CDB$ROOT, CREATE USER hr … fails. Why?", o:["HR already exists","A user created in the root must be common and named C##…","SYSDBA can't create users","Missing quota"], a:1, e:"ORA-65096. Use C##HR, or switch to a PDB first."},
+ {q:"Which is TRUE about ORACLE_HOME?", o:["It's the top-level directory","It contains the software for one given version, inside ORACLE_BASE","There is only one per machine","It's the datafile directory"], a:1, e:"One ORACLE_BASE can contain several ORACLE_HOMEs."}
+],
+ch2: [
+ {q:"At COMMIT time, what is written to disk?", o:["The dirty data blocks, by DBWn","The redo log buffer into the redo log files, by LGWR","The control file, by SMON","Nothing until a checkpoint"], a:1, e:"COMMIT = LGWR writes the redo. Blocks are written later by DBWn."},
+ {q:"Which SGA area keeps SQL statements and their execution plans?", o:["Buffer cache","Dictionary cache","Library cache (shared pool)","Large pool"], a:2, e:"The library cache is part of the shared pool."},
+ {q:"Which process performs instance recovery after a crash?", o:["PMON","SMON","CKPT","LGWR"], a:1, e:"SMON. PMON cleans up after a failed user process."},
+ {q:"The PGA is…", o:["Shared by all sessions","Private to each server process","Part of the SGA","Only used by RMAN"], a:1, e:"PGA = private (sort area, session info)."},
+ {q:"Which of these is NOT a mandatory background process?", o:["DBWn","CKPT","ARCn","PMON"], a:2, e:"ARCn is only started in ARCHIVELOG mode."},
+ {q:"CKPT writes the checkpoint information into…", o:["The datafile headers and the control files","The redo log files","The alert log only","The SPFILE"], a:0, e:"And it signals DBWn to write the dirty blocks."},
+ {q:"Which one is NOT a reason for LGWR to write?", o:["COMMIT","Every 3 seconds","Before DBWn writes blocks","Every time a SELECT runs"], a:3, e:"SELECTs generate no redo."}
+],
+ch3: [
+ {q:"ALTER SYSTEM SET processes=320; (instance on SPFILE) gives…", o:["Success, immediate","ORA-32001","ORA-02095","Success after restart"], a:2, e:"processes is static → SCOPE=SPFILE + restart."},
+ {q:"Instance started with a PFILE. ALTER SYSTEM SET open_cursors=400 SCOPE=BOTH;", o:["OK","ORA-02095","ORA-32001","ORA-01507"], a:2, e:"No SPFILE in use → can't write to it."},
+ {q:"Which command does NOT exist?", o:["CREATE PFILE FROM SPFILE","CREATE SPFILE FROM MEMORY","CREATE SPFILE FROM SPFILE","CREATE PFILE FROM MEMORY"], a:2, e:"No SPFILE from SPFILE, no PFILE from PFILE."},
+ {q:"In which state does V$DATABASE answer but DBA_USERS fails?", o:["NOMOUNT","MOUNT","OPEN","SHUTDOWN"], a:1, e:"MOUNT reads the control file; the dictionary is in the datafiles (opened at OPEN)."},
+ {q:"Which shutdown mode waits for transactions to finish, then disconnects?", o:["NORMAL","TRANSACTIONAL","IMMEDIATE","ABORT"], a:1, e:"NORMAL waits for users to log out; IMMEDIATE rolls back."},
+ {q:"Which view shows the values stored in the SPFILE?", o:["V$PARAMETER","V$SYSTEM_PARAMETER","V$SPPARAMETER","V$INSTANCE"], a:2, e:"V$PARAMETER = session, V$SYSTEM_PARAMETER = instance."},
+ {q:"STARTUP FORCE is equivalent to…", o:["SHUTDOWN IMMEDIATE + STARTUP","SHUTDOWN ABORT + STARTUP","STARTUP RESTRICT","ALTER DATABASE OPEN"], a:1, e:"Hence a recovery by SMON at startup."}
+],
+ch4: [
+ {q:"You try to drop an ACTIVE redo group. Error?", o:["ORA-01623","ORA-01624","ORA-01567","ORA-00350"], a:1, e:"ACTIVE → do a CHECKPOINT first. CURRENT → ORA-01623."},
+ {q:"How do you change the size of the redo logs?", o:["ALTER DATABASE RESIZE LOGFILE","Add new groups, switch, checkpoint, drop old ones","ALTER SYSTEM SET log_size","Edit the control file"], a:1, e:"You never resize an existing group."},
+ {q:"Right after ALTER SYSTEM SWITCH LOGFILE, the old CURRENT group is usually…", o:["UNUSED","INACTIVE","ACTIVE","CLEARING"], a:2, e:"It becomes INACTIVE after the checkpoint."},
+ {q:"ADD LOGFILE MEMBER '…' TO GROUP 2 — what about SIZE?", o:["Mandatory","Not allowed/needed: it takes the group's size","Must be double","Defaults to 50M"], a:1, e:"And its status is INVALID until its first use."},
+ {q:"Multiplexing the redo logs protects against…", o:["A wrong DELETE by a user","Loss of a file or a disk","Losing the datafiles","Everything"], a:1, e:"A logical error is copied into every member."},
+ {q:"Why does V$LOG work in MOUNT state?", o:["It reads the control file","It reads the dictionary","It reads the alert log","It doesn't"], a:0, e:"The control file is opened at MOUNT."},
+ {q:"Redo throughput 15 MB/min, target 1 switch every 20 min. Group size?", o:["75 MB","150 MB","300 MB","20 MB"], a:2, e:"15 × 20 = 300 MB."},
+ {q:"The redo logs of a PDB are…", o:["Its own","Common to the whole CDB","In PDB$SEED","Not needed"], a:1, e:"Like control files and SPFILE."}
+],
+ch5: [
+ {q:"PDB$SEED is…", o:["A backup of each PDB","A read-only Oracle template for new PDBs","The root container","A common user"], a:1, e:"No business data inside."},
+ {q:"Correct syntax to switch to ORCLPDB:", o:["ALTER SESSION SET PDB = ORCLPDB","ALTER SESSION SET CONTAINER = ORCLPDB","CONNECT ORCLPDB","USE ORCLPDB"], a:1, e:"PDB=… is wrong (the course insists)."},
+ {q:"ORA-12514 means…", o:["Alias not resolved","No listener","Service unknown to the listener","No privileges"], a:2, e:"12154 = alias, 12541 = listener."},
+ {q:"A user can connect but CREATE TABLE … fails with ORA-01950. Cause?", o:["No CREATE SESSION","No quota on the tablespace","PDB read only","Wrong password"], a:1, e:"ALTER USER x QUOTA 100M ON users;"},
+ {q:"Before a local clone in the TP, the source PDB was opened…", o:["READ WRITE","READ ONLY","MOUNTED","RESTRICTED"], a:1, e:"Hot clone needs ARCHIVELOG + local undo."},
+ {q:"DBA_ views in multitenant show…", o:["All containers","The current container","Only the root","Only common users"], a:1, e:"CDB_ views show all containers (from the root)."},
+ {q:"Which statement is TRUE?", o:["SAVE STATE backs up the data","A clone can replace RMAN","SAVE STATE remembers the open mode for the next CDB startup","DROP … INCLUDING DATAFILES keeps the files"], a:2, e:"SAVE STATE ≠ backup."}
+],
+exam: [
+ {q:"1. Quel processus écrit les blocs modifiés du buffer cache dans les fichiers de données ?", o:["LGWR","DBWn","CKPT","SMON"], a:1, e:"DBWn, sans synchronisation avec le COMMIT."},
+ {q:"2. À quel état peut-on interroger V$DATABASE mais pas DBA_USERS ?", o:["NOMOUNT","MOUNT","OPEN","SHUTDOWN"], a:1, e:"MOUNT : fichier de contrôle lu, dictionnaire pas encore accessible (ORA-01219)."},
+ {q:"3. ALTER SYSTEM SET processes=300; sur une instance démarrée avec un SPFILE :", o:["Succès immédiat","ORA-32001","ORA-02095","Succès au redémarrage"], a:2, e:"Paramètre statique sans SCOPE=SPFILE."},
+ {q:"4. Un groupe de redo log au statut ACTIVE est :", o:["Le groupe où écrit LGWR","Plein et encore nécessaire à la récupération d’instance","Jamais utilisé","Réutilisable immédiatement"], a:1, e:"On ne peut ni le supprimer (ORA-01624) ni le réutiliser."},
+ {q:"5. Quelle commande est impossible ?", o:["CREATE PFILE FROM SPFILE","CREATE SPFILE FROM MEMORY","CREATE SPFILE FROM SPFILE","CREATE PFILE FROM MEMORY"], a:2, e:"Pas de SPFILE depuis un SPFILE."},
+ {q:"6. PDB$SEED est :", o:["Une sauvegarde de la PDB métier","Le conteneur racine","Un modèle Oracle en lecture seule","Un utilisateur commun"], a:2, e:"Il sert à créer de nouvelles PDB."},
+ {q:"7. Lors d’un COMMIT :", o:["DBWn écrit les blocs dans les fichiers de données","LGWR écrit le redo log buffer dans les fichiers redo log","CKPT écrit le redo","SMON valide la transaction"], a:1, e:"Le COMMIT est durable dès que le redo est écrit."},
+ {q:"8. Le mode d’arrêt qui annule les transactions en cours puis déconnecte les sessions est :", o:["NORMAL","TRANSACTIONAL","IMMEDIATE","ABORT"], a:2, e:"IMMEDIATE, le mode usuel."},
+ {q:"9. ORA-12541 signifie :", o:["Alias de connexion non résolu","Aucun listener à l’hôte/port indiqué","Service inconnu du listener","Privilèges insuffisants"], a:1, e:"lsnrctl status / lsnrctl start."},
+ {q:"10. En SQL*Plus, pour un total général de la colonne salary :", o:["COMPUTE SUM OF salary ON REPORT seul","BREAK ON REPORT et COMPUTE SUM OF salary ON REPORT","SELECT SUM(salary) uniquement","BREAK ON salary"], a:1, e:"COMPUTE nécessite un BREAK correspondant."}
+]};
+
+/* ===================== FLASHCARDS ===================== */
+const MEM={};
+const LS=(()=>{try{const s=window.localStorage;s.setItem("ora19_t","1");s.removeItem("ora19_t");return s}catch(e){return null}})();
+function store(k,v){MEM[k]=v;try{if(LS)LS.setItem("ora19_"+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){if(k in MEM)return MEM[k];try{const v=LS&&LS.getItem("ora19_"+k);return v?JSON.parse(v):d}catch(e){return d}}
+
+document.querySelectorAll(".deck").forEach(el=>{
+  const id=el.dataset.deck, cards=DECKS[id]; if(!cards) return;
+  let again=load("again_"+id,[]);
+  let queue, cur, flipped, missed, runSize;
+  el.innerHTML=`<div class="head"><span class="cnt"></span><span class="ag"></span></div>
+   <div class="card" tabindex="0"></div>
+   <div class="btns"><button class="flip primary">Retourner</button><button class="good">✓ Je savais</button><button class="again">↻ À revoir</button>
+   <span style="flex:1"></span><button class="onlyag">Seulement « à revoir »</button><button class="restart">Tout recommencer</button></div>
+   <div class="printlist">${cards.map(c=>`<p><b>${c.q}</b><br>${c.a}</p>`).join("")}</div>`;
+  const card=el.querySelector(".card"), cnt=el.querySelector(".cnt"), ag=el.querySelector(".ag");
+  function start(onlyAgain){
+    const idx=cards.map((_,i)=>i).filter(i=>!onlyAgain||again.includes(i));
+    queue=idx.length?idx:cards.map((_,i)=>i);
+    for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+    missed=new Set(); runSize=queue.length; show();
+  }
+  function show(){
+    flipped=false; card.classList.remove("back");
+    ag.textContent=`${again.length} carte(s) marquée(s) « à revoir »`;
+    if(!queue.length){card.innerHTML=`<div>🎉 Paquet terminé !<span class="hint">Vous saviez ${runSize-missed.size} / ${runSize} cartes du premier coup. Revenez demain : l’espacement consolide la mémoire.</span></div>`;cnt.textContent="";return}
+    cur=queue[0]; cnt.textContent=`${queue.length} carte(s) restante(s) dans ce tour`;
+    card.innerHTML=`<div>${cards[cur].q}<span class="hint">Répondez dans votre tête (ou à voix haute), puis cliquez pour retourner</span></div>`;
+  }
+  function flip(){ if(!queue.length) return; flipped=!flipped; card.classList.toggle("back",flipped);
+    card.innerHTML= flipped? `<div>${cards[cur].a}</div>` : `<div>${cards[cur].q}<span class="hint">Cliquez pour retourner</span></div>`; }
+  card.onclick=flip; card.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
+  el.querySelector(".flip").onclick=flip;
+  el.querySelector(".good").onclick=()=>{ if(!queue.length) return; if(!flipped){flip();return}
+    const c=queue.shift(); again=again.filter(i=>i!==c); store("again_"+id,again); show(); };
+  el.querySelector(".again").onclick=()=>{ if(!queue.length) return; if(!flipped){flip();return}
+    const c=queue.shift(); queue.push(c); missed.add(c); if(!again.includes(c)) again.push(c); store("again_"+id,again); show(); };
+  el.querySelector(".restart").onclick=()=>start(false);
+  el.querySelector(".onlyag").onclick=()=>start(true);
+  start(false);
+});
+
+/* ===================== QUIZZES ===================== */
+document.querySelectorAll(".quiz").forEach(el=>{
+  const id=el.dataset.quiz, qs=QUIZZES[id], exam=el.dataset.mode==="exam"; if(!qs) return;
+  let answered=0, right=0; const picks={};
+  el.innerHTML=qs.map((q,i)=>`<div class="q" data-i="${i}"><div class="qt">${exam?"":(i+1)+". "}${q.q}</div>
+    ${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join("")}
+    <div class="expl">${q.e}</div></div>`).join("")
+    + (exam?`<button class="primary grade" style="margin-top:10px">Corriger le QCM</button>`:"")
+    + `<div class="score"></div>`;
+  const score=el.querySelector(".score");
+  const best=load("quiz_"+id,null);
+  if(best!==null && !exam) score.textContent=`Meilleur score précédent : ${best}/${qs.length}`;
+  el.querySelectorAll(".q").forEach(qd=>{
+    const i=+qd.dataset.i, q=qs[i];
+    qd.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j;
+      if(exam){ if(el.dataset.done) return; qd.querySelectorAll(".opt").forEach(x=>x.classList.remove("picked")); b.classList.add("picked"); picks[i]=j; return; }
+      if(qd.dataset.done) return; qd.dataset.done=1; answered++;
+      if(j===q.a){right++; b.classList.add("right")} else {b.classList.add("wrong"); qd.querySelectorAll(".opt")[q.a].classList.add("right")}
+      qd.querySelector(".expl").style.display="block";
+      if(answered===qs.length){ const pct=Math.round(100*right/qs.length);
+        score.textContent=`Score : ${right}/${qs.length} (${pct} %) — ${pct>=80?"solide ! Revenez dans 2 jours.":"relisez les points en rouge puis refaites le quiz demain."}`;
+        const b0=load("quiz_"+id,0); if(right>b0) store("quiz_"+id,right); }
+      else score.textContent=`${right}/${answered} bonnes réponses`;
+    });
+  });
+  if(exam){ el.querySelector(".grade").onclick=()=>{
+    el.dataset.done=1; let r=0;
+    el.querySelectorAll(".q").forEach(qd=>{ const i=+qd.dataset.i, q=qs[i], opts=qd.querySelectorAll(".opt");
+      opts[q.a].classList.add("right"); if(picks[i]!==undefined && picks[i]!==q.a) opts[picks[i]].classList.add("wrong");
+      if(picks[i]===q.a) r++; qd.querySelector(".expl").style.display="block"; });
+    score.textContent=`Partie A : ${r}/10 bonnes réponses → ${(r*0.5).toFixed(1).replace(".",",")} / 5 pts`;
+  }; }
+});
+
+/* ===================== TOC + PROGRESS ===================== */
+const toc=document.getElementById("toc");
+const heads=[...document.querySelectorAll("main h2[id]")];
+heads.forEach(h=>{ const a=document.createElement("a"); a.href="#"+h.id; a.dataset.id=h.id;
+  a.innerHTML=h.innerHTML.replace(/<span class="num">(.*?)<\/span>/,"$1 · ")+`<span class="tick"></span>`; toc.appendChild(a); });
+const boxes=[...document.querySelectorAll(".gotit input")];
+function refresh(){ let n=0; boxes.forEach(b=>{ if(b.checked) n++; const a=toc.querySelector(`a[data-id="${b.dataset.sec}"] .tick`); if(a) a.textContent=b.checked?"✓":""; });
+  document.getElementById("pfill").style.width=(100*n/boxes.length)+"%";
+  document.getElementById("ptext").textContent=`${n} / ${boxes.length} chapters mastered`; }
+boxes.forEach(b=>{ b.checked=load("sec_"+b.dataset.sec,false); b.onchange=()=>{store("sec_"+b.dataset.sec,b.checked);refresh()}; });
+refresh();
+function spy(){ let cur=heads[0]; for(const h of heads){ if(h.getBoundingClientRect().top<140) cur=h; else break; }
+  toc.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===cur.id)); }
+window.addEventListener("scroll",spy,{passive:true}); spy();
+
+/* ===================== EXAM TIMER + CORRECTION ===================== */
+let left=7200, tick=null; const T=document.getElementById("timer");
+function fmt(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return [h,m,x].map(v=>String(v).padStart(2,"0")).join(":")}
+document.getElementById("tstart").onclick=()=>{ if(tick) return; tick=setInterval(()=>{ left--; T.textContent=fmt(left); if(left<=0){clearInterval(tick);tick=null;T.textContent="Temps écoulé !"} },1000); };
+document.getElementById("tpause").onclick=()=>{ clearInterval(tick); tick=null; };
+document.getElementById("treset").onclick=()=>{ clearInterval(tick); tick=null; left=7200; T.textContent=fmt(left); };
+document.getElementById("showcorr").onclick=e=>{ const on=document.body.classList.toggle("show-corr"); e.target.textContent=on?"Masquer la correction":"Afficher la correction"; };
+window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+</script>
+</body>
+</html>
