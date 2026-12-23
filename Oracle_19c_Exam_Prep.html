@@ -139,9 +139,9 @@ body.show-corr .corr{display:block}
 </aside>
 <main><div class="wrap">
 
-<span class="chip">Covers: SQL*Plus · Architecture · Instance · Redo logs · Multitenant</span>
+<span class="chip">Covers: SQL*Plus · Architecture · Instance · Redo logs · Multitenant · Control files · Datafiles</span>
 <h1 class="title">Oracle 19c Administration — the exam prep guide</h1>
-<p class="lead">Everything from the course slides, TP1, TP2, the redo-log tutorial, TP4 and the multitenant chapter, in one place. Built so you <em>practise remembering</em> instead of re-reading.</p>
+<p class="lead">Everything from the course slides, TP1, TP2, the redo-log tutorial, TP4 multitenant, control files (course + TP), and tablespaces/datafiles (course + tutorial), in one place. Built so you <em>practise remembering</em> instead of re-reading.</p>
 
 <!-- ============================================================ -->
 <h2 id="method"><span class="num">0</span>How to use this guide (read this first, 3 min)</h2>
@@ -172,8 +172,8 @@ Explanations are in English so they're quick to understand. <b>Key terms are in 
 <div class="tile"><div class="d">Day 1</div><div class="t">Ch. 1 + 2</div><p>SQL*Plus + architecture. Do the warm-ups, read, then flashcards. Redraw the big architecture diagram from memory.</p></div>
 <div class="tile"><div class="d">Day 2</div><div class="t">Ch. 3 + review 1–2</div><p>Instance management. Then 10 min of flashcards for ch. 1–2 (only the ones you marked “à revoir”).</p></div>
 <div class="tile"><div class="d">Day 3</div><div class="t">Ch. 4</div><p>Redo logs (the biggest chapter). Do the worked TP4 example without looking.</p></div>
-<div class="tile"><div class="d">Day 4</div><div class="t">Ch. 5 + review 3</div><p>Multitenant. Re-do the ch. 3 quiz.</p></div>
-<div class="tile"><div class="d">Day 5</div><div class="t">Mixed practice</div><p>Section 6 + the error-code table. Re-do the quizzes you scored below 80% on.</p></div>
+<div class="tile"><div class="d">Day 4</div><div class="t">Ch. 5 + Ch. 6</div><p>Multitenant + control files (multiplexing PFILE/SPFILE &amp; ORA-00205 recovery). Re-do ch. 3 quiz.</p></div>
+<div class="tile"><div class="d">Day 5</div><div class="t">Ch. 7 + Mixed</div><p>Tablespaces &amp; datafiles (AUTOEXTEND, quotas, resize, move) + Section 8 errors + Section 9 mixed.</p></div>
 <div class="tile"><div class="d">Day 6</div><div class="t">Mock exam</div><p>Timed, closed book. Then correct it and re-study only what you missed. Read the 1-page sheet the night before.</p></div>
 </div>
 
@@ -1447,7 +1447,297 @@ tnsping //localhost:1521/orclpdb
 <label class="gotit"><input type="checkbox" data-sec="ch5"> I can explain CDB/PDB, PDB states, users and cloning without looking</label>
 
 <!-- ============================================================ -->
-<h2 id="errors"><span class="num">6</span>All ORA- error codes in one table</h2>
+<h2 id="ch6"><span class="num">6</span>Control files (<span class="fr">fichiers de contrôle</span>)</h2>
+<p><span class="chip">Source: Fichiers de contrôle-3-1.pdf (14 slides) · TP_Gestion_Fichiers_Controle-1-1.pdf (5 ex.)</span> <span class="chip">≈ 45 min</span></p>
+
+<div class="box warm"><b>Warm-up (guess before revealing)</b>
+<ol>
+  <li>Can you edit a control file manually in Notepad/vi? Why or why not?</li>
+  <li>If Oracle has 3 multiplexed control files, how many does it <b>write</b> to, and how many does it <b>read</b> during normal operation?</li>
+  <li>What happens at startup if <b>one</b> of your 3 control files is deleted? Which ORA- code appears?</li>
+</ol>
+<details><summary>Reveal</summary><div><ol>
+  <li><b>No.</b> It is a small <b>binary</b> file modified continuously by Oracle only—never edit it manually.</li>
+  <li>Oracle <b>writes to ALL</b> listed control files, and <b>reads ONLY the FIRST</b> file listed in <code>CONTROL_FILES</code>.</li>
+  <li>The instance refuses to mount / becomes inoperable and raises <b><code>ORA-00205</code></b> (error in identifying control file).</li>
+</ol></div></details></div>
+
+<h3 id="ch6-1">6.1 Role, Contents &amp; Sizing</h3>
+<p>The <span class="fr">fichier de contrôle</span> is a small <b>binary</b> file tied to <b>one single database</b>. Oracle reads it at <b>MOUNT</b> to verify physical integrity, updates it continuously while <b>OPEN</b>, and requires it for database recovery. Losing <i>all</i> copies forces a full restore before the database can open.</p>
+
+<table>
+<tr><th>What the control file stores</th><th>Details</th></tr>
+<tr><td>Database identity</td><td>Database name, <b>DBID</b>, creation timestamp, current archive mode (<code>ARCHIVELOG</code>/<code>NOARCHIVELOG</code>)</td></tr>
+<tr><td>Physical structure</td><td>Tablespaces &amp; datafiles (paths, checkpoints, read/write &amp; online status), online redo logs</td></tr>
+<tr><td>History &amp; recovery</td><td>Archived redo log history, log sequence numbers, <b>RMAN</b> metadata, Flashback info, corrupted block list</td></tr>
+</table>
+
+<p><b>What determines its size?</b> Five parameters set at database creation: <code>MAXDATAFILES</code>, <code>MAXLOGFILES</code>, <code>MAXLOGMEMBERS</code>, <code>MAXLOGHISTORY</code>, and <code>MAXINSTANCES</code>.</p>
+
+<h3 id="ch6-2">6.2 Multiplexing (<span class="fr">multiplexage</span>) — Up to 8 Copies</h3>
+<p>Oracle recommends <b>at least 2 copies</b> on <b>different physical disks</b> (maximum <b>8</b> multiplexed copies). If one copy is lost, copy a surviving healthy control file back to the missing path to restart—no media restore needed.</p>
+
+<figure>
+<svg viewBox="0 0 780 184" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <marker id="cf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5f9e"/></marker>
+  <marker id="cf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+ </defs>
+ <rect x="14" y="12" width="752" height="160" rx="8" fill="#f4f2ee" stroke="#5b6470"/>
+ <text x="390" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328">Multiplexed CONTROL_FILES (max 8 copies on separate disks)</text>
+
+ <!-- Oracle Server box -->
+ <rect x="34" y="60" width="180" height="72" rx="8" fill="#e8f0fa" stroke="#2f5f9e" stroke-width="1.5"/>
+ <text x="124" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#2f5f9e">Oracle Server (CKPT)</text>
+ <text x="124" y="106" text-anchor="middle" font-size="10.5" fill="#1f2328">CONTROL_FILES = (c1, c2, c3)</text>
+ <text x="124" y="121" text-anchor="middle" font-size="10" fill="#5b6470">Reads 1st · Writes ALL</text>
+
+ <!-- Arrows -->
+ <line x1="214" y1="74" x2="368" y2="62" stroke="#2e7d4f" stroke-width="2" marker-end="url(#cf2)"/>
+ <line x1="214" y1="84" x2="368" y2="72" stroke="#2f5f9e" stroke-width="1.8" marker-end="url(#cf1)"/>
+ <line x1="214" y1="98" x2="368" y2="104" stroke="#2f5f9e" stroke-width="1.8" marker-end="url(#cf1)"/>
+ <line x1="214" y1="112" x2="368" y2="140" stroke="#2f5f9e" stroke-width="1.8" marker-end="url(#cf1)"/>
+ <text x="288" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#2e7d4f">READ + WRITE</text>
+ <text x="288" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5f9e">WRITE ONLY</text>
+ <text x="288" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5f9e">WRITE ONLY</text>
+
+ <!-- 3 control files -->
+ <rect x="372" y="46" width="222" height="32" rx="6" fill="#e6f4ec" stroke="#2e7d4f" stroke-width="1.4"/>
+ <text x="483" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d4f">control01.ctl  (Disk 1 · 1st)</text>
+ <rect x="372" y="88" width="222" height="32" rx="6" fill="#fff" stroke="#2f5f9e" stroke-width="1.3"/>
+ <text x="483" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">control02.ctl  (Disk 2)</text>
+ <rect x="372" y="130" width="222" height="32" rx="6" fill="#fff" stroke="#2f5f9e" stroke-width="1.3"/>
+ <text x="483" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">control03.ctl  (Disk 3)</text>
+
+ <!-- Failure callout -->
+ <rect x="614" y="60" width="136" height="78" rx="7" fill="#fbeae6" stroke="#b8442f" stroke-width="1.4"/>
+ <text x="682" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#b8442f">Lose ANY 1 copy</text>
+ <text x="682" y="99" text-anchor="middle" font-size="10" fill="#1f2328">Instance stops /</text>
+ <text x="682" y="113" text-anchor="middle" font-size="10" fill="#1f2328">startup fails:</text>
+ <text x="682" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#b8442f">ORA-00205</text>
+</svg>
+<figcaption>Figure 6.1 — Oracle writes to every file listed in <code>CONTROL_FILES</code>, but reads only the first one. Losing even one copy halts the instance (<code>ORA-00205</code>).</figcaption>
+</figure>
+
+<div class="box trap"><b>Exam trap in slide 12 — SPFILE does NOT make <code>CONTROL_FILES</code> dynamic!</b>
+Slide 12 of <em>Fichiers de contrôle</em> says SPFILE changes take effect immediately without restarting. That is true only for <b>dynamic</b> parameters! <b><code>CONTROL_FILES</code> is a static parameter:</b> even with an SPFILE you MUST write <code>SCOPE=SPFILE</code> (otherwise <code>ORA-02095</code>), then <b><code>SHUTDOWN IMMEDIATE</code></b>, copy the file at the OS level, and <b><code>STARTUP</code></b>.</div>
+
+<h3 id="ch6-3">6.3 Views &amp; Control File Backup</h3>
+<table>
+<tr><th>Command / View</th><th>What it shows / does</th></tr>
+<tr><td><code>SHOW PARAMETER control_files;</code></td><td>Lists active control file paths (SQL*Plus shortcut)</td></tr>
+<tr><td><code>SELECT status, name FROM v$controlfile;</code></td><td>Name &amp; status of every control file known to the instance</td></tr>
+<tr><td><code>SELECT name, value FROM v$parameter WHERE name='control_files';</code></td><td>Current session parameter value</td></tr>
+<tr><td><code>SELECT type, record_size, records_total, records_used FROM v$controlfile_record_section;</code></td><td>Internal sections inside the control file (usage &amp; capacity)</td></tr>
+<tr><td><code>ALTER DATABASE BACKUP CONTROLFILE TO TRACE;</code></td><td>Writes a readable SQL script to the trace folder so you can recreate the control file after a physical structure change</td></tr>
+</table>
+
+<div class="worked"><b>Worked TP — <code>TP_Gestion_Fichiers_Controle-1-1.pdf</code> (all 5 exercises)</b>
+<p><b>Ex 1 — Locate control files:</b></p>
+<pre><span class="k">CONNECT</span> / <span class="k">AS SYSDBA</span>
+<span class="k">SHOW PARAMETER</span> control_files;
+<span class="k">SELECT</span> name, status <span class="k">FROM</span> v$controlfile;
+<span class="c">-- OS check: Linux ls -lh /u01/oradata/ORCL/*.ctl  |  Windows dir C:\app\...\*.ctl</span></pre>
+<p><b>Ex 2 — Multiplex with PFILE (<code>initORCL.ora</code>):</b></p>
+<pre><span class="k">SHUTDOWN IMMEDIATE</span>;
+<span class="c">-- OS: copy control01.ctl to /u02/oradata/ORCL/control02.ctl</span>
+<span class="c">-- Edit initORCL.ora:</span>
+<span class="c">-- control_files=('/u01/oradata/ORCL/control01.ctl','/u02/oradata/ORCL/control02.ctl')</span>
+<span class="k">STARTUP PFILE</span>=<span class="o">'/u01/app/oracle/dbs/initORCL.ora'</span>;
+<span class="k">SHOW PARAMETER</span> control_files;</pre>
+<p><b>Ex 3 — Multiplex with SPFILE:</b></p>
+<pre><span class="k">SHOW PARAMETER</span> spfile;   <span class="c">-- non-empty → SPFILE is active</span>
+<span class="k">ALTER SYSTEM SET</span> control_files=<span class="o">'/u01/oradata/ORCL/control01.ctl'</span>,
+  <span class="o">'/u02/oradata/ORCL/control02.ctl'</span>,
+  <span class="o">'/u03/oradata/ORCL/control03.ctl'</span> <span class="k">SCOPE</span>=SPFILE;
+<span class="k">SHUTDOWN IMMEDIATE</span>;
+<span class="c">-- OS: cp /u01/oradata/ORCL/control01.ctl /u03/oradata/ORCL/control03.ctl</span>
+<span class="k">STARTUP</span>;
+<span class="k">SELECT</span> name <span class="k">FROM</span> v$controlfile;</pre>
+<p><b>Ex 4 &amp; 5 — Simulate loss (<code>ORA-00205</code>) &amp; recover:</b></p>
+<pre><span class="k">SHUTDOWN IMMEDIATE</span>;
+<span class="c">-- OS: rm /u02/oradata/ORCL/control02.ctl</span>
+<span class="k">STARTUP</span>;   <span class="c">-- stops at NOMOUNT→MOUNT with ORA-00205: error in identifying control file</span>
+<span class="c">-- Recover by copying surviving copy back to the missing path:</span>
+<span class="c">-- OS: cp /u01/oradata/ORCL/control01.ctl /u02/oradata/ORCL/control02.ctl</span>
+<span class="k">ALTER DATABASE MOUNT</span>;
+<span class="k">ALTER DATABASE OPEN</span>;</pre></div>
+
+<div class="ex"><b>Your turn — Spot the mistake</b>
+<p>A DBA running on an SPFILE tries to add a 3rd control file with: <code>ALTER SYSTEM SET control_files='c1.ctl','c2.ctl','c3.ctl' SCOPE=BOTH;</code> then skips shutting down. List <b>all 3 errors</b> and write the correct sequence.</p>
+<details><summary>Correction</summary><div>
+<ol>
+  <li><code>CONTROL_FILES</code> is <b>static</b> → <code>SCOPE=BOTH</code> raises <b><code>ORA-02095</code></b> (must use <code>SCOPE=SPFILE</code>).</li>
+  <li>The new file <code>c3.ctl</code> was <b>never copied at the OS level</b> while the instance was stopped → next restart fails with <b><code>ORA-00205</code></b>.</li>
+  <li>Because it is static, the change only applies after <b><code>SHUTDOWN IMMEDIATE</code></b> + OS copy + <b><code>STARTUP</code></b>.</li>
+</ol></div></details></div>
+
+<h3>Flashcards: chapter 6</h3>
+<div class="deck" data-deck="ch6"></div>
+<h3>Quick quiz: chapter 6</h3>
+<div class="quiz" data-quiz="ch6"></div>
+<label class="gotit"><input type="checkbox" data-sec="ch6"> I can multiplex control files (PFILE &amp; SPFILE), diagnose ORA-00205, and recover without looking</label>
+
+<!-- ============================================================ -->
+<h2 id="ch7"><span class="num">7</span>Tablespaces &amp; datafiles (<span class="fr">fichiers de données</span>)</h2>
+<p><span class="chip">Source: Cours_Oracle_19c_Administration_Fichiers_Donnees.pdf (48 slides, Pr. Qaffou) · tuto_datafiles.pdf (12 p.)</span> <span class="chip">≈ 70 min</span></p>
+
+<div class="box warm"><b>Warm-up (guess before revealing)</b>
+<ol>
+  <li>Put these 4 logical storage units from largest to smallest: <code>Extent</code>, <code>Block</code>, <code>Tablespace</code>, <code>Segment</code>.</li>
+  <li>Can one datafile belong to two tablespaces? Can one tablespace have two datafiles?</li>
+  <li>User <code>U1</code> has <code>CREATE TABLE</code> and <code>TBS_TP</code> has 100 MB free, yet <code>CREATE TABLE</code> fails with <code>ORA-01950</code>. Why?</li>
+</ol>
+<details><summary>Reveal</summary><div><ol>
+  <li><b>Tablespace → Segment → Extent → Oracle Block</b> (<code>DB_BLOCK_SIZE</code>, typically 8 KB).</li>
+  <li>One datafile belongs to <b>strictly ONE tablespace</b>. A permanent <code>SMALLFILE</code> tablespace can contain <b>multiple datafiles</b>.</li>
+  <li><code>CREATE TABLE</code> does <b>NOT</b> automatically grant a <b>quota</b>! You need <code>ALTER USER U1 QUOTA … ON TBS_TP;</code>.</li>
+</ol></div></details></div>
+
+<h3 id="ch7-1">7.1 Logical vs Physical Storage Architecture</h3>
+<figure>
+<svg viewBox="0 0 780 198" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <marker id="df1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6470"/></marker>
+ </defs>
+ <!-- Left: Logical hierarchy -->
+ <rect x="14" y="10" width="368" height="178" rx="8" fill="#e8f0fa" stroke="#2f5f9e" stroke-width="1.4"/>
+ <text x="198" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#2f5f9e">LOGICAL HIERARCHY (Oracle view)</text>
+ <rect x="52" y="42" width="292" height="26" rx="5" fill="#fff" stroke="#2f5f9e"/><text x="198" y="59" text-anchor="middle" font-size="11" font-weight="700">TABLESPACE  (logical container: TBS_APP)</text>
+ <line x1="198" y1="68" x2="198" y2="79" stroke="#5b6470" stroke-width="1.4" marker-end="url(#df1)"/>
+ <rect x="74" y="81" width="248" height="26" rx="5" fill="#fff" stroke="#2f5f9e"/><text x="198" y="98" text-anchor="middle" font-size="11" font-weight="700">SEGMENT  (table, index, undo…)</text>
+ <line x1="198" y1="107" x2="198" y2="118" stroke="#5b6470" stroke-width="1.4" marker-end="url(#df1)"/>
+ <rect x="96" y="120" width="204" height="26" rx="5" fill="#fff" stroke="#2f5f9e"/><text x="198" y="137" text-anchor="middle" font-size="11" font-weight="700">EXTENT  (contiguous blocks)</text>
+ <line x1="198" y1="146" x2="198" y2="157" stroke="#5b6470" stroke-width="1.4" marker-end="url(#df1)"/>
+ <rect x="118" y="159" width="160" height="22" rx="5" fill="#f1ecf8" stroke="#6a4c9c"/><text x="198" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6a4c9c">ORACLE BLOCK (8 Ko default)</text>
+
+ <!-- Right: Physical mapping -->
+ <rect x="400" y="10" width="366" height="178" rx="8" fill="#fdf3dc" stroke="#9a6b00" stroke-width="1.4"/>
+ <text x="583" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6b00">PHYSICAL MAPPING (OS disk)</text>
+ <rect x="424" y="46" width="318" height="40" rx="6" fill="#fff" stroke="#9a6b00" stroke-width="1.3"/>
+ <text x="583" y="64" text-anchor="middle" font-size="11.5" font-weight="700">TABLESPACE: TBS_APP  (SMALLFILE)</text>
+ <text x="583" y="79" text-anchor="middle" font-size="10" fill="#5b6470">1 tablespace → 1..N datafiles  ·  1 datafile → ONLY 1 tablespace</text>
+ <line x1="502" y1="86" x2="502" y2="112" stroke="#5b6470" stroke-width="1.5" marker-end="url(#df1)"/>
+ <line x1="664" y1="86" x2="664" y2="112" stroke="#5b6470" stroke-width="1.5" marker-end="url(#df1)"/>
+ <rect x="424" y="114" width="152" height="42" rx="6" fill="#e6f4ec" stroke="#2e7d4f" stroke-width="1.3"/>
+ <text x="500" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d4f">APP01.DBF</text>
+ <text x="500" y="148" text-anchor="middle" font-size="9.5" fill="#5b6470">SIZE 100M · AUTOEXTEND</text>
+ <rect x="590" y="114" width="152" height="42" rx="6" fill="#e6f4ec" stroke="#2e7d4f" stroke-width="1.3"/>
+ <text x="666" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d4f">APP02.DBF</text>
+ <text x="666" y="148" text-anchor="middle" font-size="9.5" fill="#5b6470">SIZE 200M · fixed</text>
+ <text x="583" y="176" text-anchor="middle" font-size="9.5" fill="#5b6470">BIGFILE = 1 huge datafile · DB_BLOCK_SIZE ≠ OS block</text>
+</svg>
+<figcaption>Figure 7.1 — Oracle logical storage hierarchy (left) mapped to physical OS datafiles (right). Persistent across instance shutdowns.</figcaption>
+</figure>
+
+<table>
+<tr><th>Comparison</th><th>Left side</th><th>Right side</th></tr>
+<tr><td><b>Usual tablespaces</b></td><td><code>SYSTEM</code> (data dictionary — <b>never</b> put app tables here!), <code>SYSAUX</code> (auxiliary Oracle components)</td><td><code>UNDO</code> (rollback segments), <code>TEMP</code> (sorts/joins), <code>USERS</code> (application data)</td></tr>
+<tr><td><b>Datafile vs Tempfile</b></td><td><b>Datafile</b>: permanent or UNDO, persistent, backed up, queried in <b><code>DBA_DATA_FILES</code></b></td><td><b>Tempfile</b>: TEMP tablespace (sorts/joins), transient, queried in <b><code>DBA_TEMP_FILES</code></b></td></tr>
+<tr><td><b>SMALLFILE vs BIGFILE</b></td><td><b>SMALLFILE</b>: traditional, multiple datafiles per tablespace</td><td><b>BIGFILE</b>: strictly <b>1</b> very large datafile/tempfile per tablespace (<code>CREATE BIGFILE TABLESPACE …</code>)</td></tr>
+<tr><td><b>States</b></td><td><b>Tablespace</b>: <code>ONLINE</code>, <code>OFFLINE</code>, or <b><code>READ ONLY</code></b></td><td><b>Datafile</b>: <code>ONLINE</code> / <code>OFFLINE</code> (<code>READ ONLY</code> is a <i>tablespace</i> mode, NOT a datafile state!)</td></tr>
+</table>
+
+<h3 id="ch7-2">7.2 Creating, Extending, Resizing &amp; Dropping</h3>
+<pre><span class="c">-- 1. Always check current container &amp; user first!</span>
+<span class="k">SHOW CON_NAME</span>; <span class="k">SHOW USER</span>; <span class="k">SHOW PARAMETER</span> db_block_size;
+
+<span class="c">-- 2. Create permanent tablespace (directory must already exist on OS)</span>
+<span class="k">CREATE TABLESPACE</span> TBS_ETUDIANTS
+  <span class="k">DATAFILE</span> <span class="o">'D:\ORACLE\ORADATA\ORCL\TBS_ETUDIANTS01.DBF'</span> <span class="k">SIZE</span> 100M
+  <span class="k">EXTENT MANAGEMENT LOCAL</span>
+  <span class="k">SEGMENT SPACE MANAGEMENT AUTO</span>;
+
+<span class="c">-- 3. Add a second datafile (increases total capacity)</span>
+<span class="k">ALTER TABLESPACE</span> TBS_ETUDIANTS
+  <span class="k">ADD DATAFILE</span> <span class="o">'D:\ORACLE\ORADATA\ORCL\TBS_ETUDIANTS02.DBF'</span> <span class="k">SIZE</span> 200M;
+
+<span class="c">-- 4. AUTOEXTEND (NEXT = increment, MAXSIZE = ceiling) · or turn OFF</span>
+<span class="k">ALTER DATABASE DATAFILE</span> <span class="o">'D:\ORACLE\ORADATA\ORCL\TBS_ETUDIANTS01.DBF'</span>
+  <span class="k">AUTOEXTEND ON NEXT</span> 10M <span class="k">MAXSIZE</span> 1G;
+<span class="k">ALTER DATABASE DATAFILE</span> <span class="o">'D:\ORACLE\ORADATA\ORCL\TBS_ETUDIANTS02.DBF'</span> <span class="k">AUTOEXTEND OFF</span>;
+
+<span class="c">-- 5. Manual resize (shrinking fails if extents sit above the new limit!)</span>
+<span class="k">ALTER DATABASE DATAFILE</span> <span class="o">'D:\ORACLE\ORADATA\ORCL\TBS_ETUDIANTS01.DBF'</span> <span class="k">RESIZE</span> 300M;
+
+<span class="c">-- 6. Add a tempfile to TEMP</span>
+<span class="k">ALTER TABLESPACE</span> TEMP <span class="k">ADD TEMPFILE</span> <span class="o">'D:\ORACLE\ORADATA\ORCL\TEMP02.DBF'</span> <span class="k">SIZE</span> 50M
+  <span class="k">AUTOEXTEND ON NEXT</span> 10M <span class="k">MAXSIZE</span> 500M;
+
+<span class="c">-- 7. Drop a single EMPTY non-critical datafile vs drop the ENTIRE tablespace</span>
+<span class="k">ALTER TABLESPACE</span> TBS_ETUDIANTS <span class="k">DROP DATAFILE</span> <span class="o">'D:\ORACLE\ORADATA\ORCL\TBS_ETUDIANTS02.DBF'</span>;
+<span class="k">DROP TABLESPACE</span> TBS_ETUDIANTS <span class="k">INCLUDING CONTENTS AND DATAFILES</span>;</pre>
+
+<h3 id="ch7-3">7.3 Monitoring Views, Quotas &amp; Multitenant</h3>
+<table>
+<tr><th>View</th><th>What it shows &amp; key trap</th></tr>
+<tr><td><code>DBA_TABLESPACES</code></td><td><code>tablespace_name, status, contents, bigfile, extent_management, segment_space_management</code></td></tr>
+<tr><td><code>DBA_DATA_FILES</code></td><td>Permanent/UNDO datafiles in the <b>current container</b> (<code>bytes, autoextensible, maxbytes</code>). <b>Trap:</b> <code>INCREMENT_BY</code> is in <b>Oracle blocks</b>, not bytes!</td></tr>
+<tr><td><code>V$DATAFILE</code></td><td>Dynamic view: <code>file#, name, status, enabled</code> (from control file / instance)</td></tr>
+<tr><td><code>DBA_TEMP_FILES</code></td><td>Tempfiles (never listed in <code>DBA_DATA_FILES</code>!)</td></tr>
+<tr><td><code>DBA_FREE_SPACE</code></td><td>Free extents <b>inside datafiles</b> — <b>NOT</b> free OS/Windows disk space!</td></tr>
+<tr><td><code>DBA_SEGMENTS</code> / <code>USER_SEGMENTS</code></td><td>Biggest space consumers (tables, indexes): <code>owner, segment_name, segment_type, bytes, extents, blocks</code></td></tr>
+<tr><td><code>DBA_TS_QUOTAS</code></td><td><code>bytes</code> used vs <code>max_bytes</code> (<code>-1</code> = <b><code>UNLIMITED</code></b>). <b>Trap:</b> <code>QUOTA UNLIMITED</code> ≠ <code>AUTOEXTEND ON</code>!</td></tr>
+<tr><td><code>CDB_DATA_FILES</code></td><td>Cross-container datafile view (from <code>CDB$ROOT</code>, join with <code>V$CONTAINERS</code> on <code>CON_ID</code>)</td></tr>
+</table>
+
+<h3 id="ch7-4">7.4 Moving / Renaming Datafiles (2 Safe Procedures)</h3>
+<div class="box trap"><b>Never move/delete an open datafile in Windows Explorer / OS shell!</b> Always keep the OS file and the <b>control file</b> synchronized:</div>
+<table>
+<tr><th>Method A — Database closed (works for any file)</th><th>Method B — Database open (user tablespace only)</th></tr>
+<tr><td>
+1. <code>SHUTDOWN IMMEDIATE;</code><br>
+2. Copy/move file at OS level<br>
+3. <code>STARTUP MOUNT;</code><br>
+4. <code>ALTER DATABASE RENAME FILE 'old' TO 'new';</code><br>
+5. <code>ALTER DATABASE OPEN;</code>
+</td><td>
+1. <code>ALTER TABLESPACE tbs OFFLINE;</code><br>
+2. Move/copy file at OS level<br>
+3. <code>ALTER TABLESPACE tbs RENAME DATAFILE 'old' TO 'new';</code><br>
+4. <code>ALTER TABLESPACE tbs ONLINE;</code>
+</td></tr>
+</table>
+
+<div class="worked"><b>Worked TP 1–5 (Slides 41–46) &amp; Storage Diagnostic Playbook (Slide 39)</b>
+<pre><span class="c">-- TP2: Create TBS_TP (50M, auto +10M max 500M) + user ETUDIANT (quota 100M)</span>
+<span class="k">CREATE TABLESPACE</span> TBS_TP <span class="k">DATAFILE</span> <span class="o">'D:\ORACLE\DATA\TBS_TP01.DBF'</span>
+  <span class="k">SIZE</span> 50M <span class="k">AUTOEXTEND ON NEXT</span> 10M <span class="k">MAXSIZE</span> 500M;
+<span class="k">CREATE USER</span> ETUDIANT <span class="k">IDENTIFIED BY</span> <span class="o">"Etudiant_2026"</span>
+  <span class="k">DEFAULT TABLESPACE</span> TBS_TP <span class="k">TEMPORARY TABLESPACE</span> TEMP <span class="k">QUOTA</span> 100M <span class="k">ON</span> TBS_TP;
+<span class="k">GRANT CREATE SESSION, CREATE TABLE TO</span> ETUDIANT;
+
+<span class="c">-- TP3 (as ETUDIANT): insert 10,000 rows → BOTH table &amp; PK index allocate segments/extents!</span>
+<span class="k">CREATE TABLE</span> TEST_STOCKAGE (ID <span class="k">NUMBER PRIMARY KEY</span>, LIBELLE <span class="k">VARCHAR2</span>(100)) <span class="k">TABLESPACE</span> TBS_TP;
+<span class="k">INSERT INTO</span> TEST_STOCKAGE <span class="k">SELECT LEVEL</span>, <span class="o">'LIGNE '</span> || <span class="k">LEVEL FROM</span> dual <span class="k">CONNECT BY LEVEL</span> &lt;= 10000;
+<span class="k">COMMIT</span>;
+<span class="k">SELECT</span> segment_name, segment_type, bytes/1024/1024 size_mb <span class="k">FROM</span> user_segments;
+
+<span class="c">-- TP5: Fix ORA-01950 (minimal change)</span>
+<span class="k">ALTER USER</span> ETUDIANT <span class="k">QUOTA</span> 50M <span class="k">ON</span> TBS_TP;</pre>
+<p><b>6-step out-of-space diagnostic (Slide 39):</b> (1) identify tablespace → (2) check <code>DBA_DATA_FILES</code> (<code>AUTOEXTEND/MAXSIZE</code>) → (3) check <code>DBA_FREE_SPACE</code> → (4) check <code>DBA_SEGMENTS</code> (top consumers) → (5) check OS disk free space → (6) <code>ADD DATAFILE</code>, <code>RESIZE</code>, or adjust <code>AUTOEXTEND</code>.</p>
+<p><b>Storage ORA- errors (Slide 38):</b> <code>ORA-01950</code> (no/low quota) · <code>ORA-01653</code> (unable to extend segment in tablespace) · <code>ORA-01652</code> (unable to extend temp segment) · <code>ORA-03206</code> (max file size exceeded / invalid) · <code>ORA-01110</code> (names the affected datafile in an error stack).</p></div>
+
+<div class="ex"><b>Your turn — PDB tablespace + dashboard query</b>
+<p>From <code>CDB$ROOT</code>, you want to create <code>TBS_PDB</code> (100M, autoextend +10M up to 1G) inside <code>ORCLPDB</code>, and explain the difference between <code>DBA_DATA_FILES</code> and <code>CDB_DATA_FILES</code>. Write the commands.</p>
+<details><summary>Correction</summary><div>
+<pre><span class="k">SHOW CON_NAME</span>;
+<span class="k">ALTER SESSION SET CONTAINER</span> = ORCLPDB;
+<span class="k">SHOW CON_NAME</span>;
+<span class="k">CREATE TABLESPACE</span> TBS_PDB
+  <span class="k">DATAFILE</span> <span class="o">'D:\ORACLE\ORADATA\ORCL\ORCLPDB\TBS_PDB01.DBF'</span>
+  <span class="k">SIZE</span> 100M <span class="k">AUTOEXTEND ON NEXT</span> 10M <span class="k">MAXSIZE</span> 1G;
+<span class="k">SELECT</span> file_name, bytes/1024/1024 size_mb <span class="k">FROM</span> dba_data_files <span class="k">WHERE</span> tablespace_name=<span class="o">'TBS_PDB'</span>;</pre>
+<p><code>DBA_DATA_FILES</code> shows only the <b>current container</b>. <code>CDB_DATA_FILES</code> (queried from <code>CDB$ROOT</code> with privileges) shows datafiles across <b>all containers</b> tagged with <code>CON_ID</code>.</p></div></details></div>
+
+<h3>Flashcards: chapter 7</h3>
+<div class="deck" data-deck="ch7"></div>
+<h3>Quick quiz: chapter 7</h3>
+<div class="quiz" data-quiz="ch7"></div>
+<label class="gotit"><input type="checkbox" data-sec="ch7"> I can create/resize/move datafiles, manage quotas, query storage views, and diagnose ORA-01950/01653/01652 without looking</label>
+
+<!-- ============================================================ -->
+<h2 id="errors"><span class="num">8</span>All ORA- error codes in one table</h2>
 <p>The exam likes “you get error X, explain and fix it”. Cover the right two columns and test yourself.</p>
 <table>
 <tr><th>Code</th><th>Meaning</th><th>Fix</th><th>Ch.</th></tr>
@@ -1455,7 +1745,7 @@ tnsping //localhost:1521/orclpdb
 <tr><td><code>ORA-12560</code></td><td>Windows: SID not set</td><td>set ORACLE_SID</td><td>3</td></tr>
 <tr><td><code>ORA-01031</code></td><td>Insufficient privileges</td><td>dba/ORA_DBA group, GRANT</td><td>3/5</td></tr>
 <tr><td><code>ORA-01078</code></td><td>Parameter file unreadable / not found</td><td>Check PFILE path</td><td>3</td></tr>
-<tr><td><code>ORA-00205</code></td><td>Control file unreadable</td><td>Copy a healthy copy</td><td>3</td></tr>
+<tr><td><code>ORA-00205</code></td><td>Control file unreadable / missing</td><td>Copy a healthy multiplexed copy back</td><td>3/6</td></tr>
 <tr><td><code>ORA-02095</code></td><td>Static parameter can't be modified (live)</td><td>SCOPE=SPFILE + restart</td><td>3</td></tr>
 <tr><td><code>ORA-32001</code></td><td>Write to SPFILE requested but no SPFILE in use</td><td>SCOPE=MEMORY or restart on SPFILE</td><td>3</td></tr>
 <tr><td><code>ORA-01507</code></td><td>Database not mounted (V$DATABASE in NOMOUNT, OPEN from NOMOUNT)</td><td>ALTER DATABASE MOUNT</td><td>3</td></tr>
@@ -1470,7 +1760,11 @@ tnsping //localhost:1521/orclpdb
 <tr><td><code>ORA-00257</code></td><td>Archiver stuck (disk full)</td><td>Free space</td><td>4</td></tr>
 <tr><td><code>ORA-65096</code></td><td>Invalid common user name (no C## in root)</td><td>C##name or SET CONTAINER</td><td>1/5</td></tr>
 <tr><td><code>ORA-01045</code></td><td>No CREATE SESSION</td><td>GRANT CREATE SESSION</td><td>5</td></tr>
-<tr><td><code>ORA-01950</code></td><td>No quota on tablespace</td><td>ALTER USER … QUOTA</td><td>5</td></tr>
+<tr><td><code>ORA-01950</code></td><td>No/insufficient quota on tablespace</td><td>ALTER USER … QUOTA</td><td>5/7</td></tr>
+<tr><td><code>ORA-01653</code></td><td>Unable to extend segment in tablespace</td><td>ADD DATAFILE / RESIZE / AUTOEXTEND</td><td>7</td></tr>
+<tr><td><code>ORA-01652</code></td><td>Unable to extend temp segment</td><td>Check TEMP + ADD TEMPFILE</td><td>7</td></tr>
+<tr><td><code>ORA-03206</code></td><td>Maximum file size exceeded / invalid</td><td>Check DB_BLOCK_SIZE / MAXSIZE / BIGFILE</td><td>7</td></tr>
+<tr><td><code>ORA-01110</code></td><td>Identifies the affected datafile in error stack</td><td>Check DBA_DATA_FILES / V$DATAFILE</td><td>7</td></tr>
 <tr><td><code>ORA-12154</code></td><td>Connect alias not resolved</td><td>tnsnames / EZCONNECT</td><td>5</td></tr>
 <tr><td><code>ORA-12541</code></td><td>No listener at host:port</td><td>lsnrctl start</td><td>5</td></tr>
 <tr><td><code>ORA-12514</code></td><td>Service unknown to listener</td><td>Start instance / open PDB / ALTER SYSTEM REGISTER</td><td>3/5</td></tr>
@@ -1480,7 +1774,7 @@ tnsping //localhost:1521/orclpdb
 </table>
 
 <!-- ============================================================ -->
-<h2 id="mixed"><span class="num">7</span>Mixed practice (interleaved)</h2>
+<h2 id="mixed"><span class="num">9</span>Mixed practice (interleaved)</h2>
 <p>The questions mix every chapter on purpose. That's harder, but it's what the exam does, and it's what makes knowledge stick. Answer on paper first.</p>
 
 <div class="ex"><h4>Scenario A: Monday morning</h4>
@@ -1526,8 +1820,19 @@ tnsping //localhost:1521/orclpdb
 </ol></div></details>
 </div>
 
+
+<div class="ex"><h4>Scenario D: control file loss &amp; storage alert (Ch. 6 &amp; 7)</h4>
+<p>After a disk failure, startup fails with <code>ORA-00205</code> on <code>/u02/control02.ctl</code> (you still have <code>/u01/control01.ctl</code>). Once back up, user <code>app</code> gets <code>ORA-01950</code> on <code>TBS_APP</code> even though <code>DBA_FREE_SPACE</code> shows 120 MB free.</p>
+<ol><li>How do you recover the database without losing data or restoring from RMAN?</li><li>Why did <code>ORA-01950</code> happen when the tablespace still has 120 MB free? Fix it.</li><li>Later, <code>ALTER DATABASE DATAFILE 'app01.dbf' RESIZE 50M;</code> fails. Give the most likely reason.</li></ol>
+<details><summary>Correction</summary><div><ol>
+<li>Copy the healthy control file back: <code>cp /u01/control01.ctl /u02/control02.ctl</code>, then <code>ALTER DATABASE MOUNT; ALTER DATABASE OPEN;</code>. No RMAN restore is needed because multiplexing kept an identical copy.</li>
+<li><code>ORA-01950</code> is a <b>user quota</b> error, not a full tablespace. Fix: <code>ALTER USER app QUOTA 100M ON tbs_app;</code> (or <code>UNLIMITED</code>). Remember: <code>CREATE TABLE</code> does not grant quota!</li>
+<li>Oracle cannot shrink a datafile below existing <b>allocated extents</b> sitting past the 50 MB mark. Inspect <code>DBA_SEGMENTS</code> / extent locations before shrinking.</li>
+</ol></div></details>
+</div>
+
 <!-- ============================================================ -->
-<h2 id="sheet"><span class="num">8</span>The 1-page sheet (read the night before)</h2>
+<h2 id="sheet"><span class="num">10</span>The 1-page sheet (read the night before)</h2>
 <table>
 <tr><th style="width:24%">Topic</th><th>What to remember</th></tr>
 <tr><td>Instance / DB</td><td>Instance = SGA + background processes (RAM). DB = datafiles + control files + redo logs (disk). 1 instance ↔ 1 DB.</td></tr>
@@ -1543,10 +1848,12 @@ tnsping //localhost:1521/orclpdb
 <tr><td>Users</td><td>CREATE SESSION (01045) · CREATE TABLE · QUOTA (01950) · roles · least privilege.</td></tr>
 <tr><td>Network</td><td>//host:port/service · 12154 alias · 12541 listener · 12514 service.</td></tr>
 <tr><td>Clone</td><td>Source READ ONLY (or hot: ARCHIVELOG + local undo) · FILE_NAME_CONVERT · clone MOUNTED → OPEN · independent · clone ≠ backup → RMAN.</td></tr>
+<tr><td>Control files (Ch. 6)</td><td>Binary, 1 DB, max <b>8 copies</b>. Writes <b>ALL</b>, reads <b>1st</b>. Lose any 1 → <b>ORA-00205</b>. Static param (<code>SCOPE=SPFILE</code> + restart + OS copy). Backup: <code>BACKUP CONTROLFILE TO TRACE</code>. Views: V$CONTROLFILE, V$CONTROLFILE_RECORD_SECTION.</td></tr>
+<tr><td>Tablespaces / Datafiles (Ch. 7)</td><td>Tablespace → Segment → Extent → Block (8 KB). 1 datafile = 1 tablespace. SMALLFILE (N files) vs BIGFILE (1 file). Tempfiles: <code>DBA_TEMP_FILES</code>. <code>DBA_FREE_SPACE</code> ≠ OS disk! <code>INCREMENT_BY</code> in blocks. Move: OFFLINE/MOUNT → OS move → RENAME FILE → ONLINE/OPEN. Errors: 01950 (quota), 01653 (extend), 01652 (temp).</td></tr>
 </table>
 
 <!-- ============================================================ -->
-<h2 id="exam"><span class="num">9</span>Examen blanc: Administration Oracle 19c</h2>
+<h2 id="exam"><span class="num">11</span>Examen blanc: Administration Oracle 19c</h2>
 <p><b>Durée: 2 h · Documents non autorisés · Barème sur 20.</b> Conditions réelles: chronomètre lancé, pas de retour au cours. Répondez sur une feuille, puis cliquez <i>Afficher la correction</i> et notez-vous avec le barème.</p>
 
 <div class="exam-bar">
@@ -1600,13 +1907,15 @@ c) Un clone est une copie à un instant donné: il n'offre ni historique ni réc
 <span class="k">STARTUP PFILE</span>=<span class="o">'C:\bk\init_bk.ora'</span>
 <span class="k">SHOW PARAMETER</span> spfile      <span class="c">-- valeur vide → démarré avec un PFILE</span></pre></div>
 
-<p><b>C2.</b> Augmentez <code>open_cursors</code> à 500 de façon <b>immédiate et persistante</b>, puis vérifiez la valeur dans les trois vues adaptées.</p>
+<p><b>C2.</b> Votre instance utilise un <b>SPFILE</b> avec un seul fichier de contrôle <code>/u01/control01.ctl</code>. Multiplexez-le avec <code>/u02/control02.ctl</code> et indiquez l’erreur obtenue si l’on perd ensuite une copie.</p>
 <div class="answer-space">Vos commandes…</div>
 <div class="corr"><b>Correction C2</b>
-<pre><span class="k">ALTER SYSTEM SET</span> open_cursors=500 <span class="k">SCOPE</span>=BOTH;
-<span class="k">SELECT</span> value <span class="k">FROM</span> v$parameter        <span class="k">WHERE</span> name=<span class="o">'open_cursors'</span>;  <span class="c">-- session</span>
-<span class="k">SELECT</span> value <span class="k">FROM</span> v$system_parameter <span class="k">WHERE</span> name=<span class="o">'open_cursors'</span>;  <span class="c">-- instance</span>
-<span class="k">SELECT</span> value <span class="k">FROM</span> v$spparameter      <span class="k">WHERE</span> name=<span class="o">'open_cursors'</span>;  <span class="c">-- SPFILE</span></pre></div>
+<pre><span class="k">ALTER SYSTEM SET</span> control_files=<span class="o">'/u01/control01.ctl'</span>,<span class="o">'/u02/control02.ctl'</span> <span class="k">SCOPE</span>=SPFILE;
+<span class="k">SHUTDOWN IMMEDIATE</span>
+<span class="c">-- OS : cp /u01/control01.ctl /u02/control02.ctl</span>
+<span class="k">STARTUP</span>
+<span class="k">SELECT</span> name <span class="k">FROM</span> v$controlfile;</pre>
+<i>Paramètre statique : sans SCOPE=SPFILE → ORA-02095. Perte d’une copie au redémarrage → ORA-00205 (réparable en recopiant la copie saine).</i></div>
 
 <p><b>C3.</b> Passez le paramètre <code>processes</code> à 400. Écrivez toutes les commandes nécessaires et indiquez l'erreur obtenue si l'on oublie la clause adaptée.</p>
 <div class="answer-space">Vos commandes…</div>
@@ -1616,7 +1925,7 @@ c) Un clone est une copie à un instant donné: il n'offre ni historique ni réc
 <span class="k">STARTUP</span>
 <span class="k">SHOW PARAMETER</span> processes                      <span class="c">-- 400 (sessions recalculé aussi)</span></pre></div>
 
-<p><b>C4.</b> Dans la PDB <code>VENTES</code>, créez l'utilisateur local <code>app_user</code> qui peut uniquement se connecter et <b>consulter</b> la table <code>ventes_admin.commandes</code> via un rôle <code>r_lecture</code>. Donnez-lui aussi un quota de 50 Mo sur USERS.</p>
+<p><b>C4.</b> Dans la PDB <code>VENTES</code>, créez le tablespace <code>TBS_VENTES</code> (100 Mo, AUTOEXTEND +10 Mo max 500 Mo), puis l’utilisateur local <code>app_user</code> pouvant se connecter et consulter <code>ventes_admin.commandes</code> via le rôle <code>r_lecture</code>, avec un quota de 50 Mo sur <code>TBS_VENTES</code>.</p>
 <div class="answer-space">Vos commandes…</div>
 <div class="corr"><b>Correction C4</b>
 <pre><span class="k">ALTER SESSION SET CONTAINER</span> = ventes;
@@ -1625,7 +1934,8 @@ c) Un clone est une copie à un instant donné: il n'offre ni historique ni réc
 <span class="k">GRANT SELECT ON</span> ventes_admin.commandes <span class="k">TO</span> r_lecture;
 <span class="k">GRANT CREATE SESSION TO</span> app_user;
 <span class="k">GRANT</span> r_lecture <span class="k">TO</span> app_user;
-<span class="k">ALTER USER</span> app_user <span class="k">QUOTA</span> 50M <span class="k">ON</span> users;</pre>
+<span class="k">CREATE TABLESPACE</span> TBS_VENTES <span class="k">DATAFILE</span> <span class="o">'D:\ORACLE\VENTES\TBS_VENTES01.DBF'</span> <span class="k">SIZE</span> 100M <span class="k">AUTOEXTEND ON NEXT</span> 10M <span class="k">MAXSIZE</span> 500M;
+<span class="k">ALTER USER</span> app_user <span class="k">QUOTA</span> 50M <span class="k">ON</span> TBS_VENTES;</pre>
 <i>Sans ALTER SESSION SET CONTAINER (dans CDB$ROOT): ORA-65096.</i></div>
 
 <p><b>C5.</b> SQL*Plus, schéma HR: affichez <code>department_id, last_name, salary</code> avec l'en-tête <i>Salaire</i> au format <code>99,999.00</code>, le numéro de département affiché une seule fois, le <b>total par département</b> et le <b>total général</b>. Le tout doit être enregistré dans <code>rapport.txt</code>.</p>
@@ -1701,7 +2011,7 @@ Perte d'un membre: la base <b>continue</b> grâce à l'autre membre du groupe 5 
 <li><b>11–15:</b> for every point you lost, find the chapter, redo its worked example <i>without looking</i>, then its quiz.</li>
 <li><b>&lt; 11:</b> go back over chapters 2, 3 and 4 (they're worth the most points) with the warm-up → read → flashcards cycle, then retake this exam in 2 days. The spacing matters.</li></ul></div>
 
-<p style="color:var(--muted);font-size:13px;margin-top:40px">Built from the course material of the module “Administration Oracle” (Pr. Issam Qaffou): SQL*Plus, Atelier 1.2, Architecture, TP1, Cours administration de l'instance, TP2, Fichiers de journalisation, Tutoriel Redolog, TP4, Cours Oracle 19c Multitenant. Learning-science references: Roediger &amp; Karpicke (2006), Cepeda et al. (2006), Rohrer &amp; Taylor (2007), Dunlosky et al. (2013), Mayer (2009), Sweller (1988).</p>
+<p style="color:var(--muted);font-size:13px;margin-top:40px">Built from the course material of the module “Administration Oracle” (Pr. Issam Qaffou): SQL*Plus, Atelier 1.2, Architecture, TP1, Cours administration de l'instance, TP2, Fichiers de journalisation, Tutoriel Redolog, TP4, Cours Oracle 19c Multitenant, Fichiers de contrôle (cours + TP), Gestion des fichiers de données (cours 48 slides + tutoriel guidé). Learning-science references: Roediger &amp; Karpicke (2006), Cepeda et al. (2006), Rohrer &amp; Taylor (2007), Dunlosky et al. (2013), Mayer (2009), Sweller (1988).</p>
 
 </div></main>
 
@@ -1795,7 +2105,34 @@ ch5: [
  {q:"Cause de ORA-04031 malgré de la mémoire libre ?", a:"Pas de bloc <b>contigu</b> assez grand dans la shared pool (fragmentation)."},
  {q:"Pourquoi un clone ne remplace pas RMAN ?", a:"Pas d’historique, pas de récupération à un instant choisi, une corruption est copiée. RMAN : BACKUP / RESTORE / RECOVER (ARCHIVELOG)."},
  {q:"Débrancher / rebrancher une PDB ?", a:"CLOSE → UNPLUG INTO 'x.xml' → DROP … KEEP DATAFILES → CREATE PLUGGABLE DATABASE … USING 'x.xml' NOCOPY TEMPFILE REUSE → OPEN."}
-]};
+],
+ch6: [
+ {q:"Rôle du fichier de contrôle ?", a:"Petit fichier <b>binaire</b> propre à <b>une seule base</b>, décrivant sa structure physique et son intégrité (lu à MOUNT, mis à jour à OPEN)."},
+ {q:"Peut-on éditer un fichier de contrôle manuellement ?", a:"<b>Non</b> — seul le serveur Oracle peut le modifier."},
+ {q:"Nombre recommandé et maximum de fichiers de contrôle multiplexés ?", a:"Minimum <b>2</b> recommandés (sur disques distincts), maximum <b>8</b> copies."},
+ {q:"Comportement de lecture / écriture avec des control files multiplexés ?", a:"Oracle <b>écrit dans TOUS</b> les fichiers listés, mais <b>lit uniquement le PREMIER</b> de <code>CONTROL_FILES</code>."},
+ {q:"Que se passe-t-il si l’on perd UN SEUL fichier de contrôle multiplexé ?", a:"L’instance s’arrête / refuse de démarrer : <b><code>ORA-00205</code></b>. Réparation : recopier la copie saine vers le chemin manquant."},
+ {q:"Quels 5 paramètres déterminent la taille du fichier de contrôle ?", a:"<code>MAXDATAFILES</code>, <code>MAXLOGFILES</code>, <code>MAXLOGMEMBERS</code>, <code>MAXLOGHISTORY</code>, <code>MAXINSTANCES</code>."},
+ {q:"<code>CONTROL_FILES</code> est-il dynamique ou statique avec un SPFILE ?", a:"<b>Statique !</b> Utiliser <code>SCOPE=SPFILE</code> (sinon <code>ORA-02095</code>), puis <code>SHUTDOWN IMMEDIATE</code>, copie OS, puis <code>STARTUP</code>."},
+ {q:"Commande pour sauvegarder la structure du control file en script SQL lisible ?", a:"<code>ALTER DATABASE BACKUP CONTROLFILE TO TRACE;</code>"},
+ {q:"Quelles 3 vues permettent d’inspecter les fichiers de contrôle ?", a:"<code>V$CONTROLFILE</code>, <code>V$PARAMETER</code> (name=’control_files’), <code>V$CONTROLFILE_RECORD_SECTION</code>."},
+ {q:"Étapes du multiplexage avec un PFILE ?", a:"Arrêter l’instance → copier le fichier à l’OS → ajouter le nouveau chemin dans <code>control_files</code> du PFILE → <code>STARTUP PFILE=…</code> → vérifier."}
+],
+ch7: [
+ {q:"Hiérarchie logique du stockage Oracle (du plus grand au plus petit) ?", a:"<b>Tablespace → Segment → Extent → Bloc Oracle</b> (<code>DB_BLOCK_SIZE</code>, souvent 8 Ko)."},
+ {q:"Cardinalité entre tablespace et datafile ?", a:"1 tablespace (SMALLFILE) → <b>1 à N datafiles</b> ; 1 datafile → <b>strictement 1 seul tablespace</b>."},
+ {q:"Rôle des 5 tablespaces usuels ?", a:"<code>SYSTEM</code> (dictionnaire), <code>SYSAUX</code> (composants Oracle), <code>UNDO</code> (annulation), <code>TEMP</code> (tris/jointures), <code>USERS</code> (données applicatives)."},
+ {q:"Différence entre datafile et tempfile (vues) ?", a:"<b>Datafile</b> : données persistantes (<code>DBA_DATA_FILES</code>). <b>Tempfile</b> : tris/jointures temporaires (<code>DBA_TEMP_FILES</code>)."},
+ {q:"SMALLFILE vs BIGFILE tablespace ?", a:"<b>SMALLFILE</b> : plusieurs datafiles. <b>BIGFILE</b> : strictement <b>1 seul</b> très grand datafile (<code>CREATE BIGFILE TABLESPACE</code>)."},
+ {q:"Que signifient <code>AUTOEXTEND ON NEXT 10M MAXSIZE 1G</code> ?", a:"Croissance automatique par pas de <b>10 Mo</b> jusqu’au plafond de <b>1 Go</b>. Piège : dans <code>DBA_DATA_FILES</code>, <code>INCREMENT_BY</code> est en <b>blocs Oracle</b>."},
+ {q:"Pourquoi un <code>RESIZE</code> à la baisse peut-il échouer ?", a:"Oracle ne peut pas supprimer des blocs contenant des <b>extents alloués</b> au-delà de la nouvelle taille limite."},
+ {q:"Que mesure <code>DBA_FREE_SPACE</code> ? Est-ce l’espace libre du disque OS ?", a:"Les <b>extents libres à l’intérieur des datafiles</b> — <b>PAS</b> l’espace libre du disque Windows/Linux."},
+ {q:"<code>READ ONLY</code> est-il un état du tablespace ou du datafile ?", a:"Un mode du <b>tablespace</b> uniquement (pas un état de datafile)."},
+ {q:"Différence entre <code>QUOTA UNLIMITED</code> et <code>AUTOEXTEND ON</code> ?", a:"<code>QUOTA</code> limite l’espace qu’un <b>utilisateur</b> peut consommer dans un tablespace (<code>ORA-01950</code>) ; <code>AUTOEXTEND</code> permet au <b>fichier physique</b> de grandir."},
+ {q:"Procédure pour déplacer un datafile (base arrêtée vs base ouverte) ?", a:"Fermée : <code>SHUTDOWN</code> → déplacer OS → <code>STARTUP MOUNT</code> → <code>ALTER DATABASE RENAME FILE</code> → <code>OPEN</code>. Ouverte : <code>OFFLINE</code> → déplacer OS → <code>RENAME DATAFILE</code> → <code>ONLINE</code>."},
+ {q:"Erreurs ORA-01950 / 01653 / 01652 / 03206 / 01110 ?", a:"01950 : quota · 01653 : segment impossible à étendre · 01652 : segment temp · 03206 : taille/limite fichier · 01110 : nomme le fichier concerné."}
+]
+};
 
 /* ===================== DATA: QUIZZES ===================== */
 const QUIZZES = {
@@ -1843,15 +2180,32 @@ ch5: [
  {q:"DBA_ views in multitenant show…", o:["All containers","The current container","Only the root","Only common users"], a:1, e:"CDB_ views show all containers (from the root)."},
  {q:"Which statement is TRUE?", o:["SAVE STATE backs up the data","A clone can replace RMAN","SAVE STATE remembers the open mode for the next CDB startup","DROP … INCLUDING DATAFILES keeps the files"], a:2, e:"SAVE STATE ≠ backup."}
 ],
+ch6: [
+ {q:"With 3 multiplexed control files in CONTROL_FILES, Oracle…", o:["Reads and writes all 3","Writes all 3, reads only the first","Reads all 3, writes only the first","Uses the 2nd only as a weekly backup"], a:1, e:"Oracle writes to every listed copy and reads only the first one."},
+ {q:"Losing ONE of your three multiplexed control files causes…", o:["Oracle runs normally with a warning","ORA-00205 and the instance halts / fails to mount","Automatic media recovery","Nothing until next month"], a:1, e:"Every listed copy must be accessible; copy a healthy one back to fix ORA-00205."},
+ {q:"What is the maximum number of multiplexed control files in Oracle?", o:["2","4","8","16"], a:2, e:"Oracle supports up to 8 multiplexed copies (minimum 2 recommended)."},
+ {q:"You run ALTER SYSTEM SET control_files='c1','c2' SCOPE=BOTH; on an SPFILE. Result?", o:["Immediate success","ORA-02095 (static parameter)","ORA-01507","ORA-32001"], a:1, e:"CONTROL_FILES is static! Use SCOPE=SPFILE, shut down, copy OS file, start up."},
+ {q:"Which command writes a readable SQL script to recreate the control file?", o:["ALTER DATABASE BACKUP CONTROLFILE TO TRACE","SHOW PARAMETER control_files","CREATE CONTROLFILE FROM PFILE","SELECT * FROM v$controlfile"], a:0, e:"BACKUP CONTROLFILE TO TRACE dumps the CREATE CONTROLFILE script to the trace folder."},
+ {q:"Which view displays the capacity and usage of sections inside the control file?", o:["V$LOG","V$CONTROLFILE_RECORD_SECTION","DBA_DATA_FILES","V$DATAFILE"], a:1, e:"Shows TYPE, RECORD_SIZE, RECORDS_TOTAL, and RECORDS_USED."}
+],
+ch7: [
+ {q:"Correct logical storage hierarchy from largest to smallest:", o:["Segment → Tablespace → Extent → Block","Tablespace → Segment → Extent → Block","Tablespace → Extent → Segment → Block","Datafile → Extent → Segment → Block"], a:1, e:"Tablespace contains segments, made of extents, made of Oracle blocks."},
+ {q:"Which view lists TEMPFILEs (not DBA_DATA_FILES)?", o:["V$DATAFILE","DBA_TEMP_FILES","DBA_FREE_SPACE","DBA_SEGMENTS"], a:1, e:"Temporary tablespace files are always queried in DBA_TEMP_FILES."},
+ {q:"A BIGFILE tablespace contains…", o:["At least 2 datafiles","Strictly 1 huge datafile (or tempfile)","Only system metadata","Temporary segments only"], a:1, e:"SMALLFILE allows multiple datafiles; BIGFILE has strictly 1 file."},
+ {q:"In DBA_DATA_FILES, the INCREMENT_BY column is expressed in…", o:["Bytes","Megabytes","Oracle blocks","Percent"], a:2, e:"Multiply INCREMENT_BY by DB_BLOCK_SIZE to get bytes!"},
+ {q:"What does DBA_FREE_SPACE measure?", o:["Free OS disk space on C:/ or /u01","Free extents INSIDE existing datafiles","Remaining user quota","SGA free memory"], a:1, e:"It ignores free disk space outside the allocated datafiles."},
+ {q:"Error when a user has CREATE TABLE but no quota on the target tablespace:", o:["ORA-01045","ORA-01653","ORA-01950","ORA-00205"], a:2, e:"ORA-01950: no privileges/quota on tablespace. Fix with ALTER USER … QUOTA."},
+ {q:"Which error means a segment cannot be extended in a permanent tablespace?", o:["ORA-01652","ORA-01653","ORA-01950","ORA-03206"], a:1, e:"ORA-01653 = permanent tablespace; ORA-01652 = temporary tablespace."}
+],
 exam: [
  {q:"1. Quel processus écrit les blocs modifiés du buffer cache dans les fichiers de données ?", o:["LGWR","DBWn","CKPT","SMON"], a:1, e:"DBWn, sans synchronisation avec le COMMIT."},
  {q:"2. À quel état peut-on interroger V$DATABASE mais pas DBA_USERS ?", o:["NOMOUNT","MOUNT","OPEN","SHUTDOWN"], a:1, e:"MOUNT : fichier de contrôle lu, dictionnaire pas encore accessible (ORA-01219)."},
  {q:"3. ALTER SYSTEM SET processes=300; sur une instance démarrée avec un SPFILE :", o:["Succès immédiat","ORA-32001","ORA-02095","Succès au redémarrage"], a:2, e:"Paramètre statique sans SCOPE=SPFILE."},
  {q:"4. Un groupe de redo log au statut ACTIVE est :", o:["Le groupe où écrit LGWR","Plein et encore nécessaire à la récupération d’instance","Jamais utilisé","Réutilisable immédiatement"], a:1, e:"On ne peut ni le supprimer (ORA-01624) ni le réutiliser."},
- {q:"5. Quelle commande est impossible ?", o:["CREATE PFILE FROM SPFILE","CREATE SPFILE FROM MEMORY","CREATE SPFILE FROM SPFILE","CREATE PFILE FROM MEMORY"], a:2, e:"Pas de SPFILE depuis un SPFILE."},
+ {q:"5. Avec 3 fichiers de contrôle multiplexés, si un seul est supprimé :", o:["Oracle continue sans arrêt","L’instance s’arrête / ORA-00205 au démarrage","Restauration RMAN obligatoire","Rien ne change"], a:1, e:"Oracle exige l’accès à tous les fichiers listés dans CONTROL_FILES. Il suffit de recopier une copie saine."},
  {q:"6. PDB$SEED est :", o:["Une sauvegarde de la PDB métier","Le conteneur racine","Un modèle Oracle en lecture seule","Un utilisateur commun"], a:2, e:"Il sert à créer de nouvelles PDB."},
  {q:"7. Lors d’un COMMIT :", o:["DBWn écrit les blocs dans les fichiers de données","LGWR écrit le redo log buffer dans les fichiers redo log","CKPT écrit le redo","SMON valide la transaction"], a:1, e:"Le COMMIT est durable dès que le redo est écrit."},
- {q:"8. Le mode d’arrêt qui annule les transactions en cours puis déconnecte les sessions est :", o:["NORMAL","TRANSACTIONAL","IMMEDIATE","ABORT"], a:2, e:"IMMEDIATE, le mode usuel."},
+ {q:"8. Quelle vue liste les fichiers temporaires (tempfiles) ?", o:["DBA_DATA_FILES","DBA_TEMP_FILES","DBA_FREE_SPACE","V$CONTROLFILE"], a:1, e:"DBA_TEMP_FILES décrit les tempfiles ; DBA_DATA_FILES ne liste que les fichiers permanents et UNDO."},
  {q:"9. ORA-12541 signifie :", o:["Alias de connexion non résolu","Aucun listener à l’hôte/port indiqué","Service inconnu du listener","Privilèges insuffisants"], a:1, e:"lsnrctl status / lsnrctl start."},
  {q:"10. En SQL*Plus, pour un total général de la colonne salary :", o:["COMPUTE SUM OF salary ON REPORT seul","BREAK ON REPORT et COMPUTE SUM OF salary ON REPORT","SELECT SUM(salary) uniquement","BREAK ON salary"], a:1, e:"COMPUTE nécessite un BREAK correspondant."}
 ]};
