@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Machine Learning — exam prep</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#1c2321;--muted:#5d6864;--line:#e2e0d8;--accent:#0d6b5f;--accent-soft:#e3f0ed;
+--mem:#2c5c96;--mem-soft:#e7eef8;--proc:#6b4a95;--proc-soft:#f0eaf7;--file:#8a5a00;--file-soft:#fbf0d9;--bad:#a93c2b;--bad-soft:#fae9e5;--good:#236b41;--good-soft:#e4f2e8;--code:#1e2a28;--code-ink:#e6efec;
+--sans:"Outfit","Avenir Next","Segoe UI",Ubuntu,Cantarell,system-ui,sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,"Ubuntu Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 16px;border-right:1px solid var(--line)}
+nav .brand{font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.25}
+nav .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+#ptext{font-size:12px;color:var(--muted);margin:5px 0 12px;font-variant-numeric:tabular-nums}
+nav a{display:flex;gap:9px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+nav a b{color:var(--muted);font-weight:500;min-width:16px;font-variant-numeric:tabular-nums}
+nav a:hover{background:var(--accent-soft)}
+nav a.on{background:var(--accent);color:var(--card)}
+nav a.on b{color:var(--card)}
+nav a.done b{color:var(--good)}
+main{padding:40px 40px 100px;width:100%;max-width:calc(var(--w,860px) + 80px);margin:0 auto;min-width:0}
+.width{margin:0 0 14px;font-size:13px;color:var(--muted)}.width input{display:block;width:100%;accent-color:var(--accent)}
+h1{font-size:40px;line-height:1.1;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
+section{padding-top:56px}
+h2{font-size:29px;line-height:1.2;letter-spacing:-.025em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;margin:34px 0 8px;letter-spacing:-.01em}
+.kicker{color:var(--accent);font-weight:600;font-size:14px}
+p,li{text-wrap:pretty}
+.lead{font-size:19px;color:var(--muted)}
+.fr{color:var(--accent);font-style:italic}
+.one{font-size:20px;line-height:1.5;border-left:4px solid var(--accent);padding:2px 0 2px 16px;margin:16px 0 22px}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);font-size:15.5px;line-height:1.5}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--accent-soft)}
+code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font:13.5px/1.6 var(--mono)}
+pre code{background:none;padding:0;font-size:1em}
+pre .c{color:#8fb3a8}
+.note{border-radius:12px;padding:12px 18px;margin:18px 0;background:var(--accent-soft)}
+.note.trap{background:var(--bad-soft)}
+.note.memo{background:var(--file-soft)}
+.note strong.t{display:block}
+.note p{margin:4px 0}.note ul{margin:6px 0;padding-left:20px}
+figure{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+svg{display:block;width:100%;max-width:960px;margin:0 auto;height:auto;font-family:var(--sans)}
+svg text{fill:var(--ink);font-size:14px}
+svg .s{font-size:12.5px;fill:var(--muted)}
+svg .h{font-weight:600}
+svg .bm{fill:var(--mem-soft);stroke:var(--mem)}
+svg .bp{fill:var(--proc-soft);stroke:var(--proc)}
+svg .bf{fill:var(--file-soft);stroke:var(--file)}
+svg .bn{fill:var(--card);stroke:var(--line)}
+svg .ba{fill:var(--accent-soft);stroke:var(--accent)}
+svg .ln{fill:none;stroke:var(--muted);stroke-width:1.8}
+svg .hd{fill:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.step{border-radius:10px;padding:12px;font-size:14.5px;line-height:1.45;background:var(--accent-soft);counter-increment:s}
+.step::before{content:counter(s);display:block;font-weight:700;font-size:20px;color:var(--accent)}
+.step.m{background:var(--mem-soft)}.step.p{background:var(--proc-soft)}.step.f{background:var(--file-soft)}
+.nest{border:2px solid var(--mem);background:var(--mem-soft);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.nest .nest{margin-top:8px;background:var(--card)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.tile{border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;border:2px solid var(--line);background:var(--card)}
+.tile b{display:block;font-size:16px}
+.tile.m{border-color:var(--mem);background:var(--mem-soft)}.tile.p{border-color:var(--proc);background:var(--proc-soft)}.tile.f{border-color:var(--file);background:var(--file-soft)}
+.weights div{display:grid;grid-template-columns:190px 1fr 34px;gap:10px;align-items:center;font-size:14.5px;margin:5px 0;font-variant-numeric:tabular-nums}
+.weights i{display:block;height:14px;border-radius:4px;background:var(--accent)}
+button{font:600 14.5px var(--sans);padding:8px 16px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:var(--card);cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.1)}button:active{transform:translateY(1px)}
+button.alt{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q p small{font-weight:400;color:var(--muted)}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:5px 8px;border-radius:7px;cursor:pointer;font-size:15.5px}
+.q label:hover{background:var(--accent-soft)}
+.q input{margin-top:6px;accent-color:var(--accent)}
+.q label.right{background:var(--good-soft);color:var(--good);font-weight:600}
+.q label.wrong{background:var(--bad-soft);color:var(--bad)}
+.q .why{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.q.done .why{display:block}
+.verdict{font-weight:700}.q.ok .verdict{color:var(--good)}.q.ko .verdict{color:var(--bad)}
+.q>button{margin-top:8px}
+.score{font-size:22px;font-weight:700;margin-left:12px;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.got{display:flex;gap:10px;align-items:center;margin-top:26px;font-weight:600;cursor:pointer}
+.got input{width:19px;height:19px;accent-color:var(--good)}
+.card{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--card);border:2px solid var(--accent);border-radius:16px;font-size:20px;cursor:pointer;width:100%;color:var(--ink);font-weight:500}
+.card.back{background:var(--accent-soft)}
+.card:active{transform:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:60px;color:var(--muted);font-size:13.5px}
+@media (max-width:860px){.layout{display:block}nav{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 80px}#toc{display:flex;flex-wrap:wrap;gap:4px}#toc a{border:1px solid var(--line);font-size:13px;padding:4px 8px}h1{font-size:31px}.weights div{grid-template-columns:130px 1fr 30px}}
+@media print{nav,button{display:none}main{max-width:none}.layout{display:block}.q .why{display:block}section{padding-top:20px}}
+pre .k{color:#e8c37a}pre .o{color:#b5d98a}
+pre{white-space:pre}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+ <div class="brand">Machine Learning<br>from zero to exam</div>
+ <div class="sub">Pr. Amalou · EMSI S7</div>
+ <div class="bar"><i id="pfill"></i></div>
+ <div id="ptext"></div>
+ <label class="width">Page width: <output id="wval"></output><input id="wrange" type="range" min="700" max="1600" step="20"></label>
+ <div id="toc"></div>
+</nav>
+<main>
+<section id="start" data-nav="Start here">
+<h1>Learn Machine Learning from zero, then beat the exam</h1>
+<p class="lead">You need no previous knowledge. Seven short lessons, then last year’s real exam fully answered.</p>
+
+<h3>What the exam looked like last year (2025-2026)</h3>
+<div class="row">
+ <div class="tile"><b>Exercise 1 · 9 pts</b>9 statements: <b style="display:inline">true or false</b>, and you correct the false ones.</div>
+ <div class="tile"><b>Exercise 2 · 7 pts</b>7 short course questions, one of them a calculation.</div>
+ <div class="tile"><b>Exercise 3 · 4 pts</b>Python code (scikit-learn) on paper: write it and explain it.</div>
+</div>
+<p>2 hours, no documents, written in French. This year’s paper may differ, so learn the ideas, not only the answers.</p>
+
+<h3>Where the 20 points came from</h3>
+<figure class="weights">
+ <div><span>Classification and its metrics</span><span><i style="width:100%"></i></span><b>5</b></div>
+ <div><span>Clustering (and KNN vs K-means)</span><span><i style="width:80%"></i></span><b>4</b></div>
+ <div><span>Preparing the data</span><span><i style="width:80%"></i></span><b>4</b></div>
+ <div><span>Hyperparameters and tuning</span><span><i style="width:60%"></i></span><b>3</b></div>
+ <div><span>Splitting the data</span><span><i style="width:40%"></i></span><b>2</b></div>
+ <div><span>Error sources and ensembles</span><span><i style="width:40%"></i></span><b>2</b></div>
+ <figcaption>My own count of the 2025-2026 paper, taking each item as 1 point. Regression got no question last year, but it is a full course chapter, so it is here, kept short.</figcaption>
+</figure>
+
+<h3>How to use this page</h3>
+<div class="steps">
+ <div class="step">Read one lesson. Answer its questions <b>before</b> looking at the answers.</div>
+ <div class="step">Next day, do the flashcards, then the next lesson.</div>
+ <div class="step">Do last year’s exam on paper. Re-read the lessons where you lost points.</div>
+ <div class="step">The night before: cheat sheet, the code in lesson 7, practice exam.</div>
+</div>
+</section>
+
+<section id="l1" data-nav="ML in 5 minutes" data-num="1" data-got>
+<div class="kicker">Lesson 1 · 6 min</div>
+<h2>Machine Learning in 5 minutes</h2>
+<div class="one">Instead of writing the rules yourself, you show the computer many examples and it finds the rules.</div>
+<p>Classic programming: you write “if the mail contains <i>win money</i>, it is spam”. Machine Learning: you give 10 000 mails already marked spam or not, and the program works out what spam looks like. The result is called a <b>model</b>.</p>
+
+<h3>The words you need</h3>
+<div class="tablewrap"><table>
+<tr><th>Age</th><th>Salary</th><th>City</th><th>Buys? (target)</th></tr>
+<tr><td>25</td><td>3000</td><td>Rabat</td><td>no</td></tr>
+<tr><td>41</td><td>9000</td><td>Fès</td><td>yes</td></tr>
+</table></div>
+<ul>
+<li>A <b>row</b> is one example (an observation).</li>
+<li><b>X</b>, the inputs (<span class="fr">variables explicatives</span>, features): Age, Salary, City.</li>
+<li><b>y</b>, what you want to predict (<span class="fr">variable cible</span>, target): Buys?</li>
+<li><b>Training</b> (<span class="fr">entraînement</span>): the model learns from the examples. <b>Prediction</b>: it answers for a new row.</li>
+</ul>
+
+<h3>The three tasks of this course</h3>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="Machine learning splits into supervised (regression, classification) and unsupervised (clustering)">
+ <rect class="bn" x="280" y="10" width="200" height="46" rx="10"/><text class="h" x="380" y="38" text-anchor="middle">Machine Learning</text>
+ <path class="ln" d="M380 56V78H250V100 M380 78H630V100"/>
+ <rect class="bm" x="60" y="100" width="380" height="50" rx="10"/><text class="h" x="250" y="122" text-anchor="middle">Supervised (supervisé)</text><text class="s" x="250" y="141" text-anchor="middle">the answers y are given</text>
+ <rect class="bp" x="510" y="100" width="240" height="50" rx="10"/><text class="h" x="630" y="122" text-anchor="middle">Unsupervised</text><text class="s" x="630" y="141" text-anchor="middle">no y at all</text>
+ <path class="ln" d="M250 150V170H125V190 M250 170H375V190 M630 150V190"/>
+ <rect class="bf" x="10" y="190" width="230" height="70" rx="10"/><text class="h" x="125" y="220" text-anchor="middle">Regression</text><text class="s" x="125" y="242" text-anchor="middle">y is a number: a price</text>
+ <rect class="bf" x="260" y="190" width="230" height="70" rx="10"/><text class="h" x="375" y="220" text-anchor="middle">Classification</text><text class="s" x="375" y="242" text-anchor="middle">y is a category: spam</text>
+ <rect class="ba" x="510" y="190" width="240" height="70" rx="10"/><text class="h" x="630" y="220" text-anchor="middle">Clustering</text><text class="s" x="630" y="242" text-anchor="middle">make groups (regroupement)</text>
+</svg>
+<figcaption>First question to ask: do I have the answers, and are they numbers or categories?</figcaption>
+</figure>
+<p>Unsupervised learning also covers dimension reduction (fewer columns) and association rules (things that go together).</p>
+<div class="tablewrap"><table>
+<tr><th>Task</th><th>How you score it (lessons 2 to 4)</th></tr>
+<tr><td>Regression</td><td>MAE, MSE, RMSE, R²</td></tr>
+<tr><td>Classification</td><td>Confusion matrix, accuracy, precision, recall, F1</td></tr>
+<tr><td>Clustering</td><td>Inertia, silhouette, Davies-Bouldin, Dunn</td></tr>
+</table></div>
+
+<h3>Parameters vs hyperparameters</h3>
+<p>Think of baking. The <b>oven temperature</b> is what you choose before starting. How the cake browns is what happens during cooking.</p>
+<div class="row">
+ <div class="tile m"><b>Parameters</b><span class="fr">Paramètres</span>: learned <em>by the model</em> during training (the weights of a line).</div>
+ <div class="tile f"><b>Hyperparameters</b><span class="fr">Hyperparamètres</span>: chosen <em>by you</em> before training (K in KNN, depth of a tree).</div>
+</div>
+<p>Course words you may meet: a <b>datum</b> (<span class="fr">donnée</span>) is a raw value such as “23°C”; <b>information</b> is that value in context. <b>Structured</b> data fits a table; images, audio and free text are <b>unstructured</b>. The <b>Turing test</b> (1950) asks whether a machine can converse like a human.</p>
+<div data-check="l1"></div>
+</section>
+
+<section id="l2" data-nav="Regression" data-num="2" data-got>
+<div class="kicker">Lesson 2 · 12 min · no question last year</div>
+<h2>Regression: predicting a number</h2>
+<div class="one">Regression draws the line (or curve) that passes as close as possible to the points, then reads the answer on it.</div>
+<div class="tablewrap"><table>
+<tr><th>Kind</th><th>Equation</th><th>Meaning</th></tr>
+<tr><td><b>Simple</b></td><td>y = a·x + b</td><td>One input. <b>a</b> = slope (<span class="fr">pente</span>), <b>b</b> = value when x = 0.</td></tr>
+<tr><td><b>Multiple</b></td><td>y = b0 + b1·x1 + b2·x2 + …</td><td>Several inputs (surface and rooms → price).</td></tr>
+<tr><td><b>Polynomial</b></td><td>y = b0 + b1·x + b2·x² + …</td><td>A curve. You add x², x³… as new columns.</td></tr>
+</table></div>
+
+<h3>Least squares (moindres carrés), by hand</h3>
+<p>The best line makes the sum of the <b>squared errors</b> smallest. An error is real minus predicted, y − ŷ.</p>
+<div class="note">a = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)²  (covariance ÷ variance), then b = ȳ − a·x̄.</div>
+<p>Data: x = 1, 2, 3, 4 and y = 3, 5, 4, 8. Averages: x̄ = 2.5, ȳ = 5.</p>
+<div class="tablewrap"><table>
+<tr><th>x</th><th>y</th><th>x − x̄</th><th>y − ȳ</th><th>product</th><th>ŷ = 1.4x + 1.5</th><th>error y − ŷ</th></tr>
+<tr><td>1</td><td>3</td><td>−1.5</td><td>−2</td><td>3</td><td>2.9</td><td>0.1</td></tr>
+<tr><td>2</td><td>5</td><td>−0.5</td><td>0</td><td>0</td><td>4.3</td><td>0.7</td></tr>
+<tr><td>3</td><td>4</td><td>0.5</td><td>−1</td><td>−0.5</td><td>5.7</td><td>−1.7</td></tr>
+<tr><td>4</td><td>8</td><td>1.5</td><td>3</td><td>4.5</td><td>7.1</td><td>0.9</td></tr>
+</table></div>
+<p>Sum of products = 7, sum of (x − x̄)² = 5, so <b>a = 1.4</b> and <b>b = 5 − 1.4 × 2.5 = 1.5</b>.</p>
+
+<h3>Scoring the line</h3>
+<div class="tablewrap"><table>
+<tr><th>Metric</th><th>In words</th><th>On the example</th></tr>
+<tr><td><b>MAE</b></td><td>Average size of the error. Same unit as y.</td><td>(0.1+0.7+1.7+0.9) ÷ 4 = 0.85</td></tr>
+<tr><td><b>MSE</b></td><td>Average of squared errors. Big errors cost a lot.</td><td>(0.01+0.49+2.89+0.81) ÷ 4 = 1.05</td></tr>
+<tr><td><b>RMSE</b></td><td>√MSE. Back to the unit of y.</td><td>√1.05 ≈ 1.02</td></tr>
+<tr><td><b>R²</b></td><td>1 − RSS ÷ TSS. 1 = perfect, 0 = no better than the average, negative = worse.</td><td>1 − 4.2 ÷ 14 = 0.70</td></tr>
+</table></div>
+<p>RSS = sum of squared errors (4.2). TSS = sum of (y − ȳ)² = 4 + 0 + 1 + 9 = 14.</p>
+
+<h3>Too simple or too complex</h3>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="Underfitting, good fit and overfitting">
+ <rect class="bn" x="10" y="10" width="236" height="190" rx="10"/><rect class="ba" x="262" y="10" width="236" height="190" rx="10"/><rect class="bn" x="514" y="10" width="236" height="190" rx="10"/>
+ <g style="fill:var(--mem)"><circle cx="35" cy="170" r="5"/><circle cx="70" cy="115" r="5"/><circle cx="105" cy="80" r="5"/><circle cx="140" cy="60" r="5"/><circle cx="175" cy="78" r="5"/><circle cx="215" cy="120" r="5"/>
+ <circle cx="287" cy="170" r="5"/><circle cx="322" cy="115" r="5"/><circle cx="357" cy="80" r="5"/><circle cx="392" cy="60" r="5"/><circle cx="427" cy="78" r="5"/><circle cx="467" cy="120" r="5"/>
+ <circle cx="539" cy="170" r="5"/><circle cx="574" cy="115" r="5"/><circle cx="609" cy="80" r="5"/><circle cx="644" cy="60" r="5"/><circle cx="679" cy="78" r="5"/><circle cx="719" cy="120" r="5"/></g>
+ <line class="ln" x1="28" y1="130" x2="228" y2="85"/>
+ <path class="ln" d="M285 172 Q330 70 392 62 Q445 62 470 124"/>
+ <path class="ln" d="M539 170 C550 60 560 190 574 115 S595 40 609 80 S630 130 644 60 S662 20 679 78 S700 190 719 120"/>
+ <text class="h" x="128" y="224" text-anchor="middle">Underfitting</text><text class="s" x="128" y="243" text-anchor="middle">degree too low</text>
+ <text class="h" x="380" y="224" text-anchor="middle">Good fit</text><text class="s" x="380" y="243" text-anchor="middle">follows the trend</text>
+ <text class="h" x="632" y="224" text-anchor="middle">Overfitting</text><text class="s" x="632" y="243" text-anchor="middle">learns the noise</text>
+</svg>
+</figure>
+<p>Real results from your TP1 (speed as a function of time):</p>
+<div class="tablewrap"><table>
+<tr><th>Degree</th><th>R² train</th><th>R² test</th><th>Verdict</th></tr>
+<tr><td>1</td><td>0.213</td><td>0.343</td><td>underfitting (bad on both)</td></tr>
+<tr><td>2</td><td>0.953</td><td>0.952</td><td>best</td></tr>
+<tr><td>8</td><td>0.958</td><td>0.940</td><td>starts to overfit (train up, test down)</td></tr>
+</table></div>
+<div class="note trap"><strong class="t">Trap</strong>A higher degree always helps the training score, never necessarily the test score. Judge on data the model has not seen.</div>
+<pre><code>from sklearn.linear_model import LinearRegression
+model = LinearRegression().fit(X_train, y_train)
+y_pred = model.predict(X_test)
+<span class="c"># polynomial: PolynomialFeatures(degree=2), then the same LinearRegression</span></code></pre>
+<div data-check="l2"></div>
+</section>
+
+<section id="l3" data-nav="Classification" data-num="3" data-got>
+<div class="kicker">Lesson 3 · 20 min · 5 points last year</div>
+<h2>Classification: predicting a category</h2>
+<div class="one">The model puts each new example in a class: spam or not, cat, dog or horse.</div>
+<p><b>Binary</b> (<span class="fr">binaire</span>) = 2 classes. <b>Multi-class</b> = 3 or more, one answer per example.</p>
+
+<h3>1. Logistic regression (régression logistique)</h3>
+<p>Despite its name it classifies. It computes a score z (like a regression), then squeezes it between 0 and 1 with the <b>sigmoid</b>, σ(z) = 1 ÷ (1 + e^−z). The result is a probability.</p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="The sigmoid curve turns any score into a probability">
+ <line class="ln" x1="80" y1="200" x2="720" y2="200"/><line class="ln" x1="400" y1="20" x2="400" y2="200"/>
+ <line x1="80" y1="110" x2="720" y2="110" style="stroke:var(--line);stroke-dasharray:5 5"/>
+ <path d="M80 198 C300 196 340 180 400 110 S500 24 720 22" style="fill:none;stroke:var(--accent);stroke-width:3"/>
+ <text class="s" x="62" y="205" text-anchor="end">0</text><text class="s" x="62" y="115" text-anchor="end">0.5</text><text class="s" x="62" y="27" text-anchor="end">1</text>
+ <text class="h" x="150" y="80">predict class 0</text><text class="h" x="540" y="80">predict class 1</text>
+ <text class="s" x="80" y="228">very negative z</text><text class="s" x="400" y="228" text-anchor="middle">z = 0</text><text class="s" x="720" y="228" text-anchor="end">very positive z</text>
+</svg>
+<figcaption>Example: z = 2 gives σ ≈ 0.88, so class 1. z = 0 gives exactly 0.5. The 0.5 threshold can be lowered (rare disease: better a false alarm than a miss).</figcaption>
+</figure>
+<p>For <b>3 classes or more</b> it is extended in two ways:</p>
+<div class="row">
+ <div class="tile"><b>One-vs-Rest (OvR)</b>One binary model per class: “cat or not?”, “dog or not?”. Keep the most confident.</div>
+ <div class="tile"><b>Softmax (multinomial)</b>One score per class, turned into probabilities that add up to 1. Scores 2, 1, 0.5 give 0.63, 0.23, 0.14.</div>
+</div>
+<div class="note trap"><strong class="t">Exam trap</strong>“Logistic regression is only for binary classification” is <b>false</b>. It was born binary, and OvR or softmax extend it. SVM is the same story (One-vs-One or OvR).</div>
+
+<h3>2. Decision tree (arbre de décision)</h3>
+<p>A series of yes/no questions, like a game of Guess Who. At each node the tree picks the question that makes the groups the <b>purest</b> (one class only). Purity is measured with <b>Gini</b> or <b>entropy</b>.</p>
+<figure>
+<svg viewBox="0 0 760 240" role="img" aria-label="A small decision tree">
+ <rect class="bm" x="280" y="10" width="200" height="46" rx="10"/><text class="h" x="380" y="38" text-anchor="middle">Temperature &gt; 38?</text>
+ <path class="ln" d="M330 56L190 100 M430 56L570 100"/>
+ <text class="s" x="240" y="70" text-anchor="end">no</text><text class="s" x="520" y="70">yes</text>
+ <rect class="ba" x="90" y="100" width="200" height="46" rx="10"/><text class="h" x="190" y="128" text-anchor="middle">Healthy</text>
+ <rect class="bm" x="470" y="100" width="200" height="46" rx="10"/><text class="h" x="570" y="128" text-anchor="middle">Pulse &gt; 100?</text>
+ <path class="ln" d="M530 146L450 186 M610 146L680 186"/>
+ <text class="s" x="476" y="162" text-anchor="end">no</text><text class="s" x="660" y="162">yes</text>
+ <rect class="ba" x="370" y="186" width="160" height="44" rx="10"/><text class="h" x="450" y="213" text-anchor="middle">Healthy</text>
+ <rect class="bf" x="600" y="186" width="150" height="44" rx="10"/><text class="h" x="675" y="213" text-anchor="middle">Sick</text>
+</svg>
+<figcaption>Root → nodes (questions) → leaves (answers). It stops when a leaf is pure, at <code>max_depth</code>, or when a leaf would have fewer than <code>min_samples_leaf</code> examples.</figcaption>
+</figure>
+<p>A very deep tree memorises the training data (overfitting). Trees need <b>no scaling</b>.</p>
+
+<h3>3. KNN: K nearest neighbours (plus proches voisins)</h3>
+<p>“Tell me who your neighbours are.” To classify a new point: measure its distance to every training point, keep the <b>K closest</b>, take the <b>majority vote</b>.</p>
+<p>K = 5 and the neighbours are banana, banana, apple, banana, orange → <b>banana</b> (3 votes out of 5).</p>
+<p>Distance (Euclidean): from (1, 2) to (4, 6) it is √(3² + 4²) = 5. Because it uses distances, KNN <b>needs scaled data</b>. K too small follows the noise; K too large blurs the classes.</p>
+
+<h3>Scoring a classifier: the confusion matrix</h3>
+<p>A table that crosses <b>real</b> classes with <b>predicted</b> ones (<span class="fr">matrice de confusion</span>). Example: 100 patients, “sick” is the positive class.</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>Predicted sick</th><th>Predicted healthy</th></tr>
+<tr><th>Really sick</th><td><b>TP = 8</b> (found)</td><td><b>FN = 2</b> (missed)</td></tr>
+<tr><th>Really healthy</th><td><b>FP = 4</b> (false alarm)</td><td><b>TN = 86</b> (correctly cleared)</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th>Metric</th><th>Question it answers</th><th>Example</th></tr>
+<tr><td><b>Accuracy</b> (<span class="fr">exactitude</span>)</td><td>What share of all answers is right? (TP+TN) ÷ all</td><td>94 ÷ 100 = 0.94</td></tr>
+<tr><td><b>Precision</b> (<span class="fr">précision</span>)</td><td>When I say sick, am I right? TP ÷ (TP+FP)</td><td>8 ÷ 12 ≈ 0.67</td></tr>
+<tr><td><b>Recall</b> (<span class="fr">rappel</span>)</td><td>Of the sick, how many did I find? TP ÷ (TP+FN)</td><td>8 ÷ 10 = 0.80</td></tr>
+<tr><td><b>F1-score</b></td><td>Balance of the two: 2 × P × R ÷ (P + R)</td><td>16 ÷ 22 ≈ 0.73</td></tr>
+</table></div>
+<div class="note trap"><strong class="t">Two traps in the course slides</strong>The classification slides write F1 <b>without the 2</b>: the correct formula has it. The model-selection slides call “% of correct predictions” <i>Précision</i>: that is really <b>accuracy</b>.</div>
+<div class="note memo"><strong class="t">Unbalanced classes</strong>If 98 % of payments are honest, a model that always says “honest” has 98 % accuracy and finds no fraud. Look at recall and F1.</div>
+<h3>Three or more classes</h3>
+<p>Accuracy = sum of the <b>diagonal</b> ÷ total. For one class: precision divides the diagonal cell by its <b>column</b>, recall by its <b>row</b> (when rows are the real classes).</p>
+<pre><code>from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+model = KNeighborsClassifier(n_neighbors=5).fit(X_train_sc, y_train)
+y_pred = model.predict(X_test_sc)
+print(confusion_matrix(y_test, y_pred))
+print(classification_report(y_test, y_pred))</code></pre>
+<div data-check="l3"></div>
+</section>
+
+<section id="l4" data-nav="Clustering" data-num="4" data-got>
+<div class="kicker">Lesson 4 · 12 min · 4 points last year</div>
+<h2>Clustering: making groups</h2>
+<div class="one">No answers are given: the algorithm puts similar points together and different points apart.</div>
+<p>Like sorting a pile of laundry nobody labelled. A good clustering (<span class="fr">regroupement</span>) has <b>high similarity inside</b> a group (<span class="fr">intra-classe</span>) and <b>low similarity between</b> groups (<span class="fr">inter-classe</span>). Used for customer segments, image colour compression, patient groups.</p>
+
+<h3>K-means</h3>
+<div class="steps">
+ <div class="step m">Choose <b>K</b> and place K centres.</div>
+ <div class="step m">Give each point to the <b>nearest centre</b>.</div>
+ <div class="step m">Move each centre to the <b>average</b> of its points.</div>
+ <div class="step m">Repeat the two last steps until nothing changes (or a maximum number of rounds).</div>
+</div>
+<p>Tiny example, K = 2, points 1, 2, 3, 10, 11, 12, starting centres 1 and 2:</p>
+<div class="tablewrap"><table>
+<tr><th>Round</th><th>Group A</th><th>Group B</th><th>New centres</th></tr>
+<tr><td>1</td><td>1</td><td>2, 3, 10, 11, 12</td><td>1 and 7.6</td></tr>
+<tr><td>2</td><td>1, 2, 3</td><td>10, 11, 12</td><td>2 and 11</td></tr>
+<tr><td>3</td><td>1, 2, 3</td><td>10, 11, 12</td><td>no change: stop</td></tr>
+</table></div>
+
+<h3>Hierarchical clustering (hiérarchique)</h3>
+<p><b>Agglomerative</b> (bottom-up): every point starts alone, merge the two closest groups, repeat until one remains. <b>Divisive</b> (top-down) does the reverse. The history of merges is a tree, the <b>dendrogram</b>. Cut it where you like: you do <b>not</b> choose K in advance.</p>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="A dendrogram cut by a horizontal line gives two clusters">
+ <path class="ln" d="M120 220V180H220V220 M170 180V120H320V220 M480 220V160H580V220 M245 120V40H530V160"/>
+ <line x1="60" y1="80" x2="640" y2="80" style="stroke:var(--bad);stroke-width:2;stroke-dasharray:7 5"/>
+ <text x="652" y="85">cut here</text>
+ <g text-anchor="middle"><text class="h" x="120" y="242">A</text><text class="h" x="220" y="242">B</text><text class="h" x="320" y="242">C</text><text class="h" x="480" y="242">D</text><text class="h" x="580" y="242">E</text>
+ <text class="s" x="220" y="262">cluster 1</text><text class="s" x="530" y="262">cluster 2</text></g>
+</svg>
+<figcaption>Read from the bottom: A and B merge first (closest), then C joins, D and E merge, and everything joins at the top. The cut crosses two vertical lines, so 2 clusters.</figcaption>
+</figure>
+<p>The <b>linkage</b> (<span class="fr">méthode de liaison</span>) says how far apart two groups are. With A = {1, 2} and B = {5, 9}:</p>
+<div class="tablewrap"><table>
+<tr><th>Linkage</th><th>Distance used</th><th>Example</th><th>Effect</th></tr>
+<tr><td><b>Single</b></td><td>closest pair</td><td>5 − 2 = 3</td><td>long chains</td></tr>
+<tr><td><b>Complete</b></td><td>farthest pair</td><td>9 − 1 = 8</td><td>compact round groups</td></tr>
+<tr><td><b>Average</b></td><td>mean of all pairs</td><td>(4+8+3+7) ÷ 4 = 5.5</td><td>in between</td></tr>
+<tr><td><b>Centroid</b></td><td>between the two centres</td><td>7 − 1.5 = 5.5</td><td>can cause inversions in the tree</td></tr>
+</table></div>
+
+<h3>Is the clustering good?</h3>
+<p>There are no true labels, so <b>no accuracy</b>. Use internal metrics:</p>
+<div class="tablewrap"><table>
+<tr><th>Metric</th><th>Measures</th><th>Better when</th></tr>
+<tr><td>Inertia</td><td>squared distances of points to their centre</td><td>smaller</td></tr>
+<tr><td>Silhouette (−1 to 1)</td><td>close to own group, far from the others</td><td>near 1</td></tr>
+<tr><td>Davies-Bouldin</td><td>how much groups resemble each other</td><td>smaller</td></tr>
+<tr><td>Dunn</td><td>smallest gap between groups ÷ widest group</td><td>larger</td></tr>
+<tr><td>Calinski-Harabasz (your TP)</td><td>spread between groups ÷ spread inside</td><td>larger</td></tr>
+</table></div>
+<p>Silhouette of one point: a = mean distance to its own group, b = to the nearest other group, s = (b − a) ÷ max(a, b). With a = 2 and b = 8, s = 0.75. A negative value means the point is probably in the wrong group.</p>
+<p><b>Choosing K:</b> inertia always falls when K grows, so plot it and pick the <b>elbow</b>, where the fall slows down.</p>
+<div class="note trap"><strong class="t">The exam favourite: two different K</strong><b>KNN</b> is supervised: K = number of neighbours that vote. <b>K-means</b> is unsupervised: K = number of groups to create.</div>
+<pre><code>from sklearn.cluster import KMeans, AgglomerativeClustering
+from sklearn.metrics import silhouette_score
+
+km = KMeans(n_clusters=3, random_state=42)
+labels = km.fit_predict(X_scaled)
+centres = km.cluster_centers_
+print(km.inertia_, silhouette_score(X_scaled, labels))
+h = AgglomerativeClustering(n_clusters=4, linkage="ward").fit_predict(X_scaled)</code></pre>
+<p>Ward (used in your TP) merges the two groups that increase the spread inside clusters the least.</p>
+<div data-check="l4"></div>
+</section>
+
+<section id="l5" data-nav="Preparing the data" data-num="5" data-got>
+<div class="kicker">Lesson 5 · 20 min · 4 points last year</div>
+<h2>Preparing the data</h2>
+<div class="one">Clean the holes and the strange values, turn words into numbers, put all columns on a comparable scale.</div>
+<p>The course lists 5 stages: <b>cleaning</b> (nettoyage), <b>feature selection</b>, <b>transformation</b>, <b>feature engineering</b> (build new columns), <b>dimension reduction</b>. Cleaning also means removing duplicate or irrelevant rows, useless or redundant columns, and fixing wrong types.</p>
+
+<h3>Missing values (données manquantes)</h3>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Why it is missing</th><th>Example</th></tr>
+<tr><td><b>MCAR</b></td><td>pure chance</td><td>a random transmission error</td></tr>
+<tr><td><b>MAR</b></td><td>linked to <i>another</i> column</td><td>income missing more often for some education levels</td></tr>
+<tr><td><b>MNAR</b></td><td>linked to the <i>missing value itself</i></td><td>rich people hide their income</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th>Situation</th><th>What the course recommends</th></tr>
+<tr><td>Very few rows affected (&lt; 5 %)</td><td>delete the rows, or fill with mean or median</td></tr>
+<tr><td>Many holes (&gt; 30 %)</td><td>KNN or regression imputation</td></tr>
+<tr><td>Column mostly empty (&gt; 50 %)</td><td>delete the column</td></tr>
+<tr><td>Text column</td><td>most frequent value (mode) or “Unknown”</td></tr>
+</table></div>
+<p><b>Imputation</b> = filling a hole with an estimate. Mean if the values are symmetric, median if skewed. <b>KNN imputation</b> copies the average of the most similar rows. On a <b>small or medium</b> dataset, impute rather than delete: every row counts.</p>
+
+<h3>Outliers (valeurs aberrantes)</h3>
+<p>A value far from the rest: an error (age = 2000) or a real rare case (a very high salary).</p>
+<div class="row">
+ <div class="tile m"><b>Z-score (bell-shaped data)</b>z = (x − mean) ÷ standard deviation. Outlier if |z| &gt; 3; check if between 2 and 3. Mean 50, std 10, x = 85 gives z = 3.5.</div>
+ <div class="tile f"><b>IQR (skewed data)</b>IQR = Q3 − Q1. Outside Q1 − 1.5·IQR … Q3 + 1.5·IQR. Q1 = 2500, Q3 = 4500 gives limits −500 and 7500.</div>
+</div>
+<p>Look at a plot first. Then: correct, delete (clear errors only), take the log or square root, <b>cap</b> at the limit (<span class="fr">winsorisation</span>), or leave it for a tree. For many columns at once: scatter plot, Isolation Forest, KNN, LOF.</p>
+
+<h3>Scaling (mise à l’échelle)</h3>
+<p>Salary (thousands) would crush age (tens) in any distance. Same three ages, 20, 30, 40, in four ways:</p>
+<div class="tablewrap"><table>
+<tr><th>Scaler</th><th>Formula</th><th>20, 30, 40 become</th><th>Note</th></tr>
+<tr><td><b>StandardScaler</b> (<span class="fr">standardisation</span>)</td><td>(x − mean) ÷ std</td><td>−1.22, 0, 1.22</td><td><b>mean 0, std 1</b></td></tr>
+<tr><td><b>MinMaxScaler</b> (<span class="fr">normalisation</span>)</td><td>(x − min) ÷ (max − min)</td><td>0, 0.5, 1</td><td>range [0, 1], hurt by outliers</td></tr>
+<tr><td><b>MaxAbsScaler</b></td><td>x ÷ |max|</td><td>0.5, 0.75, 1</td><td>range [−1, 1], zeros stay zeros</td></tr>
+<tr><td><b>RobustScaler</b></td><td>(x − median) ÷ IQR</td><td>−1, 0, 1</td><td>resists outliers</td></tr>
+</table></div>
+<p>The course advice: standardise for linear and logistic regression, SVM, PCA; normalise for KNN, K-means and neural networks. In practice both work for distance models; what matters is to scale. Trees do not need it.</p>
+<div class="note"><b>A slide number to watch:</b> for salaries 2000 to 10000 the slides print −1.26 … 1.26. scikit-learn gives −1.41, −0.71, 0, 0.71, 1.41 (it divides by n, the slide by n − 1).</div>
+
+<h3>Turning words into numbers (encodage)</h3>
+<div class="tablewrap"><table>
+<tr><th>Encoder</th><th>Use it for</th><th>Result</th></tr>
+<tr><td><b>OneHotEncoder</b></td><td>inputs with no order (city, colour)</td><td>one 0/1 column per value</td></tr>
+<tr><td><b>OrdinalEncoder</b></td><td>inputs with an order (small &lt; medium &lt; large)</td><td>0, 1, 2 in the order you give</td></tr>
+<tr><td><b>LabelEncoder</b></td><td>the target y</td><td>0 … K−1 in <b>alphabetical</b> order</td></tr>
+</table></div>
+<p><code>LabelEncoder</code> on chat, chien, chat, oiseau gives 0, 1, 0, 2.</p>
+<div class="note trap"><strong class="t">Trap in the slides</strong>They say LabelEncoder keeps the order of High School, Bachelor’s, Master’s, PhD. It does not: alphabetically Bachelor’s = 0, High School = 1. Use OrdinalEncoder with <code>categories=[[...]]</code>.</div>
+<div data-check="l5"></div>
+</section>
+
+<section id="l6" data-nav="Split, validate, tune" data-num="6" data-got>
+<div class="kicker">Lesson 6 · 15 min · 5 points last year</div>
+<h2>Splitting, validating and tuning</h2>
+<div class="one">Never grade a student on the exercises he practised: keep data aside that the model has never seen.</div>
+
+<h3>Three sets</h3>
+<div class="row">
+ <div class="tile m"><b>Train (entraînement)</b>The homework. The model learns its <em>parameters</em>.</div>
+ <div class="tile f"><b>Validation</b>The mock exam. You choose the <em>hyperparameters</em>.</div>
+ <div class="tile p"><b>Test</b>The real exam. Used once, at the very end.</div>
+</div>
+<p>Typical cuts: 80/20 (medium dataset), 70/15/15 (large), cross-validation (small).</p>
+<div class="tablewrap"><table>
+<tr><th>Option of <code>train_test_split</code></th><th>What it does</th></tr>
+<tr><td><code>test_size=0.3</code></td><td>30 % of the rows go to the test set</td></tr>
+<tr><td><code>stratify=y</code></td><td>same class proportions in both parts</td></tr>
+<tr><td><code>random_state=42</code></td><td>same random split every run (reproducible)</td></tr>
+</table></div>
+<div class="note trap"><strong class="t">Data leakage (fuite de données)</strong>Split <b>first</b>. The scaler (and the imputer) learns on train only: <code>fit_transform</code> on train, <code>transform</code> on validation and test. Otherwise the test leaks into training and the score lies.</div>
+
+<h3>Cross-validation (validation croisée)</h3>
+<p>One split can be lucky. K-fold cuts the data into K parts, trains K times, each time testing on a different part, then <b>averages</b>.</p>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="Five-fold cross-validation">
+ <g class="bn"><rect x="110" y="20" width="620" height="34" rx="6"/><rect x="110" y="64" width="620" height="34" rx="6"/><rect x="110" y="108" width="620" height="34" rx="6"/><rect x="110" y="152" width="620" height="34" rx="6"/><rect x="110" y="196" width="620" height="34" rx="6"/></g>
+ <g class="ba"><rect x="110" y="20" width="124" height="34" rx="6"/><rect x="234" y="64" width="124" height="34" rx="6"/><rect x="358" y="108" width="124" height="34" rx="6"/><rect x="482" y="152" width="124" height="34" rx="6"/><rect x="606" y="196" width="124" height="34" rx="6"/></g>
+ <text class="s" x="96" y="42" text-anchor="end">round 1</text><text class="s" x="96" y="86" text-anchor="end">round 2</text><text class="s" x="96" y="130" text-anchor="end">round 3</text><text class="s" x="96" y="174" text-anchor="end">round 4</text><text class="s" x="96" y="218" text-anchor="end">round 5</text>
+ <g text-anchor="middle"><text x="172" y="42">test</text><text x="296" y="86">test</text><text x="420" y="130">test</text><text x="544" y="174">test</text><text x="668" y="218">test</text></g>
+ <text class="s" x="420" y="256" text-anchor="middle">white = training parts · final score = average of the 5</text>
+</svg>
+</figure>
+<div class="tablewrap"><table>
+<tr><th>Method</th><th>Idea</th><th>When</th></tr>
+<tr><td>Split sample</td><td>one train/test cut</td><td>quick, lots of data</td></tr>
+<tr><td><b>K-Fold</b></td><td>as above</td><td>the default for regression</td></tr>
+<tr><td><b>Stratified K-Fold</b></td><td>each part keeps the class proportions</td><td>classification</td></tr>
+<tr><td>Leave-One-Out</td><td>test on 1 row, n times</td><td>tiny datasets (100 rows = 100 trainings)</td></tr>
+<tr><td>Leave-P-Out</td><td>every possible test set of p rows</td><td>explodes: 10 rows, p = 2 gives 45</td></tr>
+</table></div>
+<p>Cross-validation has 3 goals: estimate generalisation, tune hyperparameters, compare models. Deep learning usually uses a train/validation/test split, because training many times is too expensive.</p>
+
+<h3>Choosing a model</h3>
+<div class="steps">
+ <div class="step">Define the problem (regression, classification, clustering)</div>
+ <div class="step">Pick candidates (data size and type: images → CNN, time series → LSTM or ARIMA, tables → XGBoost)</div>
+ <div class="step">Choose the metrics</div>
+ <div class="step">Train, evaluate, compare</div>
+</div>
+
+<h3>Tuning the hyperparameters</h3>
+<div class="tablewrap"><table>
+<tr><th>Method</th><th>How</th><th>Good / bad</th></tr>
+<tr><td><b>Grid search</b> (<code>GridSearchCV</code>)</td><td>tries <b>every</b> combination, scored by cross-validation</td><td>complete but slow</td></tr>
+<tr><td><b>Random search</b> (<code>RandomizedSearchCV</code>)</td><td>tries <code>n_iter</code> random combinations</td><td>fast, big spaces; may miss the best</td></tr>
+<tr><td><b>Bayesian optimisation</b></td><td>learns from past tries where to try next</td><td>few tries, for expensive models; more complex</td></tr>
+</table></div>
+<p><b>Count the trainings:</b> 2 criteria × 4 depths × 3 leaf sizes = 24 combinations. With <code>cv=5</code> that is <b>120</b> trainings (plus one final refit of the best).</p>
+<div data-check="l6"></div>
+</section>
+
+<section id="l7" data-nav="Errors, ensembles, code" data-num="7" data-got>
+<div class="kicker">Lesson 7 · 15 min · 2 points + the code exercise</div>
+<h2>Why models err, ensembles, and the code to know</h2>
+<div class="one">Total error = bias + variance + noise you can never remove.</div>
+<p>Archery: arrows all grouped but far from the centre = <b>bias</b>. Arrows scattered everywhere = <b>variance</b>. The wind that nobody controls = <b>irreducible error</b>.</p>
+<div class="tablewrap"><table>
+<tr><th>Source</th><th>Meaning</th><th>Underfitting</th><th>Overfitting</th></tr>
+<tr><td><b>Bias</b> (<span class="fr">biais</span>)</td><td>model too simple</td><td><b>high</b></td><td>low</td></tr>
+<tr><td><b>Variance</b></td><td>changes a lot if the training data changes</td><td>low</td><td><b>high</b></td></tr>
+<tr><td><b>Irreducible</b> (<span class="fr">bruit</span>)</td><td>randomness in the data</td><td>unchanged</td><td>unchanged</td></tr>
+</table></div>
+<figure>
+<svg viewBox="0 0 760 290" role="img" aria-label="Bias falls and variance rises as the model gets more complex">
+ <line class="ln" x1="60" y1="230" x2="720" y2="230"/><line class="ln" x1="60" y1="20" x2="60" y2="230"/>
+ <path d="M80 40 C180 170 320 208 640 214" style="fill:none;stroke:var(--mem);stroke-width:3"/>
+ <path d="M80 214 C380 210 540 170 640 40" style="fill:none;stroke:var(--proc);stroke-width:3"/>
+ <path d="M80 26 C200 150 270 152 360 150 S540 130 640 26" style="fill:none;stroke:var(--bad);stroke-width:3"/>
+ <text x="652" y="44" style="fill:var(--proc)">variance</text><text x="652" y="212" style="fill:var(--mem)">bias²</text>
+ <text x="360" y="128" text-anchor="middle" style="fill:var(--bad)">total error</text>
+ <text class="s" x="80" y="256">simple model (underfitting)</text><text class="s" x="720" y="256" text-anchor="end">complex model (overfitting)</text>
+ <text class="s" x="390" y="282" text-anchor="middle">best complexity = lowest point of the total error</text>
+</svg>
+</figure>
+
+<h3>Ensemble methods (méthodes ensemblistes)</h3>
+<p>Ask a crowd instead of one person: many models are combined. These two are not in the slides of the course folder, yet the exam asked about bagging.</p>
+<div class="row">
+ <div class="tile m"><b>Bagging</b>Many models trained <em>in parallel</em>, each on a random sample drawn with replacement; vote or average. Lowers <em>variance</em>. Example: <b style="display:inline">Random Forest</b>.</div>
+ <div class="tile p"><b>Boosting</b>Models trained <em>one after another</em>, each fixing the previous errors. Lowers <em>bias</em>. Examples: AdaBoost, XGBoost, LightGBM (used in your project).</div>
+</div>
+
+<h3>The code to write by hand</h3>
+<p>Exercise 3 asked for exactly this. Copy it on paper until you can write it from memory.</p>
+<pre><code>from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+<span class="c"># 70 % train, then cut the other 30 % in two: 15 % validation, 15 % test</span>
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X, y, test_size=0.30, stratify=y, random_state=42)
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp, y_temp, test_size=0.50, stratify=y_temp, random_state=42)
+
+<span class="c"># standardise: learn on train only</span>
+scaler = StandardScaler()
+X_train_sc = scaler.fit_transform(X_train)
+X_val_sc   = scaler.transform(X_val)
+X_test_sc  = scaler.transform(X_test)</code></pre>
+<pre><code>from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import GridSearchCV
+
+param_grid = {
+    'criterion': ['gini', 'entropy'],
+    'max_depth': [3, 5, 10, None],
+    'min_samples_leaf': [1, 2, 4]
+}
+grid = GridSearchCV(estimator=DecisionTreeClassifier(random_state=42),
+                    param_grid=param_grid, cv=5, scoring='accuracy')
+grid.fit(X_train, y_train)
+print(grid.best_params_, grid.best_score_)
+print(grid.score(X_test, y_test))</code></pre>
+<p>Imputing works like scaling: <code>SimpleImputer(strategy='median')</code> or <code>KNNImputer(n_neighbors=3)</code>, then <code>fit_transform</code> on train and <code>transform</code> on the rest.</p>
+<div data-check="l7"></div>
+</section>
+
+<section id="sheet" data-nav="Cheat sheet" data-num="★">
+<h2>Cheat sheet</h2>
+<p>Read this the night before.</p>
+<div class="tablewrap"><table>
+<tr><th>If the question says…</th><th>Think…</th></tr>
+<tr><td>Supervised / unsupervised</td><td>with target y / without</td></tr>
+<tr><td>Regression / classification</td><td>number / category</td></tr>
+<tr><td>Parameters / hyperparameters</td><td>learned on train / chosen before, tuned on validation or CV</td></tr>
+<tr><td>Regression metrics</td><td>MAE, MSE, RMSE = √MSE, R² = 1 − RSS/TSS</td></tr>
+<tr><td>Accuracy</td><td>diagonal ÷ total</td></tr>
+<tr><td>Precision / recall / F1</td><td>TP/(TP+FP) / TP/(TP+FN) / 2PR/(P+R)</td></tr>
+<tr><td>Logistic regression multi-class</td><td>possible: OvR or softmax</td></tr>
+<tr><td>KNN vs K-means</td><td>K neighbours who vote / K groups to create</td></tr>
+<tr><td>Clustering metrics</td><td>silhouette ↑, Dunn ↑, inertia ↓, Davies-Bouldin ↓, never accuracy</td></tr>
+<tr><td>Linkage</td><td>single = chain, complete = compact</td></tr>
+<tr><td>Missing values, small dataset</td><td>impute (KNN, mean, median), do not delete</td></tr>
+<tr><td>Outliers</td><td>Z-score |z| &gt; 3 (normal), IQR 1.5 (skewed)</td></tr>
+<tr><td>After standardisation</td><td>mean 0, standard deviation 1</td></tr>
+<tr><td>LabelEncoder</td><td>0 … K−1, alphabetical, for the target</td></tr>
+<tr><td>stratify / random_state</td><td>same class proportions / same split every time</td></tr>
+<tr><td>Leakage</td><td>split first, fit on train only</td></tr>
+<tr><td>Three error sources</td><td>bias, variance, irreducible</td></tr>
+<tr><td>Underfit / overfit</td><td>high bias / high variance</td></tr>
+<tr><td>Bagging / boosting</td><td>Random Forest, parallel / AdaBoost, XGBoost, sequential</td></tr>
+<tr><td>GridSearchCV</td><td>all combinations × cv folds</td></tr>
+</table></div>
+</section>
+
+<section id="cards" data-nav="Flashcards" data-num="★">
+<h2>Flashcards</h2>
+<p>In French, like the exam. Say the answer aloud, then click the card. Cards you miss come back.</p>
+<div id="deck"></div>
+</section>
+
+<section id="past" data-nav="Real exam 2025-2026" data-num="★">
+<h2>The real exam, 2025-2026</h2>
+<p>EMSI 4IIR, Pr. I. Amalou, 2 h, no documents, out of 20. Do it on paper first.</p>
+<div class="note">The paper has no answer key. All the answers and the split of points inside each exercise are mine, based on the course. Debatable ones are flagged: Exercise 1 items 8 and 9, and Exercise 2 question 3.</div>
+<h3>Exercice 1 (9 pts)</h3>
+<p>Pour les expressions suivantes répondre par vrai ou faux (rectifiez les expressions fausses). Tick your answer, then check the correction of the false ones.</p>
+<div data-exam="past" data-total="9"></div>
+
+<h3>Exercice 2 (7 pts)</h3>
+<div class="q"><p>1. A quoi sert le K dans KNN et K dans K-means ?</p>
+<details><summary>Correction</summary><div>KNN (supervisé) : K = nombre de plus proches voisins dont le vote majoritaire donne la classe.<br>K-means (non supervisé) : K = nombre de groupes (clusters), donc de centroïdes, à former.</div></details></div>
+<div class="q"><p>2. Calculer l’Accuracy du modèle représenté par la matrice de confusion suivante :</p>
+<div class="tablewrap"><table>
+<tr><th>Actual \ Prediction</th><th>Cat</th><th>Dog</th><th>Horse</th></tr>
+<tr><th>Cat</th><td>8</td><td>1</td><td>1</td></tr>
+<tr><th>Dog</th><td>2</td><td>10</td><td>0</td></tr>
+<tr><th>Horse</th><td>0</td><td>2</td><td>8</td></tr>
+</table></div>
+<details><summary>Correction</summary><div>Prédictions correctes (diagonale) : 8 + 10 + 8 = 26.<br>Total : 10 + 12 + 10 = 32.<br>Accuracy = 26 / 32 = <b>0,8125 = 81,25 %</b>.</div></details></div>
+<div class="q"><p>3. Quel est le meilleur traitement que vous pouvez envisager pour les données manquantes dans le cas d’une petite à moyenne dataset ?</p>
+<details><summary>Correction (debatable)</summary><div><b>L’imputation, pas la suppression</b>, car chaque ligne compte. Je répondrais : l’imputation par KNN, qui tient compte des relations entre variables et reste peu coûteuse sur un petit jeu de données ; mode pour une variable qualitative ; moyenne ou médiane si très peu de valeurs manquent.<br><i>The paper names no single method and the slides choose according to the % missing. Name a method and justify it.</i></div></details></div>
+<div class="q"><p>4. Que devient la valeur de la moyenne après standardisation des données ?</p>
+<details><summary>Correction</summary><div>La moyenne devient <b>0</b> (et l’écart-type 1), car on soustrait la moyenne puis on divise par l’écart-type.</div></details></div>
+<div class="q"><p>5. Expliquer le fonctionnement de LabelEncoder().</p>
+<details><summary>Correction</summary><div>Il remplace chaque catégorie d’une variable par un entier de 0 à K − 1, attribué selon l’ordre alphabétique. Exemple : chat, chien, oiseau → 0, 1, 2. <code>fit</code> apprend les catégories, <code>transform</code> les convertit, <code>inverse_transform</code> revient aux noms. Il est prévu pour la variable cible y : il ne respecte pas un ordre logique (Faible, Moyen, Élevé).</div></details></div>
+<div class="q"><p>6. Quelles sont les trois sources de l’erreur d’un modèle et comment l’overfitting et l’underfitting affectent ces trois parties ?</p>
+<details><summary>Correction</summary><div>Biais, variance, erreur irréductible (bruit).<br>Underfitting : biais élevé, variance faible.<br>Overfitting : biais faible, variance élevée.<br>Dans les deux cas l’erreur irréductible ne change pas.</div></details></div>
+<div class="q"><p>7. Donner un modèle ensembliste utilisant la méthode du Bagging.</p>
+<details><summary>Correction</summary><div><b>Random Forest</b> (forêt aléatoire) : plusieurs arbres de décision entraînés sur des échantillons bootstrap, puis vote majoritaire.</div></details></div>
+
+<h3>Exercice 3 (4 pts)</h3>
+<div class="q"><p>1. Ecrire le code qui permet de séparer les entrées X et la sortie y en entrainement, validation et test.</p>
+<details><summary>Correction</summary><div><pre><code>from sklearn.model_selection import train_test_split
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X, y, test_size=0.3, stratify=y, random_state=42)
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp, y_temp, test_size=0.5, stratify=y_temp, random_state=42)</code></pre>Two calls, because one call only cuts in two. Result: 70 / 15 / 15 %.</div></details></div>
+<div class="q"><p>2. Ecrire le code qui permet de standardiser ces données.</p>
+<details><summary>Correction</summary><div><pre><code>from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_val   = scaler.transform(X_val)
+X_test  = scaler.transform(X_test)</code></pre>The mark is in <code>fit_transform</code> on train only, <code>transform</code> on the two others.</div></details></div>
+<div class="q"><p>3. Expliquer l’objectif des deux propriétés : stratify et random_state dans :</p>
+<pre><code>X_train, X_test, y_train, y_test = train_test_split(x,y,test_size = 0.3,stratify = y, random_state = 42)</code></pre>
+<details><summary>Correction</summary><div><b>stratify = y</b> : conserve les mêmes proportions de classes dans le train et le test.<br><b>random_state = 42</b> : fixe la graine aléatoire, donc on obtient le même découpage à chaque exécution (reproductibilité). La valeur 42 n’a rien de spécial.</div></details></div>
+<div class="q"><p>4. Expliquer l’objectif de la méthode suivante, et proposer un param_grid, sachant que le modèle est un arbre de décision.</p>
+<pre><code>grid = GridSearchCV(estimator=model, param_grid=param_grid,cv=5, scoring='accuracy')</code></pre>
+<details><summary>Correction</summary><div>GridSearchCV cherche les meilleurs <b>hyperparamètres</b> : il teste toutes les combinaisons de <code>param_grid</code>, évalue chacune par validation croisée à 5 plis (cv=5) et garde celle dont l’accuracy moyenne est la plus haute.<pre><code>param_grid = {
+    'criterion': ['gini', 'entropy'],
+    'max_depth': [3, 5, 10, None],
+    'min_samples_split': [2, 5, 10],
+    'min_samples_leaf': [1, 2, 4]
+}</code></pre>This grid has 2 × 4 × 3 × 3 = 72 combinations, so 360 trainings.</div></details></div>
+</section>
+
+<section id="mock" data-nav="Practice exam" data-num="★">
+<h2>Practice exam (new questions)</h2>
+<p>Same format: 9 true/false, 7 course questions, 4 code questions. 2 hours, on paper.</p>
+<h3>Exercice 1 (9 pts) : vrai ou faux, rectifiez les expressions fausses</h3>
+<div data-exam="mock" data-total="9"></div>
+
+<h3>Exercice 2 (7 pts, 1 pt each)</h3>
+<div class="q"><p>1. Quelle est la différence entre apprentissage supervisé et non supervisé ? Donner un exemple de chaque.</p>
+<details><summary>Correction</summary><div>Supervisé : données avec la variable cible (ex. prédire spam / non spam). Non supervisé : pas de variable cible, on découvre la structure (ex. segmenter des clients). <i>0,5 pt par définition avec exemple.</i></div></details></div>
+<div class="q"><p>2. Un modèle donne : TP = 30, FN = 10, FP = 20, TN = 140. Calculer l’accuracy, la précision, le rappel et le F1-score.</p>
+<details><summary>Correction</summary><div>Accuracy = 170 / 200 = 0,85. Précision = 30 / 50 = 0,60. Rappel = 30 / 40 = 0,75. F1 = 2 × 0,60 × 0,75 / 1,35 ≈ 0,667. <i>0,25 pt par métrique.</i></div></details></div>
+<div class="q"><p>3. Citer les trois types de données manquantes avec un exemple chacun.</p>
+<details><summary>Correction</summary><div>MCAR : panne aléatoire d’un capteur. MAR : le revenu manque selon le niveau d’études. MNAR : les hauts revenus ne déclarent pas leur salaire. <i>1/3 pt chacun.</i></div></details></div>
+<div class="q"><p>4. Q1 = 10, Q3 = 18. Une valeur de 35 est-elle aberrante selon l’IQR ?</p>
+<details><summary>Correction</summary><div>IQR = 8. Bornes : 10 − 12 = −2 et 18 + 12 = 30. 35 &gt; 30, donc aberrante. <i>0,5 pt bornes, 0,5 pt conclusion.</i></div></details></div>
+<div class="q"><p>5. Décrire les étapes de l’algorithme K-means.</p>
+<details><summary>Correction</summary><div>Choisir K centres ; affecter chaque point au centre le plus proche ; recalculer chaque centre comme la moyenne de son groupe ; répéter jusqu’à stabilité ou nombre maximal d’itérations. <i>0,25 pt par étape.</i></div></details></div>
+<div class="q"><p>6. Comparer Grid Search et Random Search.</p>
+<details><summary>Correction</summary><div>Grid Search teste toutes les combinaisons : exhaustif mais lent. Random Search teste un nombre fixé (n_iter) de combinaisons tirées au hasard : plus rapide, adapté aux grands espaces, sans garantie de trouver l’optimum. <i>0,5 pt chacun.</i></div></details></div>
+<div class="q"><p>7. Donner la différence entre Bagging et Boosting avec un exemple de chaque.</p>
+<details><summary>Correction</summary><div>Bagging : modèles en parallèle sur des échantillons bootstrap, réduit la variance (Random Forest). Boosting : modèles en séquence, chacun corrige les erreurs précédentes, réduit le biais (AdaBoost, XGBoost). <i>0,5 pt chacun.</i></div></details></div>
+
+<h3>Exercice 3 (4 pts, 1 pt each)</h3>
+<div class="q"><p>1. Ecrire le code qui sépare X et y en 80 % entraînement et 20 % test, de façon stratifiée et reproductible.</p>
+<details><summary>Correction</summary><div><pre><code>from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42)</code></pre></div></details></div>
+<div class="q"><p>2. Ecrire le code qui remplace les valeurs manquantes par la médiane, sans fuite de données.</p>
+<details><summary>Correction</summary><div><pre><code>from sklearn.impute import SimpleImputer
+imp = SimpleImputer(strategy='median')
+X_train = imp.fit_transform(X_train)
+X_test  = imp.transform(X_test)</code></pre></div></details></div>
+<div class="q"><p>3. Entraîner un KNN à 5 voisins et afficher la matrice de confusion et l’accuracy.</p>
+<details><summary>Correction</summary><div><pre><code>from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import confusion_matrix, accuracy_score
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print(confusion_matrix(y_test, y_pred))
+print(accuracy_score(y_test, y_pred))</code></pre></div></details></div>
+<div class="q"><p>4. Expliquer ce code et donner le nombre d’entraînements (hors réentraînement final) :</p>
+<pre><code>rs = RandomizedSearchCV(model, param_distributions=params, n_iter=15, cv=5, scoring='f1')</code></pre>
+<details><summary>Correction</summary><div>Recherche aléatoire : 15 combinaisons d’hyperparamètres tirées au hasard dans <code>params</code>, chacune évaluée par validation croisée à 5 plis avec le F1-score. 15 × 5 = <b>75</b> entraînements.</div></details></div>
+</section>
+
+<footer>Built from Pr. Amalou’s courses (regression, classification, clustering, data preparation 1 and 2, model selection), your TP notebooks and the 2025-2026 exam paper. Bias, variance and ensembles are standard course knowledge, not from the slides. Method: self-testing and spaced review (Roediger &amp; Karpicke 2006; Cepeda et al. 2006; Dunlosky et al. 2013).</footer>
+
+</main>
+</div>
+<script>
+const PREFIX="ml2_";
+// each question: [question, options, indexes of the right options, explanation]
+const VF=["Vrai","Faux"];
+const PAST=[
+["La classification est une tâche ou on prédit d’une valeur catégorielle.",VF,[0],"Vrai. The target is a category (spam / not spam)."],
+["Pour la tâche de regroupement, nous n’avons pas de variable cible.",VF,[0],"Vrai. Clustering is unsupervised: no y."],
+["Les métriques d’évaluation diffèrent d’une tâche à une autre.",VF,[0],"Vrai. Regression: MAE, RMSE, R². Classification: accuracy, precision, recall, F1. Clustering: silhouette, inertia."],
+["L’objectif de la tâche de regroupement est de créer des groupes de données, de telle sorte à ce que les points du même groupe sont similaires et les points de différents groupes sont distants.",VF,[0],"Vrai. High similarity inside a group, low similarity between groups."],
+["L’accuracy peut être utilisé pour évaluer un modèle de regroupement.",VF,[1],"Faux. Rectification : l’accuracy compare aux vraies étiquettes, qui n’existent pas ici. On utilise des métriques internes : silhouette, inertie, Davies-Bouldin, Dunn."],
+["La matrice de confusion est une intersection entre les valeurs prédites et les valeurs réelles pour évaluer une classification.",VF,[0],"Vrai. It is a table crossing real and predicted classes."],
+["Les hyper paramètres représentent les paramètres ajustés par le modèle pendant l’entraînement.",VF,[1],"Faux. Rectification : ce sont les paramètres internes (poids, coefficients) qui sont ajustés pendant l’entraînement. Les hyperparamètres sont fixés avant, par nous."],
+["L’ajustement des hyper paramètres se fait en utilisant l’ensemble de données consacré pour l’entraînement.",VF,[1],"Faux. Rectification : il se fait avec l’ensemble de validation (ou par validation croisée). Debatable: cross-validation such as GridSearchCV takes its validation folds from the training data, so say both in your answer."],
+["La régression logistique est un modèle de classification consacré spécifiquement pour la classification binaire.",VF,[1],"Faux. Rectification : conçue à l’origine pour le binaire, elle s’étend au multi-classe (One-vs-Rest ou softmax). Debatable wording: the slides also say it is « binaire uniquement (à l’origine) », then give the adaptation."]
+];
+const MOCK=[
+["La régression sert à prédire une valeur continue.",VF,[0],"Vrai. A price, a temperature, a weight."],
+["Dans l’algorithme KNN, K représente le nombre de classes.",VF,[1],"Faux. K est le nombre de voisins les plus proches qui votent."],
+["Le clustering hiérarchique exige de fixer le nombre de clusters avant de commencer.",VF,[1],"Faux. On construit le dendrogramme puis on le coupe au niveau voulu."],
+["Un score de silhouette proche de 1 indique un bon regroupement.",VF,[0],"Vrai."],
+["Il faut standardiser toutes les données avant de les diviser en train et test.",VF,[1],"Faux. On divise d’abord, puis le scaler est ajusté sur le train seulement (sinon fuite de données)."],
+["Sur des données très déséquilibrées, une accuracy élevée suffit pour juger le modèle.",VF,[1],"Faux. Prédire toujours la classe majoritaire donne une accuracy élevée. Regarder rappel, précision et F1."],
+["Le sur-apprentissage se traduit par une variance élevée.",VF,[0],"Vrai. Bias is low, variance is high."],
+["Un arbre de décision nécessite obligatoirement la standardisation des données.",VF,[1],"Faux. Il compare une variable à un seuil : l’échelle ne change rien."],
+["Stratified K-Fold conserve la proportion des classes dans chaque pli.",VF,[0],"Vrai. Use it for classification."]
+];
+const CHECKS={
+l1:[["Prédire le prix d’une maison, c’est :",["une classification","une régression","un clustering"],[1],"The answer is a number."],
+    ["Lesquels sont des hyperparamètres ?",["K dans KNN","La pente d’une droite de régression","La profondeur maximale d’un arbre","Les poids de la régression logistique"],[0,2],"Chosen before training. Slopes and weights are learned."]],
+l2:[["Un R² négatif signifie que le modèle :",["est parfait","fait pire que prédire la moyenne","est en sur-apprentissage forcément"],[1],"RSS is larger than TSS."],
+    ["R² train 0,99 et R² test 0,40 :",["sous-apprentissage","sur-apprentissage","bon modèle"],[1],"Great on seen data, bad on new data."]],
+l3:[["Quelle métrique répond à : « parmi les vrais malades, combien ai-je trouvés ? »",["Précision","Rappel","Accuracy"],[1],"Recall = TP / (TP+FN)."],
+    ["TP=5, FP=5, FN=0. Précision et rappel valent :",["0,5 et 1","1 et 0,5","0,5 et 0,5"],[0],"5/10 and 5/5."],
+    ["Quels algorithmes ont besoin de données mises à l’échelle ?",["KNN","Arbre de décision","Régression logistique"],[0,2],"Trees only compare one column to a threshold."]],
+l4:[["Que faut-il choisir avant de lancer K-means ?",["Le nombre de clusters K","La variable cible","La méthode de liaison"],[0],"No target exists, and linkage belongs to hierarchical clustering."],
+    ["Quelles métriques sont meilleures quand elles sont petites ?",["Silhouette","Inertie","Davies-Bouldin","Dunn"],[1,2],"Silhouette and Dunn should be large."]],
+l5:[["Après standardisation, la moyenne et l’écart-type valent :",["1 et 0","0 et 1","0 et 0"],[1],"Centre, then reduce."],
+    ["Quel encodage pour une variable « ville » (sans ordre) ?",["OneHotEncoder","OrdinalEncoder","LabelEncoder sur X"],[0],"Numbers 0, 1, 2 would invent an order."],
+    ["Âge = 2000 dans un fichier clients. C’est :",["une valeur manquante","une valeur aberrante","une donnée normale"],[1],"An entry error: correct or delete it."]],
+l6:[["Sur quel ensemble choisit-on les hyperparamètres ?",["Test","Validation (ou validation croisée)","Peu importe"],[1],"The test set is kept for the end."],
+    ["GridSearchCV avec 6 combinaisons et cv=5 : combien d’entraînements (hors réentraînement final) ?",["11","30","6"],[1],"6 × 5."]],
+l7:[["Random Forest utilise :",["le Bagging","le Boosting","le clustering"],[0],"Parallel trees on bootstrap samples."],
+    ["Un modèle en sous-apprentissage a :",["un biais élevé","une variance élevée","un biais faible"],[0],"Too simple."]]
+};
+const CARDS=[
+["Différence entre donnée et information ?","La donnée est une valeur brute ; l’information est une donnée mise en contexte."],
+["Apprentissage supervisé ?","On apprend à partir d’exemples avec la réponse (variable cible)."],
+["Apprentissage non supervisé ?","Pas de variable cible : le modèle découvre la structure des données."],
+["Régression ou classification ?","Régression : valeur continue. Classification : catégorie."],
+["Paramètres vs hyperparamètres ?","Paramètres : appris pendant l’entraînement. Hyperparamètres : fixés avant, réglés sur la validation."],
+["Principe des moindres carrés ?","Choisir la droite qui minimise la somme des carrés des écarts."],
+["Formules de a et b (régression simple) ?","a = cov(X,Y) / var(X) ; b = moyenne(y) − a × moyenne(x)."],
+["MAE, MSE, RMSE ?","Moyenne des |erreurs| ; moyenne des erreurs² ; racine de la MSE."],
+["Que signifie R² = 0 ?","Le modèle ne fait pas mieux que prédire la moyenne."],
+["Underfitting / overfitting ?","Modèle trop simple / modèle qui apprend le bruit (bon en train, mauvais en test)."],
+["Rôle de la sigmoïde ?","Transformer un score en probabilité entre 0 et 1."],
+["Régression logistique en multi-classe ?","One-vs-Rest ou softmax."],
+["Comment un arbre choisit-il une division ?","Celle qui réduit le plus l’impureté (Gini ou entropie)."],
+["Comment KNN classe-t-il un point ?","Vote majoritaire de ses K plus proches voisins."],
+["Accuracy ?","(TP + TN) / total."],
+["Précision ?","TP / (TP + FP)."],
+["Rappel ?","TP / (TP + FN)."],
+["F1-score ?","2 × précision × rappel / (précision + rappel)."],
+["Objectif du clustering ?","Forte similarité intra-classe, faible similarité inter-classe."],
+["Étapes de K-means ?","Choisir K centres, affecter, recalculer les moyennes, répéter."],
+["Qu’est-ce qu’un dendrogramme ?","L’arbre des fusions du clustering hiérarchique."],
+["Single vs complete linkage ?","Distance minimale (effet chaîne) / distance maximale (groupes compacts)."],
+["Silhouette négative ?","Le point est probablement dans le mauvais groupe."],
+["MCAR, MAR, MNAR ?","Manque au hasard total / lié à d’autres variables / lié à la valeur elle-même."],
+["Deux méthodes de détection des valeurs aberrantes ?","Z-score (|z| > 3) et IQR (1,5 × IQR hors de Q1 et Q3)."],
+["Standardisation ?","(x − moyenne) / écart-type : moyenne 0, écart-type 1."],
+["Normalisation Min-Max ?","(x − min) / (max − min), entre 0 et 1."],
+["Quel scaler résiste aux outliers ?","RobustScaler (médiane et IQR)."],
+["LabelEncoder ?","Catégories vers 0 à K−1, ordre alphabétique ; pour la cible."],
+["Qu’est-ce que la fuite de données ?","Des informations du test utilisées pendant l’entraînement."],
+["Rôle de stratify et random_state ?","Mêmes proportions de classes ; découpage reproductible."],
+["K-Fold ?","K plis ; chacun sert une fois de test ; on moyenne les scores."],
+["Grid Search vs Random Search ?","Toutes les combinaisons / un échantillon aléatoire de combinaisons."],
+["Optimisation bayésienne ?","Un modèle probabiliste choisit intelligemment les prochaines valeurs à tester."],
+["Trois sources d’erreur ?","Biais, variance, erreur irréductible."],
+["Bagging vs Boosting ?","Parallèle, réduit la variance / séquentiel, réduit le biais."]
+];
+</script>
+<script>
+const store=(()=>{const m={};return{get(k){try{return JSON.parse(localStorage.getItem(PREFIX+k))}catch(e){return m[k]??null}},set(k,v){m[k]=v;try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}}})();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function question(d,n,id){
+  const [q,opts,ans,why]=d, box=el('div','q');
+  const p=el('p',null,(n?n+'. ':'')+q+' ');if(ans.length>1)p.append(el('small',null,'(plusieurs réponses)'));box.append(p);
+  opts.forEach((o,i)=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=i;c.name=id;l.append(c,el('span',null,o));box.append(l)});
+  const w=el('div','why'),v=el('span','verdict');w.append(v,el('span',null,' '+why));box.append(w);
+  box.grade=()=>{let ok=true;box.querySelectorAll('label').forEach((l,i)=>{const c=l.firstChild,r=ans.includes(i);l.classList.toggle('right',r);l.classList.toggle('wrong',c.checked&&!r);if(c.checked!==r)ok=false;c.disabled=true});
+    box.classList.add('done',ok?'ok':'ko');v.textContent=ok?'Correct.':'Not quite. Right answers are in green.';return ok};
+  box.reset=()=>{box.className='q';box.querySelectorAll('label').forEach(l=>{l.className='';l.firstChild.checked=false;l.firstChild.disabled=false})};
+  return box;
+}
+
+document.querySelectorAll('[data-check]').forEach(host=>{
+  const k=host.dataset.check;host.append(el('h3',null,'Check yourself'));
+  CHECKS[k].forEach((d,i)=>{const b=question(d,0,k+i),btn=el('button','alt','Check');btn.type='button';
+    btn.onclick=()=>{if(b.classList.contains('done')){b.reset();btn.textContent='Check'}else{b.grade();btn.textContent='Try again'}};b.append(btn);host.append(b)});
+});
+
+document.querySelectorAll('[data-exam]').forEach(host=>{
+  const k=host.dataset.exam,data=k==='past'?PAST:MOCK,total=+host.dataset.total||20,pts=total/data.length;
+  const qs=data.map((d,i)=>question(d,i+1,k+i));host.append(...qs);
+  const bar=el('div','actions'),go=el('button',null,'Correct my exam'),again=el('button','alt','Start again'),score=el('span','score');
+  const best=store.get(k);if(best!=null)score.textContent='Best: '+best.toLocaleString('fr')+' / '+total;
+  go.onclick=()=>{const s=qs.filter(q=>q.grade()).length*pts;score.textContent=s.toLocaleString('fr')+' / '+total;store.set(k,Math.max(s,store.get(k)||0))};
+  again.onclick=()=>{qs.forEach(q=>q.reset());score.textContent='';qs[0].scrollIntoView()};
+  bar.append(go,again,score);host.append(bar);
+});
+
+(()=>{const host=document.getElementById('deck');let queue,back=false,known=0;
+  const card=el('button','card'),info=el('p'),bar=el('div','actions'),yes=el('button',null,'I knew it'),no=el('button','alt','Show it again'),re=el('button','alt','Restart');
+  const show=()=>{card.classList.toggle('back',back);card.textContent=queue.length?CARDS[queue[0]][back?1:0]:'Done. All cards known.';info.textContent=known+' / '+CARDS.length+' known'};
+  const start=()=>{queue=CARDS.map((_,i)=>i).sort(()=>Math.random()-.5);known=0;back=false;show()};
+  card.onclick=()=>{if(queue.length){back=!back;show()}};
+  yes.onclick=()=>{if(queue.length){queue.shift();known++;back=false;show()}};
+  no.onclick=()=>{if(queue.length){queue.splice(Math.min(4,queue.length-1),0,queue.shift());back=false;show()}};
+  re.onclick=start;bar.append(yes,no,re);host.append(card,bar,info);start();
+})();
+
+(()=>{const r=document.getElementById('wrange'),o=document.getElementById('wval');
+  const set=w=>{r.value=w;o.textContent=+r.value>=1600?'full':r.value+' px';document.documentElement.style.setProperty('--w',+r.value>=1600?'100%':r.value+'px')};
+  r.oninput=()=>{set(r.value);store.set('width',+r.value)};set(store.get('width')||860)})();
+
+(()=>{const toc=document.getElementById('toc'),secs=[...document.querySelectorAll('section[data-nav]')],links={},lessons=secs.filter(s=>'got' in s.dataset);
+  const update=()=>{const n=lessons.filter(s=>store.get('got_'+s.id)).length;document.getElementById('pfill').style.width=100*n/lessons.length+'%';
+    document.getElementById('ptext').textContent=n+' of '+lessons.length+' lessons understood';
+    lessons.forEach(s=>links[s.id].classList.toggle('done',!!store.get('got_'+s.id)))};
+  secs.forEach(s=>{const a=el('a');a.href='#'+s.id;a.append(el('b',null,s.dataset.num||'→'),el('span',null,s.dataset.nav));toc.append(a);links[s.id]=a});
+  lessons.forEach(s=>{const l=el('label','got'),c=el('input');c.type='checkbox';c.checked=!!store.get('got_'+s.id);c.onchange=()=>{store.set('got_'+s.id,c.checked);update()};l.append(c,el('span',null,'I can explain this lesson without looking'));s.append(l)});
+  const spy=()=>{let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=s});secs.forEach(s=>links[s.id].classList.toggle('on',s===cur))};
+  addEventListener('scroll',spy,{passive:true});update();spy();
+})();
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+</script>
+</body>
+</html>
